@@ -1,0 +1,544 @@
+Combined record (not a single run). See the dated source bundle; SHA-256 of the inputs in this release below.
+B479229D36BFC2EC5636E92670717CB2068FD896417E1583147F5AC44696410E  input/src/OriginalSpec.lean
+5A18A7CB7275D4805F550CF40ACF2D4A36560B05C990E87CA8F683F369D8D2A3  ../axis-scan.py
+F4D04F8D77EA2BBE065518D5B4F75F9BCDA0B9CF1864FAEDA5DF0BF5B576E164  ../axis-scan.json
+F5B6287995AD83E9AE461035E9A2A50150296757D9E8F5B011805DF6BC39859D  ../bridge/check.py
+C18223951B9CADA35345916A0DF9263B75B6608887E4E5B62E2C1F1FD8448AC6  Alternatives.lean
+840343F57E5ED313CA6F7D7D397DF1417B3443BEC2CAA341AB75C8F64F8F4535  arithmetic.py
+EAF7AD74F93FC23DA7CF59F045F988418EBBFFAEDC97ECF8890395336D516990  Assemble.lean
+629076258CF049481890438BAEA8D458830374178213D40DF621ABB37769A6CF  Balance.lean
+077B4720B29655B5081437715664B28704EED638CF862C049C8AB199E84361F9  Balanced.lean
+896FAEB2C7B55FA5636D71E077E657A90BED88A962E8C3EBA8A4DE5C5C812F06  BilinearMask.lean
+9C61AB499224012D067231CE7A2FCA292357914E4BA4EA13CEF4836E51FFD1C2  BinaryColumns.lean
+3FB0D66DD31C24D798D9DE1EFB5A7A87920B9014E0554EFF0B327094044880F2  board_check.py
+9D9891864B14E1BD707DB76D07E2F0511B19DC54A1D7B264258E69F793AC3D10  Boost.lean
+19A7FBE0952FA4D2F329C0115A1AD60510B0FFE3E7040583B54ECE30CE907261  Buckets.lean
+10EE34CD4DE4045D30DF67E22967015C900D537A5C04D67C2256B70197D1EAA1  Ceiling.lean
+D145820CB0248DD313B034E5646AC944544A3DE7BE1DB3561E80846FAAABB2E2  Checksum.lean
+3A9D060C7722856AA34A068E1767EFEC929A5D9A6AFF24CA05B19F4C8CF76FF6  ChessParity.lean
+C10842E5D658186113890C913318A9B79E2D9120A64CAE9DB954A66121C2AD73  Circular.lean
+4BC80EC5AF82505533ACA1657A0C4810DD7E27CB5E0DFE02A522BF0F6097B57B  CleanRect.lean
+1302814D787E4DEC2FCDDDDE92B68E1305E1F95D92668260D6741CEF7D43496C  Clip.lean
+AD4E1013EC06CD57A3B2A5D2438F1881DE71C4992C72822219BF6F797BF251AC  Code.lean
+C06809E264A471CAD40CD64DF9D766AC6262DA1BE6FE1316121A9C1AEFA48DB7  Contrast.lean
+3A08A6CE516912764C43C51A99B286F23273351B93D5C189E344C1167686FA81  Corner.lean
+DB9C481A8B8FFFD0A7FFFE1FF7289A534668B81931BAA465DB5C53F5A46DF381  Crown.lean
+0E89E35942D1CAD1E2D120D6C24084DD03159D6346E81BD03D954A243912A889  Cycle.lean
+0EB8946B9DD80FE30A0A407E534416657E0FC4306E82B1A629EA92D8190559C6  Diagonal.lean
+D2CF32E6C255F3FFD504D7EEF25452123362AB8E16F7361484DE1ECBBDE64A8E  Diamond.lean
+F21A543C29B8760CFB55971A61993356024BCE55EA3C94EE122EECEF8BFC3090  diamond.py
+98FBA313725E85DD41DD25219A7062C22D523151DADF46469931D36F870140EE  DiamondCost.lean
+7B8767DAC1E74DC6A7EC86CE3EF1360901E474C26936D47200C3C29D073873CF  DiamondRate.lean
+FCBA5686D21D6A83A3B02D9257FC936B06A5376597675794A51E12956833A941  direct.py
+14789448F748C55A34D1229D1D607F6F79202E6F187EEC1AFA7AC20B18D45A4E  Dual.lean
+2D52228E63DCCAB47D929A4B49205CDFB2140EC1F929CC32E09082145B91F1BE  Elbow.lean
+A305FD156CA13228543B5F4D984B45912A0384A7FB75197694EABDF13DF5C2BF  Every.lean
+9F012EBD6B59F6043B191CED08F3BCEE52AE72651353560EC731BFDC1F9755EC  Exact.lean
+FEB0729271DCA90955D9AEB0541DF86546427C563CB72F2370093CD4B0D31702  Exponent.lean
+0421B23E2A9B61685FE423958A473D513ECCB198020C1C70B8936A094F4DCA86  Extreme.lean
+D852A95AE7A353D62DCD9842F88BFCA9D748E1EB2D0A65C343FD8814AE76F872  FanBound.lean
+AD56C18E98CA6FE75CBBE05AFBC19CC3DC7BF53AB84EF3CF6FC412EDF1A5A560  FanCap.lean
+E8AFC66C781353B60F44F5A274C90787019FD80FF9AD2CBDF702268D25894B92  FanCounts.lean
+DB614CB3CC4CA683307B21D3F9B76CBC956F2FF7532B02040E2470263703E4DC  FanMask.lean
+0F64D785F26013B1FEA83DD4B382FADF15D8D47B160FE58FA04435A6DC81710E  FilterMenu.lean
+D0FD588E15B04FF16CB5D987800CBD08BA657F52D23F7497254EBC1EFA0B5034  FoldCap.lean
+3DF59567AF678033BEAFAF13CDE05A8801DB942F500A8AB5A67B65D59FD22759  FoldRate.lean
+D075806D62E25B8F7B2CDC417B71E07BA700901B2BDC59BE23CFCD91C263B1DB  FoldTable.lean
+863420C6C294F1BF18D65B0102A9924CA3D511065282C7102BBFFAA459D92B8B  Frobenius.lean
+38278AAD040AA4DDBDDA00EE4F50E2D2A21918985A91F2F0449ACE7AF099DAEC  Game.lean
+65C992CED92D34FE5A95A296735FE62AD2D5BD319DB6BB665147B2BFE74F16B0  Graph.lean
+1DCBBA5A6863C19D6C64F12F7260F35C94666AB69EDE6217935096E1F98D0479  Grid.lean
+2DE08DD8B9182188B9A5BF978A490358F77130770ADD5DE7E359CB24DE2EB210  HashCuts.lean
+E8A1CDD2BADE8F9BBEAEF5AAE014DCEC954218D12A90F6E685A79CCB676A2CB9  Holes.lean
+BA86E09BDC497856850E6CE655DB200262DAF7CA23A91CFCD1B2334EBE9A8A87  Hubs.lean
+99170CA2011D2722E43EFDB024BC5E4CFF39942A8BEE182603904CF02FA62540  Insertion.lean
+2C4D78F701238C50799EE93B58AA804B2DC258B725D36E2B2589810D3C0DE5DD  Inset.lean
+1F777B369AAC82D22129C30E873FE3AA47B0BC02EC928991D0FB352D8D67371F  lab.html
+4CC72328FC00B94DD7662C687C8A0F3F1B1484B3F9E000585EA54B5931BBA19C  Layer.lean
+FF98A741BDD2120B2F363ED58C86C14DE8C24325196381D2E911066374B069B4  Lift.lean
+8A19BE6DC2AB7A3F9C62125530AA09B965E721E2E4E4DD93E2CC3AA9D1D0CADB  Logical.lean
+9DD7D3D66207689A3DB72FC8EC3B18772A980ADC393B99EEAC23D02FFCB64977  MaskedMerge.lean
+EED8245F24508BDB2A25BB99537519560179535E541D2BB42B48B5EC14487569  Masks.lean
+B5EA0D382C5F645F60AD704BFB8EBE02F99553E0008A16C3628AFF808F837BE2  Merge.lean
+EC4C796902A14131D471E743038E65969E288BBA326A74E219EF0AE20901C154  Noisy.lean
+1D5208B02D628EB8846D1E30FB96AFB69D91097B756885241B1926B24ACB438D  OneSide.lean
+BBA85C0D7B13542B7EC1ECD296CAF66175BB8F0F5C7E56459F0B43354F36E02A  packets.py
+96BFBB29FDD75868F8182351E7E827E81BFD1AEB89739EA884028E35ED40AE1C  PacketTree.lean
+39B31CE42D3E715F77073E7A03B4F378D45FBA14C63DF6C40EB6540AE0D21B8E  Pairs.lean
+DBE04977E6162F471A0A799B316D01EEFE897312A07B374E24A67378AA66BD80  Parity.lean
+C74089B5DFDED5919C6C2166D5E1E26635B669BBB7E584B4B9962B4BBB536A1A  Partial.lean
+89AD69F8AE2C0830BA4EC2D034E58D697647AA44705421F4CD6BAB3BADDD1341  PathCutoff.lean
+A73166C99C59AE3CBD19BD30A370CE47486100ED77A7674C2CAF7A78F13E9357  PathDegree.lean
+13F2FDA36827A2D34EBC0AE84B5E2422C421E875CD46EEFEDB9B10D9750B6093  Peel.lean
+5A4DCC7EF39EF0F634DA400C696CE0DB842973D25407E50037CF4F3031FA3EFB  Picture.lean
+7DAD59B95F008409C410F2D449E548F4A04315A632A49FFEF97B6C03D80E8B4D  Polygon.lean
+44B3ADDDE5A638B77C4F90D87EA1EDA6AA3039C5C49642027639EDD7EE326250  Prefix.lean
+F389A90AC719AC6CE629018B0DC2C4FFDB98FF167E8E5448608B481B1D664A03  Rates.lean
+3157CD96AD2BB6B3AE9A1FA84C70757206EE7AEBAB467902ACA26A1B94302111  Ray.lean
+18CBCCB4764257679E4E6C912088C14CE233DDB2247B5E9F926BBFEC924F2CDD  RectChess.lean
+F5A954F047156371DAB48B95601599F8EEB20C27C07233A292A0B57C791FE0E2  RectHash.lean
+E0BADAE8E53C01AC8E95D015794A3ACF88515B728411831A3716A2C11996C1DA  RectHubs.lean
+08AC87DD6AF423284C80290AF3AE83954EE6D6B260EAFDCDA9E337C1D0E8CCA3  RectLift.lean
+DAB49415D1C0DBC64FF7F324C236127C999182E4750758057341326F03A0E71F  RectParity.lean
+B59CF6C7663A6EEE48A88778ABDBD4DD272ACE48A6C9C537793CDBD07A648B7F  replay.py
+722C936FB539748955C452C3764D3D89B5E911B9894D84A45F12859159E83947  Sharp.lean
+D48C53BF215EDEF7D86C8A887CF352D2EB9302CD6E96B4445E95142DA05710B2  site_cost.py
+CA435C7B0E98704CA3D0A938DFC4B35040BDC284E40B551BBD76051E9F947504  SixTiles.lean
+254F1812BA60693583F38E963B444EBA5BD0F1EAD6B9E6CD53850F1450357382  Slices.lean
+89065053B25FD81767408AC04F91935BE0A5EE4479745A7FC2707860B9F27D20  Smooth.lean
+2F82D01C1A02293F64DA0A2A20B0EC799D1D20BC6406301D1821BE86CA1A8308  Split.lean
+DC3EF66AECB8879C278A469443509E43DF77C25152B67E8DEEE327AAF31B5649  Spokes.lean
+3FD4402E6102A242ABA32D731513D8197F77FB2CC0D2BC919A158CF3B8CDF3BB  Stencil.lean
+39E9CCCBF8F06B772B2D2B13BB3428EADB53B24F8BE157FE50078390D0C26F08  Strip.lean
+36E8E85B76B516F81FB4A777A09D96398D23104A93DE9B4F232406504033117F  Subcube.lean
+24FCE9F785E1E6EB79F24A525CB9C6BA1A77169CD577C13224A77749DC077732  Switch.lean
+85F17A7D2C3735BBA142E4897118C9B6AE2283B68B4A0FFD84C346721EF67240  Tactic.lean
+5B7610AFBE1332278127ACFA381A8FF6B91C258ECCCB829D64615D1456EE9691  Telescopes.lean
+C474D1FBF1B74237380B5559DAE96656E3F54E71BA2E80E470D9E7ACA590F19F  Tents.lean
+AA43AC6FA0F3C866D0B949D8245B5F8CF5EF31837C5A66FF81E3FA014A0274FC  Thin.lean
+E70BD1A55F7E146CD24CE240BFBDF138C5FBDFEB34B05677FFDBC128061BE70B  ThinSupport.lean
+CA6DD11DF07E3CE83882E6EF2E180806CAF43D5846ED9EB72BCBB4036BB57A0D  Tiles.lean
+C7498C554D5B1EDEF2B76516ED1672CBC074289C7E5CF325F93FE7C8639F692F  TiltCap.lean
+D61E62561CA4040E93AC0F9A6A3F280264632538EE4A2D315227C3D21E9F9BE1  Tradeoff.lean
+9CD657E9E24428632FA03A6F4A5E3AB9D03277F1582847798A7C3DB96E91E27E  Transfer.lean
+155CC5F56162EF6B22B7A2D72CF4AB1E760EAD46A1BB204E3D901532467BDBCE  Trident.lean
+BA4CCEE55C3A675557CD912344D1208AF4844AC484672CD3EDD8B426205EDE93  Twin.lean
+464B3729A60383F3773D528D36596C8E43FDF86E76EFE09092DF10F7D52614A0  TwinNetwork.lean
+EFC31CB4AD7F6A702723D26CED0A1B6415AB87B7B84E137618EEBD34FB642F80  TwinsCost.lean
+EC7079026287BA508DE2FACFD217D887AEFF3F147E2881443C015A1369689E68  two.cjs
+946026A0EA4584D21708892101A41FF5D2D85A61951F897A6ACC78C8CB121738  TwoBills.lean
+0322CE0BB93680092E03F41D8026F4C88F8C412E36F4410BF3CB9D555785A0B7  Wedge.lean
+C3CA42DF81294E1D8F0DA132B22798F742ABD635581F8A33E381FBDA1CB75DF0  window.py
+EF6C3A45DCF362AB2F5925313961A472A6014A12628E8C59C65F1BF7D03C2391  Wires.lean
+B9270E5C06D81357EA79D407854D13E010A0A9FD6A7D584ACA5071E28B0CB8C4  diamond.html
+5AC98F6B4087504508208BECAC9A4A8E30CE44616C5E6C98755E2598A0CA09E8  lab_check.cjs
+CC7681694E27DC38AFF18157BA69138EB7D0911450F3B7CEDD4399888DF01CBE  verify.ps1
+928DF22BC66DAA97C511B0EE62B826B0DB8F9D6768E77EFEEFBA263B359A2556  Octet.lean
+--- Base pass: solver computations + OriginalSpec and 97 modules. Source hashes above were matched against the pass. Baseline UI and driver hashes: ---
+Base diamond.html : A19247372709738AE0FF730A84545F0EFE1FD02A180833FF6D6993A2F3B4E5DC
+Base lab_check.cjs : DEA638505CCA69B93ED062F4F09ECD4A94C56DA8F2A73F6F911327C0BE2850B9
+Base verify.ps1 : 3BD97078B9A2DC02911D5D62BC923634B4E06BADCB988DA519EBB3E7F0E6E202
+--- Computation (no Lean) ---
+Python 3.13.12
+v24.14.0
+Scale (optional cross-check): 565F22884B21B03A6AFA59E0AD49C440091596A777DDE0D361BB2A940C166ACB
+Independent retrograde == Scale.exe: 33 distinct queries
+Same check and legal replies: a2,g3,c2 -> Qg2+ / Qh2+; c1,c3,d1,d3 remaining [3, 4, 3, 7] [3, 5, 4, 6]
+b3 h5 d3 initial, forced row 0, forced row 1: 4 8 6
+  queen h3 raw ABCD 1011 remaining: {'d2': 4, 'd4': 5, 'e2': 5, 'e4': 7}
+  queen h4 raw ABCD 0100 remaining: {'d2': 3, 'e2': 5, 'e3': 5}
+b4 h6 d4 initial, forced row 0, forced row 1: 6 7 7
+  queen h4 raw ABCD 1011 remaining: {'d3': 5, 'd5': 6, 'e3': 5, 'e5': 6}
+  queen h5 raw ABCD 0100 remaining: {'d3': 5, 'e3': 6, 'e4': 6}
+b5 h7 d5 initial, forced row 0, forced row 1: 6 7 8
+  queen h5 raw ABCD 1011 remaining: {'d4': 6, 'd6': 5, 'e4': 6, 'e6': 5}
+  queen h6 raw ABCD 0100 remaining: {'d4': 6, 'e4': 7, 'e5': 7}
+b4 h1 d4 initial, forced row 0, forced row 1: 7 7 7
+  queen h4 raw ABCD 1011 remaining: {'d3': 5, 'd5': 6, 'e3': 5, 'e5': 6}
+  queen h5 raw ABCD 0100 remaining: {'d3': 5, 'e3': 6, 'e4': 6}
+Crown: f4,a1,b4. Optimum 7 , queries 29 (Scale match)
+  Qa8 (0, 0, 0, 1, 1, 1, 1, 1, 0) forced 7 remaining: {'b3': 6, 'b5': 6, 'c3': 6, 'c4': 6, 'c5': 6}
+  Qd4 (1, 0, 1, 1, 1, 0, 0, 0, 1) forced 7 remaining: {'a3': 5, 'a5': 5, 'b3': 5, 'b5': 6}
+  Qa3 (2, 0, 0, 0, 1, 0, 1, 0, 1) forced None remaining: {'a3': None, 'b5': 6, 'c4': 6}
+  Qf1 (1, 1, 1, 1, 0, 1, 0, 1, 0) forced 7 remaining: {'a3': 5, 'a4': 5, 'a5': 5, 'b3': 6, 'c3': 6, 'c5': 6}
+  Qa7 (0, 0, 0, 1, 1, 1, 1, 0, 0) forced 7 remaining: {'b3': 6, 'b5': 6, 'c3': 6, 'c4': 6}
+  Qf6 (1, 1, 1, 1, 1, 0, 1, 1, 0) forced 7 remaining: {'a3': 5, 'a4': 5, 'a5': 5, 'b3': 6, 'b5': 6, 'c4': 6, 'c5': 6}
+4-cycle: 256 edge assignments -> 8 joint words, each once. No mixed outputs.
+Output-only hull: 2 With source: hull 4.86432845 exact single-graph asymptotic rate 4.88391447
+h3 f7 d4: initial and all four forced moves = 9; 25 clocks. Scale checked: True
+ Qa2 0000 {'c3': 8, 'c5': 8, 'd3': 7, 'e3': 6, 'e4': 7, 'e5': 7}
+ Qf1 0110 {'c3': 8, 'c5': 8, 'd5': 8, 'e3': 6, 'e4': 7, 'e5': 7}
+ Qb7 1001 {'c3': 8, 'c4': 8, 'c5': 8, 'd3': 6, 'e3': 6, 'e5': 7}
+ Qg6 1111 {'c3': 8, 'c4': 8, 'c5': 8, 'd5': 8, 'e3': 6, 'e5': 8}
+Branch thresholds: 72 tests. Single triple: {('e5', 7): ('a2', 'f1', 'b7')} All replies t=7: ()
+Signed constructions: 2 products for 1 copy, 7 for 2 copies; integer identities OK.
+Balanced rectangles: k = 0,1,2,3,6; exact disjoint coverage and sizes OK
+Thin-tile constructions for k=1..6: [3, 7, 15, 43, 123, 367] (not lower bounds for arbitrary decompositions)
+Independent rectangles: D recover 1.3159998780.., cover 1.3250261400..; A exact 1.8738699377.., B recover 2.0375432499..
+e5: explicit 7-term construction (upper witness only; lower bound in TWO.md); all 256 entries OK
+Two-copy full: 1+6 formula on all 256 entries over Z OK
+Fibre sums: k=2 -> n=1, same seven cuts; diagonal [5, 1, 2, 1] three odd, no off-diagonal
+Rectangle: 6 columns 1..6; 16/20 good triples -> all 128 diagonal entries once, none off diagonal
+Adversarial bin: without mask 0; detected by exactly 4/16 masks
+Direct rectangular transfer: exact (1.1414788789,1.1414788790), noisy (1.1347738467,1.1347738468)
+Translation check: 4 labels; support 12/16; XOR counts sum to 168
+Rational bounds: square fold lower in (1.12073773,1.12073774), old layer lower in (1.05502539,1.05502540), elementary upper in (1.39644828,1.39644829)
+Finite slice: k=36000 r=11000 n=31960 ceil(log2 m)=7228; terms > 2^36625 conditional on the stated external inputs
+Fibre lower: k=36000, n=28531, retained fraction >= 8845/100000; terms > 2^38741 conditional on the stated external inputs
+Rectangle lower: k=36000 j=14142 a=34787 b=21858; terms > 2^40683 conditional on the stated external inputs
+Direct exponents: intervals, transpose, isolated labels, same-degree pair, thresholds 2 vs 1 OK
+Nonzero row / column degrees: [2, 1] [2, 1]
+Direct reduction: exact input [1.14147887894, 1.14147887895] noisy guarantee [1.13477384675, 1.13477384676]
+Best tested slopes (lower witnesses only), bisections: t=82331/131072 (19); t=82331/131072 (19)
+Sharp threshold t*: log2(true hits) per copy, not a fraction: [1.00000000000, 1.00000000000]
+Two-copy 2+4: 2 290 108780950 1985 3450274 0
+Two-copy 2+4: 3 3030 37635070 1812 1981156 0
+Two-copy 2+4: 4 2291 70515 6 1238 0
+Two-copy 2+4: no such split over F2 (all paired blocks; first-pair symmetries).
+Packet certificate: 3^19 exact accounting, direct lengths 4,7,9; 297 nonempty bins
+One bit / symmetric / tilted bounds < 0.999718 / 0.999930 / 0.999840; log2(2.60178) < 1.3795
+length | number of stars | stop words
+4 2 31
+7 8 436
+9 36 3306
+11 140 19784
+13 520 105164
+15 1900 517584
+19 289600 42129396
+15x15: 45 distinct check/reply signatures, first 17 far from one start.
+456: check, replies, captures, delays and win status match. Distinct codes: 14 n/B/W/code keys: 422 capture cases: 94 two-move wins: 28
+3x3 all 512 marked subsets: crossing checks and independent shortest tours agree.
+Twice the excess over hull: {'-2+2*sqrt(2)': 15, '0': 381, '1+sqrt(2)-sqrt(5)': 84, '2-sqrt(2)': 31, 'sqrt(2)': 1}
+Subset cost test uses geometric sites, not 512 claims of legal chess moves.
+a3 a4 a5 c3 c5 {'exact': '(8)/2', 'decimal': 4.0}
+a3 a5 b4 c3 c4 c5 {'exact': '(6+2*sqrt(2))/2', 'decimal': 4.4142135624}
+a3 a4 a5 b3 b4 b5 c3 c4 c5 {'exact': '(8+sqrt(2))/2', 'decimal': 4.7071067812}
+d4 e4 e5 d5 h6 {'exact': '(3+sqrt(10)+sqrt(13))/2', 'decimal': 4.8839144678}
+Offline board exact rows: 21 queries: 100 Scale checked: True
+21 valid queen moves; optima: 11 ; unordered pairs: 210
+Distinct supports / above hull / max cost: (151, 43, 4.7071068) ; both optimal: (55, 8, 4.4142136)
+UI: 21 signals, 420 ordered comparisons, 512 prices, drawn tours, all 5 summand budgets, preset/capture/paint controls OK
+Crossing UI: 4 moves, 2 menus, 16 coefficients, 2 OR false positives, links OK
+Arithmetic UI: e5 thresholds 6,7,8 vs all black replies, two-copy quotes 0/7/7, review links and 4 recovery bounds OK
+--- Lean (not using results from Python or JS) ---
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Layer: Tents Peel Ray Balance Cycle Lift Clip Telescopes Inset Tactic TwoBills Hubs Checksum Logical Boost Smooth Buckets Ceiling Masks RectHubs BinaryColumns Spokes Holes
+'Paid.coarea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.CopyCut.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.beam_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.close_lit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Decomp.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.Cycle.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.Cycle.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.Cycle.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.Cycle.no_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.Cycle.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Lift.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Ball.removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Ball.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Circle.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inset.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inset.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inset.cycle_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TacticalSquare.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TacticalSquare.white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TacticalSquare.replies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TacticalSquare.exact_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TacticalSquare.use_step' depends on axioms: [propext]
+'TacticalSquare.record_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TacticalSquare.four_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TacticalSquare.gemini' does not depend on any axioms
+'TwoBills.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.hubs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Check.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Check.other_cut' depends on axioms: [propext]
+'TwoBills.Check.collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Logical.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Boost.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Boost.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Boost.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Packets.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Packets.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Packets.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Packets.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Buckets.moment_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Buckets.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Buckets.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Ceiling.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Masks.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Masks.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Rect.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Rect.convert_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Columns.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Columns.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Spokes.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Spokes.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Hole.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Hole.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Picture Stencil Graph Diagonal Twin Elbow Frobenius PacketTree FanCap OneSide BilinearMask
+'Paid.Picture.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.count_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.all_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.far_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.Quad.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.Quad.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Decomp.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Decomp.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Twin.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Twin.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Elbow.no_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Elbow.listing' depends on axioms: [propext, Quot.sound]
+'Paid.Elbow.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Elbow.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Elbow.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.frob_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Packets.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Packets.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Packets.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.FanCap.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.FanCap.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.FanCap.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Fans.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Fans.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Fans.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Wires Sharp Game Pairs Code Alternatives TwinNetwork Switch Parity TiltCap
+'Paid.Makes.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Makes.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Sharp.sharp17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Sharp.sharp45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.encoder_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.same_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Pairs.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.first_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePrice.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Layout.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Layout.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Layout.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Twin.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Twin.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Twin.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Elbow.union_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Elbow.union_upper' depends on axioms: [propext, Quot.sound]
+'Paid.Elbow.switched_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Elbow.switched_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.FanCap.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.FanCap.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.FanCap.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Split Polygon Crown Prefix Transfer Diamond RectParity
+'Paid.Lift.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Polygon.palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Polygon.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Crown.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Crown.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Crown.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Crown.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Crown.rim_menu' depends on axioms: [propext]
+'KingWindow.Crown.safe_menu' depends on axioms: [propext]
+'KingWindow.Crown.full_menu' depends on axioms: [propext]
+'KingWindow.Crown.no_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Crown.loses_queen' depends on axioms: [propext]
+'KingWindow.Crown.decode' depends on axioms: [propext]
+'Paid.Layout.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Layout.unpin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Layout.achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Layout.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Layout.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TacticalSquare.low_start' depends on axioms: [propext, Quot.sound]
+'TacticalSquare.low_move' depends on axioms: [propext, Quot.sound]
+'TacticalSquare.table_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TacticalSquare.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.not_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.all_replies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Rect.errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Rect.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Rect.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Dual Every Grid DiamondRate FilterMenu RectHash CleanRect
+'Paid.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Polygon.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Polygon.capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Polygon.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.rim_tariff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.safe_tariff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.full_tariff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.fixed_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.same_problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.signed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.signed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.logical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.logical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ordinary_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Threshold.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Threshold.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Threshold.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Threshold.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Threshold.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Rect.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Rect.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Rect.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Rect.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Rect.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Circular Rates ChessParity Trident FanMask Wedge
+'Paid.Circle.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Circle.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.ride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.strong_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Fans.same_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Fans.probe_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Fans.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Wedge.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Wedge.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Wedge.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Insertion Extreme DiamondCost HashCuts Partial Balanced FanCounts FanBound
+'Paid.Circle.insertion_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Circle.cross_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Circle.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Circle.insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.rim_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.safe_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.full_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Grid.upper_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.four_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.four_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.implements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.no_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.diag_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.ModTwo.partial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Fans.rescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Fans.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Exact Assemble FoldCap ThinSupport
+'Paid.Circle.boundary_tariff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Circle.interior_tariff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Circle.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Circle.one_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.on_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.submoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Tradeoff Layer Tiles Corner
+'Paid.edge_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.safe_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.all_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Circle.edge_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.Circle.interior_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.safe_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.all_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.pad_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.padded_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.layer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Tiles.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Tiles.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Small.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Small.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Small.menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Exponent Slices Merge SixTiles
+'Paid.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paid.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.slice_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Tiles.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Tiles.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: FoldTable MaskedMerge
+'KingWindow.Diamond.Trident.Compress.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.exact_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.folded_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.implement_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.no_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: FoldRate Noisy RectLift
+'KingWindow.Diamond.Trident.Compress.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.loss_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.hit_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Compress.noisy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Strip.mapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Strip.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Subcube
+'KingWindow.Diamond.Trident.Strip.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Strip.exact_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Strip.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Strip.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: Strip
+'KingWindow.Diamond.Trident.Strip.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Strip.tilt_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Strip.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Strip.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Strip.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: RectChess Contrast
+'KingWindow.Diamond.Trident.Strip.log_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Strip.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: TwinsCost Thin
+'KingWindow.Diamond.Trident.Contrast.same_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.block_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.chain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.alphabet' depends on axioms: [propext, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Thin.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Thin.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Thin.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Thin.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Thin.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: PathDegree
+'KingWindow.Diamond.Trident.Contrast.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.local_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.west_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Trident.Contrast.north_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layer: PathCutoff
+'TwoBills.Fans.Cutoff.powers' depends on axioms: [propext]
+'TwoBills.Fans.Cutoff.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.Fans.Cutoff.million' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean: OriginalSpec + 97 modules, 308 axiom reports; no new axioms.
+OK
+--- Increment: Octet.lean compiled separately with Lean 4.33.1, -j2 -DwarningAsError=true; reports read from that module. No change to its prerequisites. ---
+'KingWindow.Diamond.Octet.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Octet.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Octet.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Octet.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingWindow.Diamond.Octet.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- Updated UI: node lab_check.cjs with board_check.py --reference. Driver now adds Octet after SixTiles, module list checked. ---
+UI: 21 signals, 420 ordered comparisons, 512 prices, drawn tours, all 5 summand budgets, preset/capture/paint controls OK
+Crossing UI: 4 moves, 2 menus, 16 coefficients, 2 OR false positives, links OK
+Arithmetic UI: e5 thresholds 6,7,8 vs all black replies, two-copy 0/7/7, three-copy 0/<=15/16, review links and 4 recovery bounds OK
+Combined Lean: OriginalSpec + 98 modules, 313 axiom reports; no new axioms.
+OK

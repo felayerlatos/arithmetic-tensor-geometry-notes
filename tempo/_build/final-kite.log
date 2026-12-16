@@ -1,0 +1,424 @@
+'Kite.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kite.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kite.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kite 15.85s
+R5.step {n : ℕ} {u r w q b : R5.P} (s : OriginalSpec.Start n u r b) (live : 1 < R5.potential n u r b)
+  (m : OriginalSpec.WMove n u r b w q) (real : OriginalSpec.Attacked w q b ∨ ∃ p, OriginalSpec.BMove n w q b p)
+  (safe : ∀ (p : ℤ × ℤ), OriginalSpec.BMove n w q b p → p ≠ q) :
+  ∃ p, OriginalSpec.BMove n w q b p ∧ p ≠ q ∧ R5.potential n u r b ≤ R5.potential n w q p + 1
+R5.response {n : ℕ} {w q b u r : R5.P} (s : OriginalSpec.Start n u r b) (m : OriginalSpec.WMove n u r b w q) :
+  R5.reply n w q b = none ∧ (OriginalSpec.Attacked w q b → R5.run n u r b ≤ 1) ∨
+    ∃ p, R5.reply n w q b = some p ∧ OriginalSpec.BMove n w q b p ∧ (p = q ∨ R5.run n u r b ≤ R5.run n w q p + 1)
+R5.potential_bound {n k : ℕ} {u r b : R5.P} (big : 3 ≤ n) (s : OriginalSpec.Start n u r b)
+  (won : OriginalSpec.Win n k u r b) :
+  R5.len (R5.sub u b) + 2 * R5.rim n b - 5 ≤ R5.potential n u r b ∧ R5.potential n u r b ≤ ↑k
+R5.Sharp.exact_nine : IsLeast {k | OriginalSpec.Win 11 k (1, 5) (2, 0) (5, 5)} 9
+Quint.exact_clock {n k : ℕ} {b u r : Tilt.P} {j : ℤ} (s : Rect.Setup Tilt.queen (Loom.board n) b u r)
+  (m : Reef.Margin n b) (d : Reef.Remote r) (far : Tack.room (Loom.board n) b ↑k) (c : Tack.Entry u r j) (big : 5 ≤ j)
+  (onFace : Quint.face u = j) (price : 2 * b.1 + j = ↑k) : IsLeast {a | Rect.Win Tilt.queen (Loom.board n) a b u r} k
+Quint.five_equal {n m : ℕ} {a : Quint.Spot} (v : Quint.Within n m a) (i : Fin 5) :
+  IsLeast {k | Rect.Win Tilt.queen (Loom.board n) k a.b (a.u m i) a.r} a.t
+Quint.four_bound :
+  ∃ K,
+    0 < K ∧
+      ∃ N,
+        ∀ (n : ℕ),
+          N ≤ n →
+            ∀ (r : ℕ),
+              17250 ≤ r →
+                224 * r ≤ n →
+                  ∀ (ι : Type) (S : Finset ι),
+                    S.card ≤ 4 →
+                      ∀ (f : ι → Mosaic.Reader n),
+                        Mosaic.accuracy n true S f r ≤ Mosaic.share - Quint.gap + K * (↑r + 1) / ↑n
+Quint.minimal {r : ℕ → ℕ} (lo : ∀ᶠ (n : ℕ) in Filter.atTop, 82000 ≤ r n)
+  (thin : Filter.Tendsto (fun n => ↑(r n) / ↑n) Filter.atTop (nhds 0)) :
+  Folio.shelf.toFinset.card = 5 ∧
+    Filter.Tendsto (fun n => Mosaic.accuracy n true Folio.shelf.toFinset (Folio.pick n true) (r n)) Filter.atTop
+        (nhds (13486537 / 16343040)) ∧
+      ∃ δ,
+        0 < δ ∧
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ (ι : Type) (S : Finset ι),
+              S.card ≤ 4 → ∀ (f : ι → Mosaic.Reader n), Mosaic.accuracy n true S f (r n) < 13486537 / 16343040 - δ
+'R5.Witness.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R5.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R5.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R5.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R5.potential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R5.lower_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R5.Sharp.exact_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R5.Sharp.five_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reef.Final.valid' depends on axioms: [propext, Quot.sound]
+'Reef.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tack.Final.valid' depends on axioms: [propext, Quot.sound]
+'Tack.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quint.exact_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quint.five_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quint.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quint.gain_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quint.four_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quint.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.tax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tame.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tame.real_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tricolor.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flint.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchGate.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockPrice.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harbor.exact_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harbor.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harbor.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harbor.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.exact_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.binary_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.robust_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+Brim.exact_time {n : ℕ} {b : Tilt.P} (hr : Brim.Room n b) (i j a c : Bool) :
+  OriginalSpec.Start n (Tilt.add b (Brim.wk i j)) (Tilt.add b (Brim.queenAt a c)) b ∧
+    IsLeast (Brim.Wins n b i j a c) (2 * b.1 + Brim.delay i j a c).toNat ∧
+      Pulse.first n (Tilt.add b (Brim.wk i j)) (Tilt.add b (Brim.queenAt a c)) b = 2 * b.1 + Brim.delay i j a c
+Brim.ranks {n : ℕ} {b : Tilt.P} (K : Type) [CommRing K] [IsDomain K] [CharZero K] (hr : Brim.Room n b) (h : ℤ)
+  (lo : h ≤ 1) :
+  (Hinge.Two (Brim.tab K R5.run n b h) ∧ ¬Hinge.One (Brim.tab K R5.run n b h)) ∧
+    Hinge.Three (Brim.tab K Pulse.first n b h) ∧ ¬Hinge.Two (Brim.tab K Pulse.first n b h)
+Brim.binary_ranks {n : ℕ} {b : Tilt.P} (hr : Brim.Room n b) :
+  (Hinge.One (Brim.tab (ZMod 2) R5.run n b 1) ∧ Brim.tab (ZMod 2) R5.run n b 1 ≠ 0) ∧
+    Hinge.Two (Brim.tab (ZMod 2) Pulse.first n b 1) ∧ ¬Hinge.One (Brim.tab (ZMod 2) Pulse.first n b 1)
+Brim.one_round {n k : ℕ} {b : Tilt.P} (h : Brim.Room n b) (pos : 0 < k)
+  (P : TwoBills.Bill (KingWindow.Diamond.ModTwo.Input k)) (law : KingWindow.Diamond.ModTwo.Market P) :
+  P.unit (Brim.batch R5.run n b k) < P.unit (Brim.batch Pulse.first n b k)
+Brim.robust_round {n k : ℕ} {b : Tilt.P} {J : Type} [Fintype J] (h : Brim.Room n b)
+  (P : TwoBills.Bill (KingWindow.Diamond.ModTwo.Input k)) (law : KingWindow.Diamond.ModTwo.Market P) (s : J → Bool)
+  (L R : J → KingWindow.Diamond.ModTwo.Pair k) {δ : ℝ} (d : 0 ≤ δ) (cap : δ ≤ √2)
+  (size : ↑(Fintype.card J) ≤ 2 ^ ((√2 - δ) * ↑k)) :
+  1 -
+      ↑(TwoBills.mistakes (TwoBills.residue (Brim.batch Pulse.first n b k)) (KingWindow.Diamond.ModTwo.total s L R)) /
+        4 ^ k ≤
+    TwoBills.loss (↑k) δ
+'Brim.counts' does not depend on any axioms
+'Pulse.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.illusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.wins_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.choose_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.must' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.even_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.indifferent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.robust_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.raw_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.Split.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brim.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Brim.wins_only {n : ℕ} {b : Tilt.P} (hr : Brim.Room n b) (i j a c : Bool) (w q : Tilt.P) :
+  (w, q) ∈ Pulse.play n (Tilt.add b (Brim.wk i j)) (Tilt.add b (Brim.queenAt a c)) b ↔
+    Pulse.Best n (Tilt.add b (Brim.wk i j)) (Tilt.add b (Brim.queenAt a c)) b w q
+Brim.even_clock {n : ℕ} {b : Tilt.P} (hr : Brim.Room n b) (i j a c : Bool) :
+  Brim.Can n b i j a c ↔ Even (sInf (Brim.Wins n b i j a c))
+Brim.must {n : ℕ} {b : Tilt.P} (hr : Brim.Room n b) (i j a c : Bool) :
+  Brim.Must n b i j a c ↔ i = c ∧ j = a ∧ ¬(i = true ∧ j = true)
+Brim.raw_growth {n k : ℕ} {b : Tilt.P} (hr : Brim.Room n b) (h : ℤ) (pos : 0 < k)
+  (P : TwoBills.Bill (KingWindow.Diamond.ModTwo.Input k)) (law : KingWindow.Diamond.ModTwo.Market P)
+  (mono : Brim.MonotoneEnds P) : P.unit (Brim.dataOf R5.run n b h k) < P.unit (Brim.dataOf Pulse.first n b h k)
+Brim.all_sizes {n k : ℕ} {b : Tilt.P} (K : Type) [Field K] [CharZero K] (hr : Brim.Room n b) (h : ℤ) (lo : h ≤ 1)
+  (hk : 1 ≤ k) :
+  (∃ A B, Latch.Represents (Brim.tab K R5.run n b h) (fun x => true) A B) ∧
+    (∀ (J : Type) [inst : Fintype J] (c : J → Bool) (A B : J → Latch.Sheets k K),
+        Latch.Represents (Brim.tab K R5.run n b h) c A B → 2 ^ k ≤ Fintype.card J) ∧
+      ∀ (J : Type) [inst : Fintype J] (c : J → Bool) (A B : J → Latch.Sheets k K),
+        Latch.Represents (Brim.tab K Pulse.first n b h) c A B → 2 ^ k < Fintype.card J
+'Tide.size' does not depend on any axioms
+'Tide.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tide.under_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tide.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.exact_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.wins_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.one_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.timely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.Lens.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.Table.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.Table.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.Table.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shoal.Table.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tide.classify {n : ℕ} {b : Tilt.P} {h : ℤ} {W Q : Tilt.P} (hr : Brim.Room n b) (s : OriginalSpec.Start n W Q b)
+  (limit : h ≤ 2 * b.1) :
+  (∃ k, ↑k ≤ h ∧ OriginalSpec.Win n k W Q b) ↔ Tide.menu b (Tilt.diff W b) (Tilt.diff Q b) h ≠ []
+Shoal.one_game {D E h i j a c : ℤ} {n : ℕ} (z : Shoal.Wide n D E h) (s : Shoal.Letters D E i j a c) :
+  have b := Shoal.black D h i j;
+  have u := Shoal.white D h i j;
+  have r := Shoal.lady D h a c;
+  OriginalSpec.Start n u r b ∧
+    R5.run n u r b = 2 * b.1 - 1 ∧
+      Pulse.first n u r b = Shoal.cost D h i j a c ∧
+        IsLeast (Shoal.contest n D h i j a c) (Shoal.cost D h i j a c).toNat
+Shoal.Table.response {k n : ℕ} {h : ℤ} (v : Shoal.Table.Enough n k h) (z : KingWindow.Diamond.ModTwo.Input k)
+  {w q : Tilt.P} (p : Pulse.Best n (Shoal.Table.W h z) (Shoal.Table.Q h z) (Shoal.Table.B h z) w q) :
+  Brim.closes n (Shoal.Table.B h z) w q ↔ z.1 = z.2
+Shoal.Table.jump {k n : ℕ} {h : ℤ} (v : Shoal.Table.Enough n k h) (pos : 0 < k)
+  (P : TwoBills.Bill (KingWindow.Diamond.ModTwo.Input k)) (law : KingWindow.Diamond.ModTwo.Market P)
+  (mono : Brim.MonotoneEnds P) : P.unit (Shoal.Table.table R5.run n h) < P.unit (Shoal.Table.table Pulse.first n h)
+'Gust.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shelf.valid' depends on axioms: [propext, Quot.sound]
+'Shelf.counts' depends on axioms: [propext, Quot.sound]
+'Shelf.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shelf.final_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shelf.under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shelf.too_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.all_decoys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.exact_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.one_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.Table.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.Table.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.Table.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.Table.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shelf.under {n : ℕ} {b u r w q : Tilt.P} (hr : Brim.Room n b) (s : Rect.Setup Tilt.queen (Rect.EqualQ.sq n) b u r) :
+  Tide.Under n b u r w q (2 * b.1 + 1) ↔ Rect.White Tilt.queen (Rect.EqualQ.sq n) b u r w q ∧ Shelf.Fast w q
+Gust.unchanged {n : ℕ} {b u r w q : Tilt.P} (room : Brim.Room n b)
+  (s : Rect.Setup Tilt.queen (Rect.EqualQ.sq n) b u r) :
+  Shelf.Fits Pulse.first n b u r w q 1 ↔ Shelf.Fits R5.run n b u r w q 1
+Gust.one_game {D E h i j a c : ℤ} {n : ℕ} (z : Gust.Wide n D E h) (s : Shoal.Letters D E i j a c) :
+  have b := Gust.black D h i j;
+  have u := Gust.white D h i j;
+  have r := Gust.lady D h a c;
+  OriginalSpec.Start n u r b ∧
+    R5.run n u r b = 2 * b.1 + 1 ∧
+      Pulse.first n u r b = 2 * b.1 + 1 ∧
+        Gust.twoRounds n u r b = 2 * b.1 + 1 ∧
+          Gust.threeRounds n u r b = Gust.cost D h i j a c ∧
+            IsLeast (Gust.contest n D h i j a c) (Gust.cost D h i j a c).toNat
+Gust.horizontal {D E h i j a c : ℤ} {n : ℕ} (z : Gust.Wide n D E h) (s : Shoal.Letters D E i j a c) :
+  have b := Gust.black D h i j;
+  have u := Gust.white D h i j;
+  have r := Gust.lady D h a c;
+  have t := Gust.lateral D h i c;
+  Pulse.Safe n u r b u t ∧ OriginalSpec.Attacked u t b ∧ (¬Pulse.Best n u r b u t ↔ i = c ∧ j = a)
+Gust.Table.jump {k n : ℕ} {h : ℤ} (v : Gust.Table.Enough n k h) (pos : 0 < k)
+  (P : TwoBills.Bill (KingWindow.Diamond.ModTwo.Input k)) (law : KingWindow.Diamond.ModTwo.Market P) :
+  P.unit (Gust.Table.table R5.run n h) = P.unit (Gust.Table.table Pulse.first n h) ∧
+    P.unit (Gust.Table.table Pulse.first n h) = P.unit (Gust.Table.table Gust.twoRounds n h) ∧
+      P.unit (Gust.Table.table Gust.twoRounds n h) < P.unit (Gust.Table.table Gust.threeRounds n h)
+Gust.Table.robust {k n : ℕ} {h : ℤ} {J : Type} [Fintype J] (v : Gust.Table.Enough n k h)
+  (P : TwoBills.Bill (KingWindow.Diamond.ModTwo.Input k)) (law : KingWindow.Diamond.ModTwo.Market P) (s : J → Bool)
+  (L R : J → KingWindow.Diamond.ModTwo.Pair k) {δ : ℝ} (d : 0 ≤ δ) (cap : δ ≤ √2)
+  (size : ↑(Fintype.card J) ≤ 2 ^ ((√2 - δ) * ↑k)) :
+  1 - ↑(TwoBills.mistakes (Gust.Table.lossMove n h) (KingWindow.Diamond.ModTwo.total s L R)) / 4 ^ k ≤
+      TwoBills.loss (↑k) δ ∧
+    1 - ↑(Gust.Table.wrong (Gust.Table.raw n h) (KingWindow.Diamond.ModTwo.total s L R)) / 4 ^ k ≤ TwoBills.loss (↑k) δ
+'Prism.exact_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prism.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compass.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compass.Frame.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compass.Frame.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compass.Frame.Form.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compass.Frame.two_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compass.Frame.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compass.solve {n : ℕ} {b r : Tilt.P} (p : Compass.Place n b r) :
+  IsLeast (Gust.Wins n b r) (Prism.time b r).toNat ∧
+    Gust.threeRounds n (Tilt.add b Gust.axis) (Tilt.add b r) b = Prism.time b r ∧
+      Gust.Plays n b r Gust.axis (Compass.choice r)
+Compass.Frame.two_impossible.{u} {A : Type u} [Nontrivial A] (L : Compass.Frame (A → Bool) (A → Bool)) :
+  ¬L.Form Compass.Frame.CleanBits
+Compass.Frame.sharp {n D E : ℕ} {h : ℤ} (d : 2 ≤ D) (e : 1 ≤ E) (l : 4 ≤ h) :
+  (∃ L,
+      L.Realizes n ∧
+        (∀ (i : Fin D), h ≤ L.X i) ∧ ∀ (i : Fin D) (j a : Fin E) (c : Fin D), Odd (L.Game n i j a c) ↔ i = c ∧ j = a) ↔
+    Gust.side (↑D) (↑E) h ≤ ↑n
+'Compass.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compass.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compass.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compass.one {n : ℕ} (h : 61 ≤ n) (i j a c : Bool) :
+  (Odd (Compass.fork.Game n i j a c) ↔ KingWindow.Diamond.Threshold.kept i j a c) ∧
+    (Compass.fork.Flag n i j a c ↔ KingWindow.Diamond.Threshold.kept i j a c) ∧
+      (Compass.xor4.Flag n i j a c ↔ (i ^^ j ^^ (a ^^ c)) = true)
+Compass.impossible {n k : ℕ} (d : 2 ≤ k) (L : Compass.Frame (KingWindow.Diamond.Word k) (KingWindow.Diamond.Word k))
+  (v : L.Realizes n) :
+  ¬∀ (i j a c : KingWindow.Diamond.Word k),
+      Odd (L.Game n i j a c) ↔ i = c ∧ j = a ∧ KingWindow.Diamond.Trident.disjoint i j
+'Compass.Triples.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compass.Triples.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compass.Triples.all {k m n : ℕ} (v : Gust.Table.Enough n k 4) (cover : k ≤ 3 * m)
+  (x y u t : KingWindow.Diamond.Word k) :
+  (Compass.Triples.guard n ((x, y), t, u) ∧
+      ∀ (p : Fin m),
+        Compass.Triples.board.Flag 89 (Compass.Triples.pick x ↑p) (Compass.Triples.pick y ↑p)
+          (Compass.Triples.pick u ↑p) (Compass.Triples.pick t ↑p)) ↔
+    x = t ∧ y = u ∧ KingWindow.Diamond.Trident.disjoint x y
+'TwoBills.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBills.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bend.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arc.gain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arc.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arc.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arc.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bend.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gust.Table.arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arc.sharp {Ω X : Type} [Fintype Ω] [Fintype X] [DecidableEq X] (l r : Ω → X × X) (Y Z : Ω → ℤ)
+  (b : ∀ (x : Ω), Y x = if l x = r x then 1 else 0) (p : 0 < TwoBills.energy Y) (P : TwoBills.Bill Ω)
+  (law : Arc.Spectra Y l r P) : Arc.tp Y Z ^ 2 ≤ Arc.size Z * (TwoBills.energy Y * P.unit Z)
+Bend.coverage {k : ℕ} {J K : Type} [Fintype J] [Fintype K] (law : Bend.Planar k) {u v R S t w : ℝ} (p : 0 < u)
+  (q : 0 < v) (e : u ^ 2 + v ^ 2 = (2 * ↑k) ^ 2) (a : 0 ≤ t) (b : t ≤ u) (c : 0 ≤ w) (d : w ≤ v)
+  (A B : J → KingWindow.Diamond.ModTwo.Pair k) (C D : K → KingWindow.Diamond.ModTwo.Pair k)
+  (j : ↑(Fintype.card J) ≤ 2 ^ R) (l : ↑(Fintype.card K) ≤ 2 ^ S) :
+  have Z := Bend.mixed A B C D;
+  have cap := Bend.fee (2 * ↑k) R u v t + Bend.fee (2 * ↑k) S v u w;
+  Arc.tp (KingWindow.Diamond.ModTwo.ideal k) Z ^ 2 ≤ Arc.size Z * (4 ^ k * cap) ∧
+    TwoBills.gain (KingWindow.Diamond.ModTwo.ideal k) Z ≤ cap
+Gust.Table.arc {k n : ℕ} {h : ℤ} {J K : Type} [Fintype J] [Fintype K] (v : Gust.Table.Enough n k h)
+  (law : Bend.Planar k) {R S : ℝ} (r : 0 ≤ R) (s : 0 ≤ S) (d : Bend.radius R S < 2 * ↑k)
+  (A B : J → KingWindow.Diamond.ModTwo.Pair k) (C D : K → KingWindow.Diamond.ModTwo.Pair k)
+  (j : ↑(Fintype.card J) ≤ 2 ^ R) (l : ↑(Fintype.card K) ≤ 2 ^ S) :
+  have Z := Bend.mixed A B C D;
+  have cap := Bend.estimate (2 * ↑k) R S;
+  Arc.tp (Gust.Table.lossMove n h) Z ^ 2 ≤ Arc.size Z * (4 ^ k * cap) ∧
+    1 - ↑(TwoBills.mistakes (Gust.Table.lossMove n h) Z) / 4 ^ k ≤ cap ∧
+      1 - ↑(Gust.Table.wrong (Gust.Table.raw n h) Z) / 4 ^ k ≤ cap
+'Depot.game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.noCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duet.Pattern.Fits.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duet.Board.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wheel.game {n m : ℕ} {b : ℤ} {i j k : Wheel.Key m} {a c' y a' c y' : Wheel.Letter m} (hb : 3 ≤ b) (ha : Wheel.Good b a)
+  (hc' : Wheel.Good b c') (hy : Wheel.Good b y) (ha' : Wheel.Good b a') (hc : Wheel.Good b c) (hy' : Wheel.Good b y')
+  (room : 24 * Wheel.radix b ^ m + 25 ≤ ↑n) :
+  have T := Wheel.radix b ^ m - 1;
+  have u := Wheel.left b i a c';
+  have v := Wheel.middle b j y a';
+  have w := Wheel.right b k c y';
+  have p := Depot.W T u v;
+  have q := Depot.Q T w 0;
+  have r := Depot.B T u v;
+  have t := Depot.check T u 0;
+  have len := 2 * r.1 + 2 - if Wheel.triple i j k a c' y a' c y' then 1 else 0;
+  OriginalSpec.Start n p q r ∧
+    R5.run n p q r = 2 * r.1 + 1 ∧
+      Pulse.first n p q r = 2 * r.1 + 1 ∧
+        Gust.twoRounds n p q r = 2 * r.1 + 1 ∧
+          Gust.threeRounds n p q r = len ∧
+            IsLeast (Depot.clock n T u v w 0) len.toNat ∧
+              Pulse.Safe n p q r p t ∧
+                OriginalSpec.Attacked p t r ∧ (Depot.lost n T u v w 0 ↔ Wheel.triple i j k a c' y a' c y')
+Wheel.reversal {m n : ℕ} (m5 : 5 ≤ m) {I J K : Type} [Fintype I] [Fintype J] [Fintype K] [Nonempty I] [Nontrivial J]
+  [Nonempty K] {p : Duet.Board I J K} (total : Fintype.card I * Fintype.card J * Fintype.card K = 65536 ^ m)
+  (s : p.Valid n) (tag : p.Triangle n) : 24 * Wheel.radix 33 ^ m + 25 < ↑n
+Duet.Board.minimum {I J K : Type} {p : Duet.Board I J K} {n : ℕ} [Fintype I] [Fintype J] [Fintype K] [Nonempty I]
+  [Nontrivial J] [Nonempty K] (s : p.Valid n) (w : p.Triangle n) :
+  8 * ↑(Fintype.card I) * ↑(Fintype.card J) * ↑(Fintype.card K) + 45 ≤ 5 * ↑n
+'Lift.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift.modularCosine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lift.modularCosine {Ω I X : Type} [Fintype Ω] [Fintype I] [Fintype X] (l r : Ω → I → X) (Z : Ω → ℤ)
+  (p : 0 < TwoBills.energy (Lift.target l r)) (P : TwoBills.Bill Ω)
+  (law : Lift.Spectra (Lift.target l r) (Lift.mismatch l r) P) :
+  Arc.tp (Lift.target l r) Z ^ 2 ≤ Arc.size Z * (TwoBills.energy (Lift.target l r) * P.unit Z) ∧
+    TwoBills.gain (Lift.target l r) Z ≤ P.unit Z
+Lift.sharp {Ω I : Type} [Fintype Ω] [Fintype I] {d : Ω → I → ℤ} (Y Z : Ω → ℤ) (s : Lift.Pattern Y d)
+  (p : 0 < TwoBills.energy Y) (P : TwoBills.Bill Ω) (law : Lift.Spectra Y d P) :
+  Arc.tp Y Z ^ 2 ≤ Arc.size Z * (TwoBills.energy Y * P.unit Z)
+'Basin.bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Basin.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Basin.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Basin.sample {I : Type} [Fintype I] {x z f L : I → ℝ} {t : ℝ} (bins : Fintype.card I ≤ 1025) (xx : ∀ (i : I), 0 < x i)
+  (ff : ∀ (i : I), 0 ≤ f i) (dense : ∀ (i : I), 5 / 8 * x i ≤ z i)
+  (bill : ∀ (i : I), z i ^ 2 * 2 ^ (Basin.slope * L i - 384 / 5) ≤ 2 * x i * (z i + f i))
+  (width : ∀ (i : I), x i = 2 ^ L i) (hits : t ≤ 2 * ∑ i, x i) (precision : ∑ i, f i ≤ t) : t < 2 ^ 1594
+'Pool.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.plainRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.selectedRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.equalSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.Rack.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.Board.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pool.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pool.Seat.Result (n : ℕ) (x y a c : ℤ) (F : Prop) [Decidable F] : Prop
+Pool.game {d m n : ℕ} (dd : 7 ≤ d) (mm : 1 ≤ m) (size : Pool.width d m ≤ ↑n) (x y : Pool.Pair d m)
+  (a c : Pool.End d m) :
+  Pool.Seat.Result n (Pool.plateX x) (Pool.plateY y) (Pool.plateA a) (Pool.plateC c) (Pool.selected x y a c)
+Pool.reversal {d m n : ℕ} {p : Pool.Board d m} (dd : 7 ≤ d) (mm : 1 ≤ m) (s : p.Valid n) (t : p.Correct n) :
+  Pool.width d m < ↑n
+Pool.sample :
+  Pool.width 7 1 = 83968036 ∧
+    4 * 7 ^ 4 = 9604 ∧
+      8 * 7 ^ 8 = 46118408 ∧
+        (∀ (p : Pool.Board 7 1) (n : ℕ), p.Valid n → p.Correct n → 85141682 ≤ n) ∧
+          ∀ (x y : Pool.Pair 7 1) (a c : Pool.End 7 1),
+            Pool.Seat.Result 83968036 (Pool.plateX x) (Pool.plateY y) (Pool.plateA a) (Pool.plateC c)
+              (Pool.selected x y a c)
+'Rain.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rain.owners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rain.binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rain.choose_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rain.owned' depends on axioms: [propext]
+'Rain.disjoint_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rain.owners {U I : Type} [Fintype U] [Fintype I] {n r k : ℕ} (rel : U → I → Prop)
+  [dr : (x : U) → (i : I) → Decidable (rel x i)] (cnt : Fintype.card U ≤ 2 ^ n)
+  (deg : ∀ (x : U), Fintype.card { i // rel x i } = r) (w : 0 < r) (t : r ≤ Fintype.card I)
+  (h : (n + 1) * Fintype.card I ≤ k * r) : ∃ ticket owner, ∀ (x : U), rel x (ticket (owner x))
+Rain.root {L C t : ℝ} (p : 0 < t) (s : Rain.Steps L C) (k : ℕ) :
+  ∃ z, Rain.Tree L C t k 0 0 z ∧ z ≤ 2 ^ (2 * t + ↑k * (C + L ^ 2 / t))
+'Drift.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.exact_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.charged_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Drift.total (r : ℚ) (b : Bool) (l : List Drift.State) :
+  (List.map Drift.bill (Drift.tree r b l)).sum ≤ 2 * (2 + 2 ^ (1 / √2)) ^ l.length
+'Sail.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sail.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sail.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sail.same_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sail.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sail.binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sail.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sail.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sail.sharp_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sail.bound (r : ℚ) (C B : ℝ)
+  (haveD :
+    ∀ (X : Type) [inst : Fintype X], ∃ n c, Sail.PaidBy (Sail.batch X Sail.small) c ∧ ↑n ≤ C * B ^ Fintype.card X)
+  (k : ℕ) : ∃ N x c A B', Latch.Represents (Hinge.model r) c A B' ∧ ↑(Fintype.card N) ≤ C * (B + 1) ^ k
+Sail.sharp_floor {k m n : ℝ} (hk : 1 ≤ k) (hm : 0 ≤ m) (hn : 0 ≤ n) (bound : Sail.Traffic k m n (√2 * k)) :
+  2 ^ (√2 * k - √(2 * √2 * k - 1)) ≤ m + n
+'Kite.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kite.ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kite.unique_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kite.min89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kite.min77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kite.min105' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kite.min89 {L : Kite.Grid} {F : Kite.Pattern} {n : ℕ} (p : Kite.Plays n F L)
+  (k : Kite.key F = { a := 14, b := 14, c := 1, d := 0 }) : 89 ≤ n
+Kite.min105 {L : Kite.Grid} {F : Kite.Pattern} {n : ℕ} (p : Kite.Far n F L)
+  (k : Kite.key F = { a := 1, b := 14, c := 1, d := 0 }) : 105 ≤ n
+'Kite.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kite.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kite.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kite.inverse (F : Kite.Pattern) :
+  Kite.Realizable F ↔ Kite.test (Kite.key F).a (Kite.key F).b (Kite.key F).c (Kite.key F).d = true
+Kite.exactly :
+  Kite.catalogue.Nodup ∧
+    Kite.catalogue.length = 3465 ∧ ∀ (s : Kite.Key), s ∈ Kite.catalogue ↔ ∃ F, Kite.key F = s ∧ Kite.Realizable F
+Kite.minimum : IsLeast {n | Kite.Family n} 89 ∧ IsLeast {n | Kite.Distant n} 105
+TempoAudit 16.30s

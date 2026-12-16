@@ -1,0 +1,10 @@
+local rational end maps: 80/80
+all inputs at k = 1 checked = 16
+all inputs at k = 2 checked = 256
+all inputs at k = 3 checked = 4096
+all inputs at k = 4 checked = 65536
+all inputs at k = 5 checked = 1048576
+k 32 terms below 2^58 direct 2^64
+k 64 terms below 2^116 direct 2^128
+k 128 terms below 2^231 direct 2^256
+overlap filter checked at 9 additional sizes (not exhaustive boards)

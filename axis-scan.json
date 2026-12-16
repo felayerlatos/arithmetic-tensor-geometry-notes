@@ -1,0 +1,1678 @@
+[
+  {
+    "n": 9,
+    "kind": "entry",
+    "board_B": [
+      6,
+      4
+    ],
+    "candidates": 103,
+    "win_by_2": 0,
+    "queen_targets": 6,
+    "factor_leak_tables": 0,
+    "factor_false_positives": 0,
+    "move_projection_phantoms": 86,
+    "delaying_projection_phantoms": 86,
+    "sample_cross": [],
+    "sample_phantom": [
+      {
+        "W": [
+          2,
+          2
+        ],
+        "Q0": [
+          1,
+          0
+        ],
+        "B": [
+          6,
+          4
+        ],
+        "Q1": [
+          3,
+          2
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "delays": [
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "phantoms": [
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ]
+        ]
+      },
+      {
+        "W": [
+          2,
+          2
+        ],
+        "Q0": [
+          1,
+          0
+        ],
+        "B": [
+          6,
+          4
+        ],
+        "Q1": [
+          4,
+          3
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            5,
+            5
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "delays": [
+          [
+            5,
+            5
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "phantoms": [
+          [
+            5,
+            4
+          ]
+        ]
+      }
+    ],
+    "sample_delay": [
+      {
+        "W": [
+          2,
+          2
+        ],
+        "Q0": [
+          1,
+          0
+        ],
+        "B": [
+          6,
+          4
+        ],
+        "Q1": [
+          3,
+          2
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "delays": [
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "phantoms": [
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ]
+        ]
+      },
+      {
+        "W": [
+          2,
+          2
+        ],
+        "Q0": [
+          1,
+          0
+        ],
+        "B": [
+          6,
+          4
+        ],
+        "Q1": [
+          4,
+          3
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            5,
+            5
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "delays": [
+          [
+            5,
+            5
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "phantoms": [
+          [
+            5,
+            4
+          ]
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "Q1": [
+          3,
+          2
+        ],
+        "defined": 18,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          4,
+          3
+        ],
+        "defined": 17,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          5,
+          4
+        ],
+        "defined": 17,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          6,
+          5
+        ],
+        "defined": 17,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          7,
+          6
+        ],
+        "defined": 17,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          8,
+          7
+        ],
+        "defined": 17,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      }
+    ],
+    "legal_masks": 23,
+    "delay_masks": 23,
+    "nonstay_phantoms": 86,
+    "factor_examples": []
+  },
+  {
+    "n": 11,
+    "kind": "entry",
+    "board_B": [
+      7,
+      5
+    ],
+    "candidates": 103,
+    "win_by_2": 0,
+    "queen_targets": 6,
+    "factor_leak_tables": 0,
+    "factor_false_positives": 0,
+    "move_projection_phantoms": 86,
+    "delaying_projection_phantoms": 86,
+    "sample_cross": [],
+    "sample_phantom": [
+      {
+        "W": [
+          3,
+          3
+        ],
+        "Q0": [
+          1,
+          0
+        ],
+        "B": [
+          7,
+          5
+        ],
+        "Q1": [
+          4,
+          3
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "delays": [
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "phantoms": [
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ]
+        ]
+      },
+      {
+        "W": [
+          3,
+          3
+        ],
+        "Q0": [
+          1,
+          0
+        ],
+        "B": [
+          7,
+          5
+        ],
+        "Q1": [
+          5,
+          4
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "delays": [
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "phantoms": [
+          [
+            6,
+            5
+          ]
+        ]
+      }
+    ],
+    "sample_delay": [
+      {
+        "W": [
+          3,
+          3
+        ],
+        "Q0": [
+          1,
+          0
+        ],
+        "B": [
+          7,
+          5
+        ],
+        "Q1": [
+          4,
+          3
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "delays": [
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "phantoms": [
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ]
+        ]
+      },
+      {
+        "W": [
+          3,
+          3
+        ],
+        "Q0": [
+          1,
+          0
+        ],
+        "B": [
+          7,
+          5
+        ],
+        "Q1": [
+          5,
+          4
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "delays": [
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "phantoms": [
+          [
+            6,
+            5
+          ]
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "Q1": [
+          4,
+          3
+        ],
+        "defined": 18,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          5,
+          4
+        ],
+        "defined": 17,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          6,
+          5
+        ],
+        "defined": 17,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          7,
+          6
+        ],
+        "defined": 17,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          8,
+          7
+        ],
+        "defined": 17,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          9,
+          8
+        ],
+        "defined": 17,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      }
+    ],
+    "legal_masks": 23,
+    "delay_masks": 23,
+    "nonstay_phantoms": 86,
+    "factor_examples": []
+  },
+  {
+    "n": 9,
+    "kind": "edge",
+    "board_B": [
+      8,
+      8
+    ],
+    "candidates": 125,
+    "win_by_2": 14,
+    "queen_targets": 7,
+    "factor_leak_tables": 2,
+    "factor_false_positives": 2,
+    "move_projection_phantoms": 15,
+    "delaying_projection_phantoms": 15,
+    "sample_cross": [],
+    "sample_phantom": [
+      {
+        "W": [
+          4,
+          4
+        ],
+        "Q0": [
+          5,
+          4
+        ],
+        "B": [
+          8,
+          8
+        ],
+        "Q1": [
+          5,
+          5
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "delays": [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "phantoms": [
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "W": [
+          4,
+          5
+        ],
+        "Q0": [
+          5,
+          4
+        ],
+        "B": [
+          8,
+          8
+        ],
+        "Q1": [
+          5,
+          5
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "delays": [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "phantoms": [
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      }
+    ],
+    "sample_delay": [
+      {
+        "W": [
+          4,
+          4
+        ],
+        "Q0": [
+          5,
+          4
+        ],
+        "B": [
+          8,
+          8
+        ],
+        "Q1": [
+          5,
+          5
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "delays": [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "phantoms": [
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "W": [
+          4,
+          5
+        ],
+        "Q0": [
+          5,
+          4
+        ],
+        "B": [
+          8,
+          8
+        ],
+        "Q1": [
+          5,
+          5
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "delays": [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "phantoms": [
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "Q1": [
+          5,
+          5
+        ],
+        "defined": 19,
+        "wins": 4,
+        "leakage": [
+          [
+            6,
+            6
+          ]
+        ],
+        "positive_x_signatures": 2
+      },
+      {
+        "Q1": [
+          5,
+          6
+        ],
+        "defined": 18,
+        "wins": 1,
+        "leakage": [],
+        "positive_x_signatures": 1
+      },
+      {
+        "Q1": [
+          5,
+          7
+        ],
+        "defined": 17,
+        "wins": 4,
+        "leakage": [],
+        "positive_x_signatures": 2
+      },
+      {
+        "Q1": [
+          5,
+          8
+        ],
+        "defined": 16,
+        "wins": 3,
+        "leakage": [
+          [
+            6,
+            6
+          ]
+        ],
+        "positive_x_signatures": 2
+      },
+      {
+        "Q1": [
+          6,
+          5
+        ],
+        "defined": 19,
+        "wins": 1,
+        "leakage": [],
+        "positive_x_signatures": 1
+      },
+      {
+        "Q1": [
+          7,
+          6
+        ],
+        "defined": 18,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          8,
+          7
+        ],
+        "defined": 18,
+        "wins": 1,
+        "leakage": [],
+        "positive_x_signatures": 1
+      }
+    ],
+    "legal_masks": 6,
+    "delay_masks": 6,
+    "nonstay_phantoms": 15,
+    "factor_examples": [
+      {
+        "missed": {
+          "W": [
+            6,
+            6
+          ],
+          "Q0": [
+            5,
+            4
+          ],
+          "B": [
+            8,
+            8
+          ],
+          "Q1": [
+            5,
+            5
+          ],
+          "win_by_2": false,
+          "replies": [
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              7
+            ]
+          ],
+          "delays": [
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              7
+            ]
+          ]
+        },
+        "x_pass": {
+          "W": [
+            6,
+            7
+          ],
+          "Q0": [
+            5,
+            4
+          ],
+          "B": [
+            8,
+            8
+          ],
+          "Q1": [
+            5,
+            5
+          ],
+          "win_by_2": true,
+          "replies": [
+            [
+              8,
+              7
+            ]
+          ],
+          "delays": []
+        },
+        "y_pass": {
+          "W": [
+            7,
+            6
+          ],
+          "Q0": [
+            5,
+            4
+          ],
+          "B": [
+            8,
+            8
+          ],
+          "Q1": [
+            5,
+            5
+          ],
+          "win_by_2": true,
+          "replies": [
+            [
+              7,
+              8
+            ]
+          ],
+          "delays": []
+        }
+      },
+      {
+        "missed": {
+          "W": [
+            6,
+            6
+          ],
+          "Q0": [
+            5,
+            4
+          ],
+          "B": [
+            8,
+            8
+          ],
+          "Q1": [
+            5,
+            8
+          ],
+          "win_by_2": false,
+          "replies": [
+            [
+              8,
+              7
+            ]
+          ],
+          "delays": [
+            [
+              8,
+              7
+            ]
+          ]
+        },
+        "x_pass": {
+          "W": [
+            6,
+            8
+          ],
+          "Q0": [
+            5,
+            4
+          ],
+          "B": [
+            8,
+            8
+          ],
+          "Q1": [
+            5,
+            8
+          ],
+          "win_by_2": true,
+          "replies": [
+            [
+              8,
+              7
+            ]
+          ],
+          "delays": []
+        },
+        "y_pass": {
+          "W": [
+            7,
+            6
+          ],
+          "Q0": [
+            5,
+            4
+          ],
+          "B": [
+            8,
+            8
+          ],
+          "Q1": [
+            5,
+            8
+          ],
+          "win_by_2": true,
+          "replies": [],
+          "delays": []
+        }
+      }
+    ]
+  },
+  {
+    "n": 11,
+    "kind": "edge",
+    "board_B": [
+      10,
+      10
+    ],
+    "candidates": 125,
+    "win_by_2": 14,
+    "queen_targets": 7,
+    "factor_leak_tables": 2,
+    "factor_false_positives": 2,
+    "move_projection_phantoms": 15,
+    "delaying_projection_phantoms": 15,
+    "sample_cross": [],
+    "sample_phantom": [
+      {
+        "W": [
+          6,
+          6
+        ],
+        "Q0": [
+          7,
+          6
+        ],
+        "B": [
+          10,
+          10
+        ],
+        "Q1": [
+          7,
+          7
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "delays": [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "phantoms": [
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      {
+        "W": [
+          6,
+          7
+        ],
+        "Q0": [
+          7,
+          6
+        ],
+        "B": [
+          10,
+          10
+        ],
+        "Q1": [
+          7,
+          7
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "delays": [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "phantoms": [
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ]
+        ]
+      }
+    ],
+    "sample_delay": [
+      {
+        "W": [
+          6,
+          6
+        ],
+        "Q0": [
+          7,
+          6
+        ],
+        "B": [
+          10,
+          10
+        ],
+        "Q1": [
+          7,
+          7
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "delays": [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "phantoms": [
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      {
+        "W": [
+          6,
+          7
+        ],
+        "Q0": [
+          7,
+          6
+        ],
+        "B": [
+          10,
+          10
+        ],
+        "Q1": [
+          7,
+          7
+        ],
+        "win_by_2": false,
+        "replies": [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "delays": [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "phantoms": [
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ]
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "Q1": [
+          7,
+          7
+        ],
+        "defined": 19,
+        "wins": 4,
+        "leakage": [
+          [
+            8,
+            8
+          ]
+        ],
+        "positive_x_signatures": 2
+      },
+      {
+        "Q1": [
+          7,
+          8
+        ],
+        "defined": 18,
+        "wins": 1,
+        "leakage": [],
+        "positive_x_signatures": 1
+      },
+      {
+        "Q1": [
+          7,
+          9
+        ],
+        "defined": 17,
+        "wins": 4,
+        "leakage": [],
+        "positive_x_signatures": 2
+      },
+      {
+        "Q1": [
+          7,
+          10
+        ],
+        "defined": 16,
+        "wins": 3,
+        "leakage": [
+          [
+            8,
+            8
+          ]
+        ],
+        "positive_x_signatures": 2
+      },
+      {
+        "Q1": [
+          8,
+          7
+        ],
+        "defined": 19,
+        "wins": 1,
+        "leakage": [],
+        "positive_x_signatures": 1
+      },
+      {
+        "Q1": [
+          9,
+          8
+        ],
+        "defined": 18,
+        "wins": 0,
+        "leakage": [],
+        "positive_x_signatures": 0
+      },
+      {
+        "Q1": [
+          10,
+          9
+        ],
+        "defined": 18,
+        "wins": 1,
+        "leakage": [],
+        "positive_x_signatures": 1
+      }
+    ],
+    "legal_masks": 6,
+    "delay_masks": 6,
+    "nonstay_phantoms": 15,
+    "factor_examples": [
+      {
+        "missed": {
+          "W": [
+            8,
+            8
+          ],
+          "Q0": [
+            7,
+            6
+          ],
+          "B": [
+            10,
+            10
+          ],
+          "Q1": [
+            7,
+            7
+          ],
+          "win_by_2": false,
+          "replies": [
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              9
+            ]
+          ],
+          "delays": [
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              9
+            ]
+          ]
+        },
+        "x_pass": {
+          "W": [
+            8,
+            9
+          ],
+          "Q0": [
+            7,
+            6
+          ],
+          "B": [
+            10,
+            10
+          ],
+          "Q1": [
+            7,
+            7
+          ],
+          "win_by_2": true,
+          "replies": [
+            [
+              10,
+              9
+            ]
+          ],
+          "delays": []
+        },
+        "y_pass": {
+          "W": [
+            9,
+            8
+          ],
+          "Q0": [
+            7,
+            6
+          ],
+          "B": [
+            10,
+            10
+          ],
+          "Q1": [
+            7,
+            7
+          ],
+          "win_by_2": true,
+          "replies": [
+            [
+              9,
+              10
+            ]
+          ],
+          "delays": []
+        }
+      },
+      {
+        "missed": {
+          "W": [
+            8,
+            8
+          ],
+          "Q0": [
+            7,
+            6
+          ],
+          "B": [
+            10,
+            10
+          ],
+          "Q1": [
+            7,
+            10
+          ],
+          "win_by_2": false,
+          "replies": [
+            [
+              10,
+              9
+            ]
+          ],
+          "delays": [
+            [
+              10,
+              9
+            ]
+          ]
+        },
+        "x_pass": {
+          "W": [
+            8,
+            10
+          ],
+          "Q0": [
+            7,
+            6
+          ],
+          "B": [
+            10,
+            10
+          ],
+          "Q1": [
+            7,
+            10
+          ],
+          "win_by_2": true,
+          "replies": [
+            [
+              10,
+              9
+            ]
+          ],
+          "delays": []
+        },
+        "y_pass": {
+          "W": [
+            9,
+            8
+          ],
+          "Q0": [
+            7,
+            6
+          ],
+          "B": [
+            10,
+            10
+          ],
+          "Q1": [
+            7,
+            10
+          ],
+          "win_by_2": true,
+          "replies": [],
+          "delays": []
+        }
+      }
+    ]
+  }
+]

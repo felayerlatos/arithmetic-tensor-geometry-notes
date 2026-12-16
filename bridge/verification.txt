@@ -1,0 +1,64 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+B479229D36BFC2EC5636E92670717CB2068FD896417E1583147F5AC44696410E  OriginalSpec.lean
+551A651769DC2FBF372280F2840CC98A90A69C09641C778D362AE059EC74645F  Crossing.lean
+0621C6142CB84953143660DE3632C621621A3FDBBC1690CECD058EF09053B014  Threshold.lean
+17E03052E7624C45EDBE365C72765C92671D81BC3901D659BDA40A7655ADBF47  columns.py
+C211EAF8EB3A716F37180FB726A006803A8E66E13D8E1B8513205A0D94197BD2  AxisBridge.lean
+065D1275E2DBB6C1E71ADEB00C902AA0A97ADAD9819238ED16B8954CF3D8CA7D  Network.lean
+148419AE075716803CD445B656CB103CD3E04ECBFB374356F432104B3AD0FDC5  Tagged.lean
+F5B6287995AD83E9AE461035E9A2A50150296757D9E8F5B011805DF6BC39859D  check.py
+'ClockCrossing.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockCrossing.noHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.distribution_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.stable_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.no_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Five.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Copy.leftStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Copy.rightStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Copy.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Copy.copy_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Copy.uncopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.fixed_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Channel.play_iff' depends on axioms: [propext, Quot.sound]
+'AxisBridge.Channel.cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Channel.raw_exact' depends on axioms: [propext, Quot.sound]
+'AxisBridge.honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.labels_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.labels_upper' depends on axioms: [propext, Quot.sound]
+'AxisBridge.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.no_short_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Network.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Network.FiveCost.one_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisBridge.Network.FiveCost.five_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.Tagged.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.Tagged.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.Tagged.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.Tagged.norm_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.Tagged.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockThreshold.Tagged.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+toy, not chess: fixed-lane sum of excess jumps: 100 column coverage: 40
+order: fixed transverse coordinate / upward / both directions / direct
+42 rows (1072, 1798, 1798, 1798) mass (2098, 3830, 3833, 3833) upward gaps 2
+  gaps [((7, 14), (40, 10), 18, (0, 1, 3, 3)), ((7, 14), (41, 10), 18, (1, 2, 3, 3))]
+  strong separation (rows, lower, true best-4 misses on those rows): [(34, 34, 142), (0, 0, 0)]
+  example (r,bound,gap,B,S,q,p): (0, 1, 2, (7, 14), (6, 17), 18, [[42, 47, 47], [38, 38, 38, 38, 38], [40], [53], [51, 51]])
+36 rows (650, 695, 695, 695) mass (650, 695, 695, 695) upward gaps 0
+  strong separation (rows, lower, true best-4 misses on those rows): [(43, 43, 105), (0, 0, 0)]
+  example (r,bound,gap,B,S,q,p): (0, 1, 2, (6, 12), (0, 13), 16, [[41, 41, 44], [37, 37, 37, 37, 37], [33], [49], [39]])
+39 rows (0, 273, 273, 273) mass (0, 546, 546, 546) upward gaps 0
+45 rows (480, 529, 529, 529) mass (960, 1489, 1489, 1489) upward gaps 0
+  strong separation (rows, lower, true best-4 misses on those rows): [(21, 21, 42), (0, 0, 0)]
+  example (r,bound,gap,B,S,q,p): (0, 1, 1, (6, 14), (39, 30), 18, [[39], [38], [40, 40, 40, 40, 41], [54], [52]])
+valid-domain rows: 456 successes: 28 decoded keys: 372 labels: 4
+minor: 4 ['1111', '0111', '0011', '0001']
+minor: 5 ['11111', '01000', '00111', '00011', '00001']
+9-board collision, next legal masks: [(4, 3), (4, 4), (5, 4), (6, 3), (6, 4)] [(5, 4), (6, 3), (6, 4)]
+Scale: initial and after one pair of moves: [9, 7, 8, 6]
+42-board sliders, plain row diagonal, occurrence diagonal: 1354 1798 3833
+OK

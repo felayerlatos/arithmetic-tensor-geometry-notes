@@ -1,0 +1,181 @@
+{
+  "device": "NVIDIA GeForce RTX 5090 D v2",
+  "runs": [
+    {
+      "width": 2,
+      "start": 8,
+      "last": 27,
+      "pairs": 440,
+      "injective": 440,
+      "answer": [
+        27,
+        2,
+        4,
+        3,
+        8
+      ],
+      "seconds": 0.014708,
+      "download_bytes": 240
+    },
+    {
+      "width": 3,
+      "start": 27,
+      "last": 88,
+      "pairs": 20336,
+      "injective": 10719,
+      "answer": [
+        88,
+        23,
+        36,
+        0,
+        36
+      ],
+      "seconds": 0.051896,
+      "download_bytes": 744
+    },
+    {
+      "width": 4,
+      "start": 64,
+      "last": 175,
+      "pairs": 171920,
+      "injective": 47848,
+      "answer": [
+        175,
+        5,
+        30,
+        5,
+        20
+      ],
+      "seconds": 0.085686,
+      "download_bytes": 1344
+    },
+    {
+      "width": 5,
+      "start": 125,
+      "last": 288,
+      "pairs": 778221,
+      "injective": 132604,
+      "answer": [
+        288,
+        6,
+        42,
+        6,
+        30
+      ],
+      "seconds": 0.059233,
+      "download_bytes": 1968
+    },
+    {
+      "width": 6,
+      "start": 216,
+      "last": 441,
+      "pairs": 2782738,
+      "injective": 219421,
+      "answer": [
+        441,
+        7,
+        56,
+        7,
+        42
+      ],
+      "seconds": 0.022497,
+      "download_bytes": 2712
+    },
+    {
+      "width": 7,
+      "start": 343,
+      "last": 640,
+      "pairs": 8364711,
+      "injective": 516317,
+      "answer": [
+        640,
+        8,
+        72,
+        8,
+        56
+      ],
+      "seconds": 0.174915,
+      "download_bytes": 3576
+    },
+    {
+      "width": 8,
+      "start": 512,
+      "last": 891,
+      "pairs": 22021760,
+      "injective": 670950,
+      "answer": [
+        891,
+        9,
+        90,
+        9,
+        72
+      ],
+      "seconds": 0.194427,
+      "download_bytes": 4560
+    },
+    {
+      "width": 9,
+      "start": 729,
+      "last": 1200,
+      "pairs": 52234234,
+      "injective": 1177781,
+      "answer": [
+        1200,
+        10,
+        110,
+        10,
+        90
+      ],
+      "seconds": 0.283206,
+      "download_bytes": 5664
+    },
+    {
+      "width": 10,
+      "start": 1000,
+      "last": 1573,
+      "pairs": 113899968,
+      "injective": 1540070,
+      "answer": [
+        1573,
+        11,
+        132,
+        11,
+        110
+      ],
+      "seconds": 0.632112,
+      "download_bytes": 6888
+    },
+    {
+      "width": 11,
+      "start": 1331,
+      "last": 2016,
+      "pairs": 231751380,
+      "injective": 2704116,
+      "answer": [
+        2016,
+        12,
+        156,
+        12,
+        132
+      ],
+      "seconds": 0.973058,
+      "download_bytes": 8232
+    },
+    {
+      "width": 12,
+      "start": 1728,
+      "last": 2535,
+      "pairs": 444985800,
+      "injective": 2749835,
+      "answer": [
+        2535,
+        13,
+        182,
+        13,
+        156
+      ],
+      "seconds": 1.294097,
+      "download_bytes": 9696
+    }
+  ]
+}

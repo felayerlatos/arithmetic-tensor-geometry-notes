@@ -1,0 +1,14 @@
+signed Newton equations and weighted coefficient counts: 15 cases
+k=1 m=0: rectangles=0 heavy_support=0 full_inputs=16
+k=2 m=0: rectangles=4 heavy_support=8 full_inputs=256
+k=3 m=0: rectangles=20 heavy_support=96 full_inputs=4096
+k=4 m=0: rectangles=72 heavy_support=800 full_inputs=65536
+k=4 m=1: rectangles=16 heavy_support=96 full_inputs=65536
+k=4 m=2: rectangles=0 heavy_support=0 full_inputs=65536
+k=5 m=1: rectangles=112 heavy_support=1600 full_inputs=0
+k=6 m=2: rectangles=64 heavy_support=1280 full_inputs=0
+k=7 m=2: rectangles=576 heavy_support=26880 full_inputs=0
+k=128 log2 bound 230.785418617 -> 230.189919818; term-budget reduction 33.818440%
+delta=0.015: light=1.8052802321 heavy=1.8044674913
+delta=0.015149: light=1.8052201066 heavy=1.8052169372
+exact finite identities passed; logs and entropy are decimal estimates

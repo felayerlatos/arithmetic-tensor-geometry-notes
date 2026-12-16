@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:">
+<title>四着最优棋里的交叉张量 · KQK 研究台</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4ec;--card:#fffefa;--ink:#162f2c;--muted:#536965;--green:#126957;--dim:#e2ece6;--amber:#a35308;--rule:#d6dfd7;--bold:#0f453c;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1194px;margin:0 auto;padding:32px clamp(16px,3vw,44px) 52px}h1,h2,h3,p{margin:0}h1{font:600 clamp(30px,3.5vw,46px)/1.24 Georgia,"Songti SC",SimSun,serif;letter-spacing:.015em;margin:.32em 0}
+h2{font-size:19px;line-height:1.5}h3{font-size:16px}button,select{color:inherit;font:inherit;background:var(--card);border:1px solid var(--rule);border-radius:9px;cursor:pointer;min-height:38px;padding:6px 12px}button:hover,select:hover{border-color:var(--green)}button:focus-visible,select:focus-visible{outline:3px solid #d89233;outline-offset:2px}
+button[aria-pressed=true],button.on{background:var(--bold);border-color:var(--bold);color:white}
+section,.panel{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:clamp(16px,2vw,25px)}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:8px}.dim,small{color:var(--muted);font-size:13px}
+[hidden]{display:none!important}.piececontrols{display:flex;gap:7px;padding-top:14px;align-items:center}
+.piececontrols button{flex:1;font-size:14px;padding:5px 7px;min-width:0}
+.boardwrap{width:min(100%,380px);margin:13px auto 12px}.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid #88998b;position:relative;isolation:isolate}
+.cell{position:relative;background:#eef0df;display:grid;place-items:center;min-width:0;min-height:0;aspect-ratio:1}
+.cell.b{background:#88a99b}.cell .lab{position:absolute;left:3px;top:0;font-size:10px;color:#2a5547}.cell .file{left:auto;bottom:0;top:auto;right:3px}
+.piece{font:32px/1 "Segoe UI Symbol","DejaVu Sans",sans-serif;position:relative;z-index:2;color:#0f2828}
+.piece.w{color:white;text-shadow:0 1px 1px #153a32,0 -1px 1px #153a32,1px 0 1px #153a32,-1px 0 1px #153a32}
+.cell.changed{box-shadow:inset 0 0 0 2px #b65c13;background:#f9db9e}.cell.b.changed{background:#eeb968}
+.dot{width:24%;height:24%;border-radius:50%;background:#14594d;box-shadow:0 0 0 1px #faf4e9}.take{position:absolute;inset:9%;border:3px solid #ae3822;border-radius:50%;z-index:3}
+.key{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.key i{display:inline-block;vertical-align:middle;width:12px;height:12px;border:1px solid #975410;background:#f9db9e;margin-right:5px}
+.key i.d{background:#14594d;border:none;border-radius:50%;width:9px;height:9px}.key i.t{background:none;border:2px solid #ae3822;border-radius:50%}
+main{max-width:1160px}a{color:var(--green);text-underline-offset:3px}
+.strap{color:var(--green);font:600 13px/1.5 var(--mono);letter-spacing:.14em}
+.intro{font-size:16px;color:#485e57;max-width:970px;margin:4px 0 21px}
+.upper,.bottom{display:grid;grid-template-columns: .88fr 1.25fr;gap:16px}
+.bottom{grid-template-columns:1.25fr 1fr;margin-top:16px}
+h2 b{color:var(--green)}.meta{font-size:13px;color:var(--muted)}
+.boardwrap{max-width:362px;width:100%;margin:14px auto 10px}
+.hold{position:absolute;inset:26%;border-radius:50%;background:#faebc5;color:#803b09;font-weight:700;text-align:center;display:grid;place-items:center;font:700 16px/1 sans-serif}
+.stamp{background:#185748;color:white;font:600 13px/1.2 var(--mono);width:52%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;box-shadow:0 0 0 1px #efefe6}
+.read{color:var(--muted);font-size:14px;min-height:45px;margin-top:9px;text-align:center}
+.read strong{color:var(--ink)}.two,.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 16px}
+.two button{font-size:14px;padding:9px 4px}
+.pick{margin-bottom:14px}.pick button{text-align:left;padding:9px 13px;display:flex;align-items:center;justify-content:space-between;min-height:56px}
+.pick button>span{display:flex;flex-direction:column;font:600 17px/1.4 var(--mono)}
+.pick small{display:block;font:12px/1.5 "Microsoft YaHei UI",sans-serif;opacity:.9;color:inherit}
+.pick b{font:600 18px/1.2 var(--mono);letter-spacing:.08em}
+.pick button:disabled{cursor:default;color:#89968f;border-style:dashed;background:#f2f4ef}
+.viz{border-top:1px solid var(--rule);padding-top:12px;display:grid;grid-template-columns:minmax(186px,.95fr) 1fr;gap:20px;align-items:center}
+.viz svg{width:100%;max-width:245px;margin:auto;display:block;overflow:visible}
+.viz .badge{fill:var(--card);stroke:#a8bbb3;stroke-width:1}
+.viz .id{font:13px var(--mono);fill:var(--muted)}
+.viz .bit{font:700 21px var(--mono);fill:var(--ink)}
+.viz .kind{font:600 13px "Microsoft YaHei UI",sans-serif;fill:var(--green)}
+.viz [data-axis=h] .badge{fill:#fff0d3;stroke:#c07323}
+.viz [data-axis=v] .badge{fill:#e0f2e9;stroke:#14745d}
+.viz svg.one .badge{fill:#e0f2e9;stroke:#14745d}
+#price{font:32px/1.4 Georgia,serif;color:var(--amber);margin:4px 0}
+#why{font-size:14px;line-height:1.8}
+.foot{border-radius:11px;background:#eff5f0;color:#36594c;font-size:13px;padding:10px 14px;line-height:1.7;margin-top:10px}
+.tag{font:13px var(--mono);letter-spacing:.03em;white-space:nowrap;color:#6b3b12;padding:3px 9px;background:#f7eddb;border-radius:12px}
+table{width:100%;border-collapse:collapse;text-align:center;margin:12px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--rule);padding:6px 2px}td:first-child{font:600 15px var(--mono);letter-spacing:.12em}th{color:var(--muted);font-weight:500}
+tr.selected{background:#e6f4ee}tr.orbad{background:#fff1dd;color:#8a480f}
+td button{font:600 13px var(--mono);min-height:26px;padding:3px 8px;border:0;background:none;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.num{font:600 15px var(--mono)}#switch{max-width:340px;margin:10px 0}.bottom p{font-size:14px;line-height:1.85;margin-top:9px}
+#remark{min-height:51px}
+.formula{font:18px/1.5 Georgia,serif;letter-spacing:.02em;margin:14px 0;padding:10px 12px;border-left:3px solid #135f51;background:#edf4ef}
+.bottom h3{margin-top:16px}.bottom .facts{color:#4e6056;font-size:13px}
+footer{font-size:13px;margin-top:18px;line-height:1.9;color:var(--muted)}
+@media(max-width:970px){.upper{grid-template-columns:.86fr 1.2fr}.viz{grid-template-columns:1fr 1fr;gap:12px}.pick b{font-size:15px}.pick button{padding:9px}.piece{font-size:27px}#price{font-size:27px}.two button{font-size:13px}.pick small{font-size:12px}.bottom{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.upper,.bottom{grid-template-columns:1fr;gap:12px}main{padding-top:20px}.upper>section+section{grid-row:1}.viz{max-width:545px;margin:auto}.bottom{margin-top:12px}.intro{font-size:14px;margin-bottom:14px}.piece{font-size:clamp(23px,8vw,32px)}.stamp{font-size:12px}.intro br{display:none}.pick,.two{margin:10px 0}.two button{padding:8px 3px}}
+@media(max-width:490px){h1{font-size:clamp(22px,6vw,28px);text-wrap:balance}.strap{letter-spacing:.08em;font-size:12px}.flex a{font-size:12px}.pick small{font-size:11px}.pick button{min-height:52px;padding:6px 8px}.pick button>span{font-size:15px}.pick b{font-size:14px;letter-spacing:.03em}.tag{font-size:12px}.viz{gap:10px;grid-template-columns:1.15fr 1fr}#price{font-size:23px}#why{font-size:13px;line-height:1.55}.viz .kind{font-size:14px}.foot{padding:9px 11px;font-size:12px}.two button{font-size:12px}.bottom .flex{flex-wrap:wrap}th,td{padding:5px 1px}table{font-size:13px}.bottom p{font-size:13px}.formula{font-size:16px}.read{font-size:13px}.key{font-size:12px;gap:8px}.meta,.dim{font-size:12px}}
+@media(max-width:355px){.pick button{display:block}.pick b{font-size:13px}.viz{grid-template-columns:1fr}.viz svg{max-width:170px}.tag{display:none}.two button{font-size:11px}}
+.shortcut{display:inline-block;color:var(--green);font-size:14px;font-weight:500;margin-left:6px}.follow{margin-top:16px;scroll-margin:12px}.follow p{margin-top:8px;line-height:1.85;font-size:14px}.follow h2{font-size:21px}.follow .flex{flex-wrap:wrap}
+.paths{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:15px}.paths>div+div{border-left:1px solid var(--rule);padding-left:24px}
+ .limits{display:flex;gap:7px;flex-wrap:wrap}.limits button{font-size:14px;padding:6px 13px}
+ .reply{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+ .reply button{padding:9px 3px;text-align:center;color:var(--green);border-color:#accbb9;background:#edf5ef}
+ .reply .out{border-style:dashed;background:#f6f4ec;border-color:#c7c4b7;color:#625e53}
+ .reply strong{display:block;font:600 18px/1.5 var(--mono)}.reply span{font-size:13px}.reply button:hover{border-color:var(--amber)}
+ .big{font:600 25px/1.5 Georgia,'Microsoft YaHei UI',serif;color:var(--amber)}.note{padding:11px 15px;border-radius:10px;background:#edf4ef;margin:10px 0}.note b{font-size:14px}
+ .follow a{font-size:13px}.follow nav{display:flex;flex-wrap:wrap;gap:12px}
+ .batch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.batch select{max-width:100%;font-size:14px}
+ .follow .hint{color:var(--muted);font-size:13px}
+ @media(max-width:820px){.follow{margin-top:12px}.paths{grid-template-columns:1fr;gap:13px}.paths>div+div{border:none;border-top:1px solid var(--rule);padding:15px 0 0}.shortcut{margin:6px 0 0}.follow h2{font-size:18px}.follow p,.follow b{font-size:13px}.reply span{font-size:12px}.reply{gap:5px}.limits button{font-size:13px;padding:5px 10px}.big{font-size:22px}.follow a{font-size:12px}.follow h3{font-size:15px}}
+ @media(max-width:360px){.reply{grid-template-columns:1fr 1fr}.limits button{font-size:12px;padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="flex"><div class="strap">KQK &nbsp;/&nbsp; CROSSING</div><a href="lab.html">另一盘棋：内点加价 ↗</a></div>
+<h1>四种最优走法，两条交叉线</h1>
+<p class="intro">白王 h3，白后 f7，黑王 d4。下面四种后着都能在 9 着内将死，少一着都不行。<br>试着把四选一改成二选一。黑王身边，还是同样的四个格子在变，变的是它们共享什么。<a href="#e5" class="shortcut">看 e5 筛选后的反转 ↓</a></p>
+</header>
+<div class="upper">
+<section>
+<div class="flex"><h2>黑王能去哪？</h2><span class="meta">8 × 8　白先</span></div>
+<div class="piececontrols"><button id="before">看起局</button><button id="after">看白着之后</button></div>
+<div class="boardwrap"><div id="board" class="board" role="img"></div></div>
+<div class="key"><span><i></i>四个观察格</span><span>× 被封</span><span><i class="d"></i>数字是走入后余钟</span></div>
+<div class="read" id="read" aria-live="polite"></div>
+</section>
+<section>
+<div class="flex"><h2>谁和谁一起变？</h2><span class="tag" id="tag"></span></div>
+<div class="two"><button id="two">二选一 · 共享一位</button><button id="four">四选一 · 两条交叉线</button></div>
+<div class="pick" id="pick"></div>
+<div class="viz">
+<svg id="diagram" viewBox="0 0 240 226" role="img" aria-label="黑王四邻的选择信号"></svg>
+<div aria-live="polite">
+<div class="meta">欧氏谱价格</div><div id="price"></div>
+<p id="why"></p>
+</div>
+</div>
+<p class="foot">四位数按西、北、南、东读。西和北能走记 1；南和东反过来，不能走记 1。反转只是改叫法，没改棋规。线表示谁共享同一位，不是后走的路径。</p>
+</section>
+</div>
+<div class="bottom">
+<section>
+<div class="flex"><h2>两张表，能还原四种选择吗？</h2><span class="meta">固定看四选一</span></div>
+<p>把西和南放一组、北和东放一组，做出甲表。乙表按西北、南东分组，带正负号。选一种合并方法，看两行多余的答案能不能消掉。</p>
+<div class="two" id="switch"><button id="add">保留正负号相加</button><button id="either">只要出现就算对</button></div>
+<table><thead><tr><th>西北南东</th><th>甲表</th><th>乙表</th><th>合并</th><th>对应白着</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="dim">其余十行两表都是零。点表里的白着，可以回看对应的棋盘。</p>
+<p id="remark" aria-live="polite"></p>
+</section>
+<section>
+<h2>十份联合表，要拆成多少项？</h2>
+<p>这里的一份，是从同一局独立选一次白着，不是下一回合。两种分组都只配相邻格，不许直接把东西、南北连起来。</p>
+<div class="formula">西北 | 南东 &nbsp; 或 &nbsp; 西南 | 北东</div>
+<h3>只做逻辑判断</h3>
+<p>不允许错行靠负号抵消，每一项只能认出一种组合。十份至少需要 <b>1,048,576 项</b>，逐项列出就够。</p>
+<h3>能带符号相加，且每份可换分组</h3>
+<p>每一份都能用同一个两项恒等式，十份恰好需要 <b>1,024 项</b>。必须先把系数算完，再判断能否走棋。</p>
+<h3>能带符号相加，但一项内不能换分组</h3>
+<p>同一项里，所有份必须一起选左边或一起选右边。原论文的交叉指数 √2 就出现在这里。它讲的是大量独立副本的增长率，不能直接给出十份的精确项数。</p>
+<p class="facts">棋规和以上两个有限数目有 Lean 证明。9 着来自两个求解器的逐局计算。√2 的外部定理没有在本机重证。</p>
+</section>
+</div>
+<section class="follow" id="e5">
+<div class="flex"><h2>少一种走法，反而更难压缩？</h2><nav><a href="DIAMOND.md">单份证明 ↗</a><a href="TRIDENT.md">多份证明 ↗</a><a href="PACKETS.md">强化上界 ↗</a></nav></div>
+<p>从四着出发，黑王都能走 e5。只检查这一步之后，白方还需几着。把允许的上限从 8 改到 7 看看。</p>
+<div class="paths">
+<div>
+<div class="limits" aria-label="e5 之后的手数上限"><button id="t8">至多 8 着</button><button id="t7">至多 7 着</button><button id="t6">至多 6 着</button></div>
+<div class="reply" id="reply"></div>
+<p class="hint">数字来自两个求解器。点走法回看棋盘。这里独立从四着筛选，不采用页首二选一的限制。</p>
+<div class="note" aria-live="polite"><b id="accepted"></b><p id="allMoves"></p></div>
+</div>
+<div aria-live="polite"><h3>一份联合表 · 最少乘积项</h3>
+<div id="change" class="big"></div>
+<p id="finding"></p><p class="note"><b id="paired"></b> <a href="TWO.md">两份的证明 ↗</a><br><b id="triple"></b> <a href="TURN.md">第三份为什么反转 ↗</a></p><p id="large"></p>
+</div></div>
+<p class="hint">比较的是模 2 相加：一行被命中奇数次才算通过。不同项能选不同分组，但一项内不许逐份改变。增长指数用项数的二进制对数除以份数。两份的筛选表用纸笔和有限计算；三份的 15 项是已验证的上界，未排除 14 项。<a href="RECTANGLE.md">为什么要用长方形？</a> · <a href="TILES.md">三份：15 项怎么拼？</a></p>
+</section>
+<section class="follow" id="robust">
+<div class="flex"><h2>容许错行，能省掉多少？</h2><nav><a href="ARITHMETIC.md">算术推导 ↗</a><a href="HashCuts.lean">校验和证明 ↗</a></nav></div>
+<div class="paths">
+<div><h3>回到未筛选的四种走法</h3>
+<p>十份一共约 1.1 万亿行，真实组合只有 1,048,576 行。全答“不可能”也能答对 99.9999%。更值得问的是：报出的组合有多准，又能找回多少真的？</p>
+<p>把项数限制在 2<sup>k</sup> 以内。允许每份换分组时，这么多项能全部答对；限制每项整批采用同一分组，即使允许错误，也会遇到上限。</p>
+</div>
+<div>
+<div class="batch"><label for="batch">独立份数 k</label><select id="batch"><option>128</option><option>256</option><option>512</option><option selected>1024</option><option>2048</option></select><select id="precision" aria-label="报出的组合至少有多准"><option value="0">不许误报</option><option value="1">至少一半报对</option></select></div>
+<div class="note" aria-live="polite"><b>能找回的真实组合比例</b><div class="big" id="bound"></div><p id="scale"></p></div>
+<p class="hint">这是算术张量几何给出的理论上界，显示值向上取整。不是实验命中率，也不是棋步下界。</p>
+</div></div></section>
+<p class="hint"><b>换回筛选后的三着表：</b>即使只要求找回一成真行、报出的也只有一成是真的，增长指数的下极限仍大于 1.13477。与上面四着表的数值例子不同。<a href="FANS.md">一般公式 ↗</a> · <a href="HOLES.md">行列计数相同，为什么 3 项和 5 项？</a> · <a href="SEPARATION.md">允许出错，代价仍能分开 ↗</a></p>
+<footer>接棒资料　<a href="DIAMOND.md">棋盘与公式</a>　<a href="PROOFS.md">Lean 导读</a>　<a href="verification.txt">验证记录</a>　<a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L183" target="_blank" rel="noopener noreferrer">OpenAI 交叉指数 ↗</a></footer>
+</main>
+<script type="application/json" id="clocks">{"a2":{"legal":{"c3":8,"c5":8,"d3":7,"e3":6,"e4":7,"e5":7},"word":"0000"},"f1":{"legal":{"c3":8,"c5":8,"d5":8,"e3":6,"e4":7,"e5":7},"word":"0110"},"b7":{"legal":{"c3":8,"c4":8,"c5":8,"d3":6,"e3":6,"e5":7},"word":"1001"},"g6":{"legal":{"c3":8,"c4":8,"c5":8,"d5":8,"e3":6,"e5":8},"word":"1111"}}</script>
+<script id="action">
+'use strict';
+const $=id=>document.getElementById(id);
+const put=(key,value)=>{$(key).textContent=value};
+const press=(key,yes)=>{$(key).setAttribute('aria-pressed',String(yes))};
+const times=JSON.parse($('clocks').textContent);
+const choices=['a2','f1','b7','g6'],ports=['c4','d5','d3','e4'];
+let current='a2',shared=false,before=false,logic=false;
+const choicesUI=choices.map(q=>{
+ const el=document.createElement('button'),info=times[q];
+ const missing=ports.filter(c=>!(c in info.legal));
+ el.innerHTML='<span>Q'+q+'<small>封 '+missing.join('、')+'</small></span><b>'+info.word+'</b>';
+ el.setAttribute('aria-label','Q'+q+'，封住 '+missing.join('、')+'，信号 '+info.word);
+ el.onclick=()=>{current=q;before=false;render()};
+ $('pick').appendChild(el);return el
+});
+function chess(){
+ let board='';
+ const dest=before?'f7':current, legal=times[current].legal;
+ const labels=Object.keys(legal);
+ for(let y=8;y>0;y--)for(let x=0;x<8;x++){
+  const s='abcdefgh'[x]+y,side=ports.includes(s);
+  let item='';
+  if(s===dest||s==='h3'||s==='d4')item='<span class="piece'+(s==='d4'?'':' w')+'">'+(s===dest?'♛':'♚')+'</span>';
+  if(!before){
+   if(side&&!Object.hasOwn(legal,s))item='<span class="hold">×</span>';
+   if(Object.hasOwn(legal,s))item='<span class="stamp">'+legal[s]+'</span>'
+  }
+  board+='<div class="cell'+((x+y)%2?' b':'')+(side?' changed':'')+'">'+(x===0?'<span class="lab">'+y+'</span>':'')+item+(y===1?'<span class="lab file">'+s[0]+'</span>':'')+'</div>'
+ }
+ $('board').innerHTML=board;
+ $('board').setAttribute('aria-label','白王 h3，白后 '+dest+'，黑王 d4。'+(before?'白先。':'黑王可走 '+labels.join('、')));
+ press('before',before);press('after',!before);
+ put('after','看 Q'+current+' 之后');
+ put('read',before?'白后从 f7 出发。切换后着，看黑王身边被封的两个格子。':'Q'+current+' 后有 6 种黑应，最多还需 '+Math.max(...Object.values(legal))+' 着，合计 9 着。')
+}
+function map(){
+ let svg=shared?'<polygon points="32,113 120,29 208,113 120,197" fill="#edf6f0" stroke="#126957" stroke-width="3.5"/>':
+  '<path d="M120 29 V197" stroke="#126957" stroke-width="4"/><path d="M32 113 H208" stroke="#fffefa" stroke-width="9"/><path d="M32 113 H208" stroke="#bd6b17" stroke-width="4"/>';
+ const pts=[[32,113],[120,29],[120,197],[208,113]];
+ const s=times[current].word;
+ for(const [i,[x,y]] of pts.entries()){
+  svg+='<g text-anchor="middle" data-axis="'+((i===0||i===3)?'h':'v')+'"><circle class="badge" cx="'+x+'" cy="'+y+'" r="27"/><text class="id" x="'+x+'" y="'+(y-5)+'">'+ports[i]+'</text><text class="bit" x="'+x+'" y="'+(y+16)+'">'+s[i]+'</text></g>'
+ }
+ if(shared)svg+='<text class="kind" x="120" y="118" text-anchor="middle">同一位</text>';
+ $('diagram').setAttribute('class',shared?'one':'');
+ $('diagram').innerHTML=svg;
+ $('diagram').setAttribute('aria-label',ports.map((p,i)=>p+': '+s[i]).join('；'));
+ put('price',shared?'2√2 ≈ 2.8284':'2 + 2 = 4');
+ put('why',shared?'只许 Qa2 或 Qg6。四格同为 0 或同为 1，传的是同一位，按菱形半周长计。':
+  '东西两格读出第一位，南北两格读出第二位。两位能独立选，所以两条线各算一次。交点没有新的输出。');
+ put('tag',shared?'0000 / 1111':'4 种输出 · 2 位');
+}
+function factors(word){
+ const [x,y,u,v]=word.split('').map(Number);
+ const first=Number(x===u&&y===v),second=-(y-x)*(v-u)||0;
+ return {first,second,sum:first+second,or:Number(first!==0||second!==0)}
+}
+function table(){
+ let rows='',bad=0;
+ for(let n=0;n<16;n++){
+  const word=n.toString(2).padStart(4,'0');
+  const {first,second,sum,or}=factors(word);
+  if(!or)continue;
+  const q=choices.find(m=>times[m].word===word);
+  const value=logic?or:sum;
+  if(!q&&value)bad++;
+  const which=q===current?'selected':!q&&value?'orbad':'';
+  rows+='<tr class="'+which+'"><td>'+word+'</td><td class="num">'+first+'</td><td class="num">'+(second===-1?'−1':second)+'</td><td><b>'+value+'</b></td><td>'+(q?'<button data-move="'+q+'">Q'+q+'</button>':value?'误收':'消掉')+'</td></tr>'
+ }
+ $('rows').innerHTML=rows;
+ $('rows').querySelectorAll('button').forEach(el=>{
+  el.onclick=()=>{shared=false;current=el.dataset.move;before=false;render();$('pick').scrollIntoView({block:'center'})}
+ });
+ press('add',!logic);press('either',logic);
+ put('remark',bad?'误收了 0101、1010。没有任何一着能在四格上给出这样的答案。只取并集，就失去了用两项压缩的好处。':
+  '正好还原 4 行。甲表多收的 0101、1010 被乙表抵消，乙表又补上了 0110、1001。');
+}
+function render(){
+ if(shared&&!['a2','g6'].includes(current))current='a2';
+ press('two',shared);press('four',!shared);
+ choicesUI.forEach((el,i)=>{
+  el.disabled=shared&&(i===1||i===2);
+  el.setAttribute('aria-pressed',String(choices[i]===current))
+ });
+ chess();map();table()
+}
+$('two').onclick=()=>{shared=true;before=false;render()};
+$('four').onclick=()=>{shared=false;before=false;render()};
+$('after').onclick=()=>{before=false;chess()};
+$('before').onclick=()=>{before=true;chess()};
+$('add').onclick=()=>{logic=false;table()};
+$('either').onclick=()=>{logic=true;table()};
+let threshold=7;
+const repliesE5=choices.map(q=>{
+ const el=document.createElement('button');
+ el.onclick=()=>{shared=false;current=q;before=false;render();$('board').scrollIntoView({block:'center'})};
+ $('reply').appendChild(el);
+ return el
+});
+function inspect(t){
+ threshold=t;
+ for(const i of [6,7,8])press('t'+i,t===i);
+ const pass=choices.filter(q=>times[q].legal.e5<=t);
+ const full=choices.filter(q=>Math.max(...Object.values(times[q].legal))<=t);
+ choices.forEach((q,i)=>{
+  const el=repliesE5[i],ok=pass.includes(q),clock=times[q].legal.e5;
+  el.className=ok?'in':'out';
+  el.innerHTML='<strong>Q'+q+'</strong><span>'+clock+' 着 · '+(ok?'保留':'排除')+'</span>';
+  el.setAttribute('aria-label','回看 Q'+q+'，黑走 e5 后还需 '+clock+' 着，'+(ok?'保留':'排除'))
+ });
+ put('accepted','只问 e5：'+pass.length+' 着通过。检查所有黑应：'+full.length+' 着通过。');
+ put('allMoves',full.length?'四种首着都保证 9 着内将死，包含白方第一着。':'黑王还可以走 c3 或 c5，四种后着在这两格都还需要 8 着。');
+ put('change',pass.length===4?'模 2：2 项　并集：4 项':pass.length===3?'模 2：3 项　并集：3 项':'两种都只需 0 项');
+ put('finding',pass.length===4?'四个真实组合能用上面的两项公式还原。把上限降到 7，会少掉最后一行。':pass.length===3?'只删掉 1111，剩下 0000、0110、1001。原先两项之间的抵消不再够用；换任何两项也不行。':'四着全被排除，目标表全为零。');
+ put('paired',pass.length?'独立做两份 · 模 2 最少 7 项。四着和三着打平。':'独立做两份 · 仍然只需 0 项。');
+ put('triple',pass.length===4?'三份 · 四着全留恰需 16 项。':pass.length===3?'三份 · 只要 15 项就够，比四着的 16 项少。':'三份 · 只需 0 项。');
+ put('large',pass.length===4?'很多份时，最少项数的二进制对数除以份数，趋近 √2 ≈ 1.4142。':pass.length===3?'做很多份时仍然更省。增长指数的下极限大于 1.14147，上极限小于 1.3795，严格低于原来的 √2。':'把门槛调回 7，比较单份和多份的差别。')
+}
+for(const i of [6,7,8])$('t'+i).onclick=()=>inspect(i);
+function compareBudget(){
+ const k=Number($('batch').value),b=Number($('precision').value);
+ const gap=Math.SQRT2-1-b/k;
+ const value=(b?16:8)*2**(-gap*gap*k/(8*Math.SQRT2));
+ const pct=100*value;
+ const n=pct<0.001?7:pct<1?5:3;
+ put('bound',value>=1?'暂时只能给出 100%':'不超过 '+Number((Math.ceil(pct*10**n)/10**n).toFixed(n))+'%');
+ put('scale',value>=1?'这个批量下，有限公式还分不出差距。增大份数再试。':b?'允许每报对一个，再报错一个。用一位校验和控制误报，所需项数至多翻倍。':'要求报出的每个组合都是真的。没找到的真组合可以漏掉。')
+}
+$('batch').onchange=compareBudget;$('precision').onchange=compareBudget;
+inspect(7);compareBudget();
+render();
+</script>
+</body>
+</html>
