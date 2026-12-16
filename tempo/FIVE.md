@@ -1,6 +1,6 @@
 # 把白着数钉在一个整数上：五条支线同时到达
 
-**层级：Lean 内核已核验。** [Quint.five_equal](ForkBox.lean) 给出任意足够大的盘上五个真后钟同时相等，[Quint.minimal](ForkOptimal.lean) 给出严格差距和最小答案数。下文说明从[五格下界](R5.md)到预测的归约。下列结果仅谈“给精确后钟，预测车钟”这个方向。引用的既有定理见 [Orbit · FIVE](http[local path omitted]) 与 [Folio.optimal](http[local path omitted])。正式检查到哪一层，以[交付入口](README.md)为准。
+**层级：Lean 内核已核验。** [Quint.five_equal](ForkBox.lean) 给出任意足够大的盘上五个真后钟同时相等，[Quint.minimal](ForkOptimal.lean) 给出严格差距和最小答案数。下文说明从[五格下界](R5.md)到预测的归约。下列结果仅谈“给精确后钟，预测车钟”这个方向。引用的既有定理见 Orbit · FIVE (local material not included) 与 Folio.optimal (local material not included)。正式检查到哪一层，以[交付入口](README.md)为准。
 
 ## 改了哪个问题
 
@@ -76,7 +76,7 @@
 
 ## 四、为何四个答案表必输
 
-取向量 (n,2x,2y,W.x,W.y)。用 [价格原式](http[local path omitted]) 的低取小、高取大递推，在五个中心处取严格活跃的车价格线。按支依次为
+取向量 (n,2x,2y,W.x,W.y)。用 价格原式 (local material not included) 的低取小、高取大递推，在五个中心处取严格活跃的车价格线。按支依次为
 
     (0,84,18,−72,0)，(0,48,0,0,36)，(0,15,18,66,0)，
     (36,48,0,0,−36)，(0,48,84,0,−132)。

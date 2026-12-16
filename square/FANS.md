@@ -56,10 +56,10 @@ $$\frac{\mathrm{TP}-\mathrm{FP}/q}{N}
    \le 8\,2^{-r^2/(4\sqrt2(a+b))}.
 \tag{C}$$
 
-[算术张量几何原文](http[local path omitted])的逐份下界同时允许任意偶数余项，以及相对范数趋零的第二余项。如何把它放大为固定比例错误的约束，详见[两种账单的证明](ARITHMETIC.md)。这里核对长方形与正方形的区别：
+[算术张量几何原文](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L301)的逐份下界同时允许任意偶数余项，以及相对范数趋零的第二余项。如何把它放大为固定比例错误的约束，详见[两种账单的证明](ARITHMETIC.md)。这里核对长方形与正方形的区别：
 
 - 四个端点仍在两条互相垂直的单位坐标轴上，即 $(\pm1,0),(0,\pm1)$，凸包半周长 $\Delta=2\sqrt2$。理想表的谱价格 $w=2(a+b)$；由中心星形布线，每张同格式表的归一化价格 $P\le1$。
-- 先不校验，即 $q=1$。把整数提升后的总和 $Z$ 按两种切法分成两组。令 $t=r/(a+b)\in[0,1]$。每组两个中继放在 $\pm t(a,\pm b)/R$，两组使用不同斜向。四条外线分别给两对端点输送 $a,b$ 位，中心线至多 $R-r$ 位。这与[原文两中继估价](http[local path omitted])同型。
+- 先不校验，即 $q=1$。把整数提升后的总和 $Z$ 按两种切法分成两组。令 $t=r/(a+b)\in[0,1]$。每组两个中继放在 $\pm t(a,\pm b)/R$，两组使用不同斜向。四条外线分别给两对端点输送 $a,b$ 位，中心线至多 $R-r$ 位。这与[原文两中继估价](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L159-L183)同型。
 - 所以单组价格至多
 $$
 2a\sqrt{1-2ta/R+t^2}+2b\sqrt{1-2tb/R+t^2}+2t(R-r)
@@ -68,7 +68,7 @@ $$
 用的是 $\sqrt{1+z}\le1+z/2$（$z\ge-1$）。两组相加，$P(Z)\le 2\cdot2^{-r^2/(2\sqrt2(a+b))}$。若净找回比例 $g=(\mathrm{TP}-\mathrm{FP})/N\ge0$，[放大引理](ARITHMETIC.md)给出 $g^2\le32P(Z)$，否则不等式平凡。
 - 对 $q>1$，用两张独立均匀的群值函数 $f:X\to A,g:Y\to A$ 检查 $f(x)+g(y)=f(v)+g(u)$。另一切法用 $f(x)-g(u)=f(v)-g(y)$。每个乘积只拆成 $q$ 项，真行全过，假行平均只剩 $1/q$，得到 (C)。
 
-当两种比例均不指数衰减，取 $q=\max(1,\lceil 2\mathrm{FP}/\mathrm{TP}\rceil)=2^{o(k)}$，左端至少是找回率的一半。若 $m'$ 的对数比 $R$ 少固定正比例的 $k$，就可取 $r\ge c k$（某个常数 $c>0$），右边指数衰减，矛盾。故 $\log_2 m'\ge R-o(k)$。这里是**完整长方形**的最优容错指数，因为 [欧氏精确构造](http[local path omitted]) 已给出反向上界；宽度比例不收敛时对收敛子列作尺寸夹逼，一侧为 $o(k)$ 时直接逐行列出。
+当两种比例均不指数衰减，取 $q=\max(1,\lceil 2\mathrm{FP}/\mathrm{TP}\rceil)=2^{o(k)}$，左端至少是找回率的一半。若 $m'$ 的对数比 $R$ 少固定正比例的 $k$，就可取 $r\ge c k$（某个常数 $c>0$），右边指数衰减，矛盾。故 $\log_2 m'\ge R-o(k)$。这里是**完整长方形**的最优容错指数，因为 [欧氏精确构造](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L21-L38) 已给出反向上界；宽度比例不收敛时对收敛子列作尺寸夹逼，一侧为 $o(k)$ 时直接逐行列出。
 
 [RectHubs](RectHubs.lean) · [RectParity](RectParity.lean) · [RectHash](RectHash.lean) · [精确情形](CleanRect.lean)。这里的外部条件 `Market` 针对**新表**，不以原关系 $E$ 的价格作假设。
 

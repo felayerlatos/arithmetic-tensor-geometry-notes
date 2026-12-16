@@ -55,7 +55,7 @@ R-h=(r-2+2i)+[a=0,c=1]\begin{pmatrix}0&2\\-1&0\end{pmatrix}_{ij}.
 $$
 它是王、后两组乘积项之和。新表正是 [SAIL](SAIL.md) 的 $M$。单盘在特征零下从 2 项变为 3 项。[Hinge](HingeModel.lean) 用行列式二次式排除新表只有两项的可能。推广到任意盘数，达到 $2^k$ 的等号会强迫一族矩阵共享非平凡不变子空间，而不同位的变动排除它。[Brim.all_sizes](LatchPrice.lean) 是不带价格参数的 Lean 结论。
 
-现在把 $i,c$ 放在单位圆的水平直径，$j,a$ 放在垂直直径。下列价格指与此摆法兼容的复数谱价上确界，以二进制对数计，凸包半周长为 $2\sqrt2$。直接调用[算术预印本](http[local path omitted])与[欧氏预印本](http[local path omitted])：
+现在把 $i,c$ 放在单位圆的水平直径，$j,a$ 放在垂直直径。下列价格指与此摆法兼容的复数谱价上确界，以二进制对数计，凸包半周长为 $2\sqrt2$。直接调用[算术预印本](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L279-L301)与[欧氏预印本](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L185)：
 - 新表的价格是 $4k$。[局部换基](BrimLens.lean) 后的整数奇偶正好读出 $C$，故两根直径都得付满，中心星形给出相等的上界。
 - 旧表原先的估价不超过 $(\sqrt6+\sqrt2)k$。[Brim.raw_growth](LatchPrice.lean) 从明列的价格条件推导严格上涨。现在还能把旧表的上界压到 **$3.390898k$ 以下**。
 
@@ -66,11 +66,11 @@ $$
 \mathcal P((R-h)^{\otimes k})\le
 2\sqrt2\log_2\sum_s\sqrt{|X_s||Y_s|}.
 $$
-由算术–几何平均不等式与 [Lixi Ye，定理 7.7 的 PAR 规模上界](http[local path omitted])，右端至多
+由算术–几何平均不等式与 [Lixi Ye，定理 7.7 的 PAR 规模上界](https://arxiv.org/pdf/2612.05835#page=38)，右端至多
 $$
 2\sqrt2\,\log_2(\sqrt2+\operatorname{arsinh}1)\ k+o(k)
   =3.3908972033\ldots k+o(k).
 $$
-对同一张表的幂，每个谱都严格可加，上确界也逐份相乘对应对数逐份相加。所以对任意固定 $k$ 先取更多份再除回来，可去掉 $o(k)$。反向取重量固定为 $\lfloor k/2\rfloor$ 的 $i$，$a$ 取对应的补集族，就只剩共同下标；有 $\binom{k}{\lfloor k/2\rfloor}$ 个值。再取幂得下界 $2\sqrt2 k$。这里用的是[共同标签的平面定价](http[local path omitted])。
+对同一张表的幂，每个谱都严格可加，上确界也逐份相乘对应对数逐份相加。所以对任意固定 $k$ 先取更多份再除回来，可去掉 $o(k)$。反向取重量固定为 $\lfloor k/2\rfloor$ 的 $i$，$a$ 取对应的补集族，就只剩共同下标；有 $\binom{k}{\lfloor k/2\rfloor}$ 个值。再取幂得下界 $2\sqrt2 k$。这里用的是[共同标签的平面定价](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L819-L843)。
 
 这部分改进是引用预印本后的纸笔推导，不是宣称每个外部定理都已被 Lean 重写。它和 [SAIL 的项数下界](SAIL.md) 量的也不是同一单位。

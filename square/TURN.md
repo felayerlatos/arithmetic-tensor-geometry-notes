@@ -32,11 +32,11 @@ $$d=a+b,\quad r=p+Q(b),\quad t=q+Q(a).$$
 
 [Octet.check](Octet.lean) 用内核在整数上核对上述染色等式的 $8^4=4096$ 个输入；同一文件的 collapse、works、three 证明单色就是一个允许的乘积、任意域上 16 项还原原棋规的四着菜单。筛选后的 15 项则是 [SixTiles.three](SixTiles.lean) 的六个小方块与三个单点。两边上界都不依赖外部论文的正确性。
 
-**来源与分工。** 8 阶的 16 项上界本身已见 E. Green 的 [Splitting the swap, II，定理 10.3、附录 B](http[local path omitted])。此处参考其两组各八个匹配的想法，另用上述二元型直接生成颜色，不需抄录系数表，也不用除以 2。完整 4 阶的七项及其 Lean 证明另见 [A. Singh](http[local path omitted])。这些完整表结果不是本项目首创。
+**来源与分工。** 8 阶的 16 项上界本身已见 E. Green 的 [Splitting the swap, II，定理 10.3、附录 B](https://doi.org/10.5281/zenodo.24515799)。此处参考其两组各八个匹配的想法，另用上述二元型直接生成颜色，不需抄录系数表，也不用除以 2。完整 4 阶的七项及其 Lean 证明另见 [A. Singh](https://github.com/Arth-Singh/crossing-lower-bounds)。这些完整表结果不是本项目首创。
 
 ## 2　为什么不可能用 15 项做完整表
 
-**文献捷径。** 对任意域，E. Green [A uniform lower bound for Naslund's crossing problem via coupled coefficient identities，v2 定理 1(c)](http[local path omitted]) 的下界是 $2n$（$n\ge5$）。[论文索引](http[local path omitted])。该结果是预印本。令它的四个下标依次为 $x,y,u,v$。目标正好是 $[x=v][y=u]$，允许的两种分组是 $xy\mid uv$、$xu\mid yv$，价格是两类展开项数之和，不是两者最大值。取 $n=2^3=8$，得 16。由 [same_problem](DiamondRate.lean) 这对具体四着表逐项有效。这里用的是所有输入全对的有限结论，不能把它移到 [有误报的表](SEPARATION.md)。
+**文献捷径。** 对任意域，E. Green [A uniform lower bound for Naslund's crossing problem via coupled coefficient identities，v2 定理 1(c)](https://doi.org/10.5281/zenodo.24524131) 的下界是 $2n$（$n\ge5$）。[论文索引](https://aixiv.online/abs/2611.02837)。该结果是预印本。令它的四个下标依次为 $x,y,u,v$。目标正好是 $[x=v][y=u]$，允许的两种分组是 $xy\mid uv$、$xu\mid yv$，价格是两类展开项数之和，不是两者最大值。取 $n=2^3=8$，得 16。由 [same_problem](DiamondRate.lean) 这对具体四着表逐项有效。这里用的是所有输入全对的有限结论，不能把它移到 [有误报的表](SEPARATION.md)。
 
 **不借预印本结论也可以检查**：[八阶的有限域证明](FIFTEEN.md)沿用 Green 的成对收缩思路，但只需有限计数，不必使用代数簇维数、两条三次恒等式或共同特征空间的计数。最后的矛盾来自两边数非零向量时不能略掉的减 1。只证明本页所需的二元域下界。
 

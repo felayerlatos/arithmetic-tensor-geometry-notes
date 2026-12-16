@@ -2,9 +2,9 @@
 
 [导览](README.md) · [三方矩阵下标](WHEEL.md) · [两种分组算法](ARC.md) · [Lean 入口](LiftProduct.lean)
 
-**要解决的差别。** 预印本已经给出[实数/复数表与共享标签的相关界](http[local path omitted])。它给表 $X$ 计价，也用 $X$ 与目标算余弦。这里的棋局却要**给实际手数 $Z$ 计价，用 $Z\bmod2$ 认出慢一着的那些局面**。加上任意巨大的偶数、允许不同项抵消，都不改变判对判错。直接套实数余弦不给这个结论；把 $Z$ 换成奇偶表再计价也没有回答原问题。
+**要解决的差别。** 预印本已经给出[实数/复数表与共享标签的相关界](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2374-L2418)。它给表 $X$ 计价，也用 $X$ 与目标算余弦。这里的棋局却要**给实际手数 $Z$ 计价，用 $Z\bmod2$ 认出慢一着的那些局面**。加上任意巨大的偶数、允许不同项抵消，都不改变判对判错。直接套实数余弦不给这个结论；把 $Z$ 换成奇偶表再计价也没有回答原问题。
 
-本页把预印本的[两误差定理与逐份推论](http[local path omitted])作为输入，推出以下有限形式。不是对优先权的判断。第 1 至 4 节给出核心和 Lean 对应；第 5、6 节为继续推出的纸笔结论。
+本页把预印本的[两误差定理与逐份推论](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L301)作为输入，推出以下有限形式。不是对优先权的判断。第 1 至 4 节给出核心和 Lean 对应；第 5、6 节为继续推出的纸笔结论。
 
 ## 1　精确表述
 
@@ -31,7 +31,7 @@ $$\boxed{t^2\le Nb P(Z).}\tag{1}$$
 **比较引理。** 若 $Y=B+L$，$Z\equiv B,W\equiv L\bmod2$ 均为整数表，则
 $$1\le\sqrt{P(Z)E(B)}+\sqrt{P(W)E(L)}. \tag{2}$$
 
-证明：将 $(B+L)^{\otimes n}$ 按串展开。每串有两种去向。给谱价时用 $Z,W$ 替代 $B,L$，只产生偶数余项；计范数误差时直接留下原串。逐串选乘积估计较小者。两种去向分别求和的上界，均不超过每串两估计之几何平均的总和，即 (2) 右侧的 $n$ 次方。若右侧小于 1，则模误差是逐项偶整数，范数相对误差趋零，谱价却每份少一个正常数，违反[原文的逐份推论](http[local path omitted])。这里分母位为 0，模数位为 1。
+证明：将 $(B+L)^{\otimes n}$ 按串展开。每串有两种去向。给谱价时用 $Z,W$ 替代 $B,L$，只产生偶数余项；计范数误差时直接留下原串。逐串选乘积估计较小者。两种去向分别求和的上界，均不超过每串两估计之几何平均的总和，即 (2) 右侧的 $n$ 次方。若右侧小于 1，则模误差是逐项偶整数，范数相对误差趋零，谱价却每份少一个正常数，违反[原文的逐份推论](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L279-L301)。这里分母位为 0，模数位为 1。
 
 关键是**范数小的余项也可以另挑整数代表来算谱价**。三角形不存在同时在三条边上的中心，不能假设任意表都和目标等价或更便宜。见 [Lift.compare](LiftBlend.lean) 和原来只需单边替换的 [TwoBills.compare](market/TwoBills.lean)。
 
@@ -67,7 +67,7 @@ $t=0$ 平凡。否则取 $q=\lceil2b^m/t^m\rceil\le3b^m/t^m$。得 $t^{2m}\le288
 
 ## 5　同一把平均尺可同时用于所有整数表
 
-[原文的共同平均谱推论](http[local path omitted])启发了一个问题：每换一张表是否需要更换给出下界的谱？对 (1) 也可以用同一个概率分布 $\mu$，将 $\mathcal P(Z)$ 换为 $\int H(Z)d\mu(H)$。以下只讨论 $t>0$ 的测试。不同测试的端点集和 $\Delta$ 可以不同。
+[原文的共同平均谱推论](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2420-L2447)启发了一个问题：每换一张表是否需要更换给出下界的谱？对 (1) 也可以用同一个概率分布 $\mu$，将 $\mathcal P(Z)$ 换为 $\int H(Z)d\mu(H)$。以下只讨论 $t>0$ 的测试。不同测试的端点集和 $\Delta$ 可以不同。
 
 先固定一项测试，记 $\rho=t/N,\ \pi=t/b$。在 $m$ 份上令 $L=\lceil\rho^{-m}\rceil$，$q=\lceil32\pi^{-m}\rceil$。独立做 $L$ 次：先用第 4 节掩码过滤，再将每根共享线的整个长字母表做公共随机排列，最后以 $1/2$ 概率把这项置零。将所有整数结果相加得 $Z'_m$。对每个谱都成立
 $$H(Z'_m)\le mH(Z)+m\Delta\log_2(1/(\rho\pi))+O(\Delta).$$

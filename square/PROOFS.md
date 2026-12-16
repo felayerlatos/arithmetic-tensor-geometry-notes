@@ -96,7 +96,7 @@
 | [FanCap](FanCap.lean) · [TiltCap](TiltCap.lean) | 给定四个局部线性映射，分别按邻居数与目标短边给出秩分解，取较小者后求和；任意有限关系、批量和权重的上限式 (E)。 |
 | [Holes](Holes.lean) · [Contrast](Contrast.lean) · [TwinsCost](TwinsCost.lean) | 缺格收缩、三角矛盾、[同度子表](HOLES.md)与真实四份记录的对应。A 恰需 3 项，B 至少 4 项。B 恰需 5 项的最后提升见纸笔证明。 |
 | [Wedge](Wedge.lean) · [Tiles](Tiles.lean) · [SixTiles](SixTiles.lean) | 两份完整表与筛选表都有 7 项；三份筛选表有 15 项。这里只说构造，不说最优。 |
-| [Octet](Octet.lean) | [完整表三份](TURN.md)：二次型生成颜色和符号，内核查 4096 格，并对接任意域上的 16 项。16 项下界直接用 [Green 定理 1(c)](http[local path omitted])，另附[纸笔数点](FIFTEEN.md)，不算作 Lean。 |
+| [Octet](Octet.lean) | [完整表三份](TURN.md)：二次型生成颜色和符号，内核查 4096 格，并对接任意域上的 16 项。16 项下界直接用 [Green 定理 1(c)](https://doi.org/10.5281/zenodo.24524131)，另附[纸笔数点](FIFTEEN.md)，不算作 Lean。 |
 | [Spokes](Spokes.lean) | [两份下界](TWO.md)中平衡拆分的两个线性代数步骤；其余论证与二元域的 2+4 有限排除另列。 |
 | [Thin](Thin.lean) · [Corner](Corner.lean) | 长条形等价时两组各占一半，四格块与单点的奇偶计数障碍。如何用它们得到[三份受限最优](TILES.md)在纸笔版说明。 |
 | [PathDegree](PathDegree.lean) · [PathCutoff](PathCutoff.lean) | [同度分离](SEPARATION.md)的整数权重、按边分配、任意份的度上限、有理斜率与百万份有限推论。后者显式要求桶的尺寸、命中、报告数条件及谱输入。 |

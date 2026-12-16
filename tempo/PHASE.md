@@ -2,7 +2,7 @@
 
 [从哪张真实手数表来](BRIM.md) · [前一版上界和现行下界](SAIL.md) · [精确演算](crossphase.py)
 
-**状态：本轮纸笔推导和独立小规模复算，尚非 Lean 定理。** 沿用 [SAIL](SAIL.md) 的特征零、两种整串分组和多盘**乘积**口径。下界仍来自[算术张量几何](http[local path omitted])和[欧氏双中继估价](http[local path omitted])。现在把上界从 $1.82523830$ 改进到
+**状态：本轮纸笔推导和独立小规模复算，尚非 Lean 定理。** 沿用 [SAIL](SAIL.md) 的特征零、两种整串分组和多盘**乘积**口径。下界仍来自[算术张量几何](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L279-L301)和[欧氏双中继估价](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L145-L185)。现在把上界从 $1.82523830$ 改进到
 $$
 m_k\le 4\cdot 2^k \sum_{s=0}^{\lfloor k/4\rfloor}\binom{k}{s},
 \qquad

@@ -26,7 +26,7 @@ $$m=\left\lceil\frac{N}{2M}\right\rceil$$
 
 ### 第三步：在残表上用强反向界
 
-这是[算术张量几何](http[local path omitted])进入下界的地方。平移放大后的表可能漏掉四分之三的真行，**不能直接套完整交叉的精确下界**。但 [ARITHMETIC §1–4](ARITHMETIC.md) 的式 (1) 适用。若 $0\le\delta\le\sqrt2$ 且
+这是[算术张量几何](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L279-L301)进入下界的地方。平移放大后的表可能漏掉四分之三的真行，**不能直接套完整交叉的精确下界**。但 [ARITHMETIC §1–4](ARITHMETIC.md) 的式 (1) 适用。若 $0\le\delta\le\sqrt2$ 且
 
 $$8\,2^{-\delta^2n/(8\sqrt2)}<1/4,$$
 

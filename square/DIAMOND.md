@@ -47,7 +47,7 @@ $$
 
 把这个选择独立做 $k$ 份，每个格收到一个 $k$ 位串，仍是同一公式，字母表大小变为 $d=2^k$。`crossing` 与 `diagonal` 已在 Lean 中对任意副本指标类型证明这两个等价。**不是把棋局推进 $k$ 回合。**
 
-按 [OpenAI 预印本的欧氏定价定理与图 1](http[local path omitted])，乘积里的两条独立线相加，价格为 $2+2=4$。交点 d4 不是要求输出新指标的节点。若把四种走法一概当作“每一格都知道完整的四值标签”，就会得到 $2\sqrt2\log_2 4=4\sqrt2$，**多收了钱**；反过来只看亮点的外框，又会少算成 $2\sqrt2$。同样的凸包既不能判定位数，也不能判定哪几位独立。
+按 [OpenAI 预印本的欧氏定价定理与图 1](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L21-L92)，乘积里的两条独立线相加，价格为 $2+2=4$。交点 d4 不是要求输出新指标的节点。若把四种走法一概当作“每一格都知道完整的四值标签”，就会得到 $2\sqrt2\log_2 4=4\sqrt2$，**多收了钱**；反过来只看亮点的外框，又会少算成 $2\sqrt2$。同样的凸包既不能判定位数，也不能判定哪几位独立。
 
 ### 不依赖外部定价定理的核验
 
@@ -106,9 +106,9 @@ $$
 令 $P_F(d)$ 是第三行的最少项数。令 $R_F(d)$ 是把张量写成两张表之和时，两张表各在自己对应的切法下的展平秩最大值的最小可能值。把项按切法分组，或者反过来将两个矩阵展开为秩一和，就得到
 $$R_F(d)\le P_F(d)\le 2R_F(d).$$
 
-原文[交叉分解定理 4.1](http[local path omitted])和[尖锐指数推论 6.2](http[local path omitted])取两条线的对数宽度参数均为 1、偏移为 0。文中得到的是两侧字母表大小 $p_n,q_n$ 都为 $2^{n+o(n)}$ 的一族，不应直接当成每一个 $2^k$。
+原文[交叉分解定理 4.1](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L21-L38)和[尖锐指数推论 6.2](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L183)取两条线的对数宽度参数均为 1、偏移为 0。文中得到的是两侧字母表大小 $p_n,q_n$ 都为 $2^{n+o(n)}$ 的一族，不应直接当成每一个 $2^k$。
 
-补这一小步：固定 $\eta>0$，取 $n_-=\lfloor(1-\eta)k\rfloor$ 与 $n_+=\lceil(1+\eta)k\rceil$（取 $\eta<1$）。充分大时，前一组两侧字母表都能放进 $2^k$，后一组两侧都装得下 $2^k$。在成对端点上同时限制标签不会增加任何一个切法的矩阵秩，两边夹住 $R_F(2^k)$。令 $\eta\downarrow0$ 得 $\log_2 P_F(2^k)/k\to\sqrt2$。类似转写见 [Restricted partition rank of products of diagonal tensors，推论 2](http[local path omitted])。
+补这一小步：固定 $\eta>0$，取 $n_-=\lfloor(1-\eta)k\rfloor$ 与 $n_+=\lceil(1+\eta)k\rceil$（取 $\eta<1$）。充分大时，前一组两侧字母表都能放进 $2^k$，后一组两侧都装得下 $2^k$。在成对端点上同时限制标签不会增加任何一个切法的矩阵秩，两边夹住 $R_F(2^k)$。令 $\eta\downarrow0$ 得 $\log_2 P_F(2^k)/k\to\sqrt2$。类似转写见 [Restricted partition rank of products of diagonal tensors，推论 2](https://hexagonmath.org/pdf/2611.01470v1#page=3)。
 
 **这是引用外部数学结果的推论，不是本机重证预印本。** 在棋盘上，十字臂本身就是四个相对单位向量，和原文下界使用的四点位置相同。本节的转写只用欧氏张量几何和普通域上的线性代数，没有用数域、赋值或高度；也没有从指数 $\sqrt2$ 推出任何棋钟、通用搜索时间或实际运行加速。
 

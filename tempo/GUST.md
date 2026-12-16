@@ -10,7 +10,7 @@
 $$
 T(i,j,a,c)=[i=c][j=a].
 $$
-独立的共享指标不是四方共知的一个大标签。按[算术张量几何，平面上的谱价格与两误差定理](http[local path omitted])，一条 $D$ 值线的价格是端点距乘 $\log_2 D$；两条独立线价格相加。若两对各有 $2^k$ 个字母，$w(T)=4k$。四点凸包半周长 $\Delta=2\sqrt2$ 是把一个比特同时送到四端的成本，在普通和的估价中也会用到。不要把 $\Delta$ 直接当两条线的总价。
+独立的共享指标不是四方共知的一个大标签。按[算术张量几何，平面上的谱价格与两误差定理](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L277)，一条 $D$ 值线的价格是端点距乘 $\log_2 D$；两条独立线价格相加。若两对各有 $2^k$ 个字母，$w(T)=4k$。四点凸包半周长 $\Delta=2\sqrt2$ 是把一个比特同时送到四端的成本，在普通和的估价中也会用到。不要把 $\Delta$ 直接当两条线的总价。
 
 [坐标构造](COMPASS.md)把 $T$ 放进**一盘棋**。令 $x=h+2i$，把白方最少强制将死手数记作 $q$，$P_r$ 表示从 [R5](R5.md) 开始做 $r$ 次白黑成对的最坏应答更新：
 
@@ -27,7 +27,7 @@ P_3=q &= 2x+2-T,\\
 前三张表只依赖 $i$，是非零简单张量，价格 0。第三轮的真手数是**整数**，且 $q\equiv T\bmod 2$。直接对 $q$ 调用预印本：
 
 1. 固定 $k$；另取独立放大长度 $m$，让原文的 $Y=T$, $Z_m=q^{\otimes m}$，分母位 $b_m=0$，模数位为 1，范数误差 $L_m=0$。$T^{\otimes m}-Z_m$ 逐项为偶数，可放入允许任意大的模误差。
-2. [逐份下界](http[local path omitted])给出 $\liminf_m\mathcal P(Z_m)/m\ge4k$。单个谱乘法性与对全体谱取上确界给出 $\mathcal P(Z_m)=m\mathcal P(q)$。于是 $\mathcal P(q)\ge4k$。
+2. [逐份下界](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L279-L301)给出 $\liminf_m\mathcal P(Z_m)/m\ge4k$。单个谱乘法性与对全体谱取上确界给出 $\mathcal P(Z_m)=m\mathcal P(q)$。于是 $\mathcal P(q)\ge4k$。
 3. 中心星形方案能以 $4k$ 生成任意这四种维度的表。故 $\mathcal P(q)=4k$，是**每个 $k$ 都取等**，不是拟合。整个论证没有先从 $q$ 减去一个依赖输入的基线。决策位本身就是 $T$，直接同价。
 
 所以在这个模型中价格是 **$0,0,0,4k$**。它不等于手数增加 $4k$；棋上只差一着。这里用的预印本正好把“某张 0/1 表很贵”提升到“给这张表加上任意逐项偶整数也不能更便宜”。这一步看奇偶图本身并不能代替。
@@ -42,7 +42,7 @@ $$A(i,j)B(a,c)\quad\text{或}\quad C(i,a)D(j,c).$$
 
 混用两种切法，最小总项数的指数为
 $$\lim_{k\to\infty}\frac{\log_2 m_k}{k}=\sqrt2.$$
-原因：[欧氏预印本，移位交叉分解](http[local path omitted])提供整数系数的上界，[交叉指数的尖锐性](http[local path omitted])给任意域的下界。两组的最大秩和总秩最多差一个因子 2，矩阵秩就是该组最少乘积项数。原文宽度是 $2^{k+o(k)}$，对 $(1\pm\epsilon)k$ 的构造截取或补齐本题字母表，令 $\epsilon$ 下降到 0。真钟 $q$ 与 $-T$ 只差一个单项，最小项数之差至多 1，指数相同。按最小盘边长 $n$，固定 $h$ 时为 $n^{1/\sqrt2+o(1)}$。
+原因：[欧氏预印本，移位交叉分解](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L21-L38)提供整数系数的上界，[交叉指数的尖锐性](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L146-L185)给任意域的下界。两组的最大秩和总秩最多差一个因子 2，矩阵秩就是该组最少乘积项数。原文宽度是 $2^{k+o(k)}$，对 $(1\pm\epsilon)k$ 的构造截取或补齐本题字母表，令 $\epsilon$ 下降到 0。真钟 $q$ 与 $-T$ 只差一个单项，最小项数之差至多 1，指数相同。按最小盘边长 $n$，固定 $h$ 时为 $n^{1/\sqrt2+o(1)}$。
 
 **别混同计算模型。** 读全局坐标、直接比较两个整数，棋上只用常数次算术运算。上式不是任何程序的时间下界，也不是 GPU 物理通信量的下界。它回答“若只允许这两种局部表再相乘相加，最少要多少项”。
 

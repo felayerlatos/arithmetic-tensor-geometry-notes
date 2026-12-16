@@ -31,7 +31,7 @@ $$
 
 ## 2　一个小到能手算的整数证书
 
-A 有完整 $2\times2$ 方块，每份都只保留它，直接得到 $4^k$ 个真输入，零误报。按[欧氏交叉指数](http[local path omitted])，这个完整方块的 $k$ 次独立组合有 $2^{(\sqrt2+o(1))k}$ 项的配方。没有用它假定 B 会更贵。
+A 有完整 $2\times2$ 方块，每份都只保留它，直接得到 $4^k$ 个真输入，零误报。按[欧氏交叉指数](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L183)，这个完整方块的 $k$ 次独立组合有 $2^{(\sqrt2+o(1))k}$ 项的配方。没有用它假定 B 会更贵。
 
 B 的每行、每列看起来都可能有 2 个邻居。给西端三个标签各一个分数，北端用另一组：
 $$
@@ -62,7 +62,7 @@ b\le k\log\lambda+2.
 \tag{1}
 $$
 
-**不是把原程序里的错误筛掉。** 桶里只列出目标真命中，原程序其余位置都可乱报。用[单侧合并与两个独立掩码](FANS.md)，一套变换就能把 $T$ 个命中中的至少 $T/8$ 个投到新表的正确对角位置，报告总数不超过 $U$，项数不增加。此时相对于完整 $X\times Q$ 交叉表，找回率至少 $1/32$，查准率至少 $T/(8U)=2^{-o(k)}$。用统一加法校验和和[算术两误差下界](http[local path omitted])的本地放大推论，得到
+**不是把原程序里的错误筛掉。** 桶里只列出目标真命中，原程序其余位置都可乱报。用[单侧合并与两个独立掩码](FANS.md)，一套变换就能把 $T$ 个命中中的至少 $T/8$ 个投到新表的正确对角位置，报告总数不超过 $U$，项数不增加。此时相对于完整 $X\times Q$ 交叉表，找回率至少 $1/32$，查准率至少 $T/(8U)=2^{-o(k)}$。用统一加法校验和和[算术两误差下界](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L301)的本地放大推论，得到
 $$
 \log m_k\ge\sqrt{a^2+b^2}-o(k).
 \tag{2}

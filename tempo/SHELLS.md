@@ -62,7 +62,7 @@ $$
 
 ## 4　计价：只在完整块上交叉一次
 
-引用[欧氏张量几何预印本，Shifted crossing](http[local path omitted])，题述中的两端对取 $(x,z)$ 与 $(j,b)$，位移参数取 0（不是本页的缺口比例 $\delta$）。预印本恰好给出 $(x,j)\mid(z,b)$、$(x,b)\mid(z,j)$ 两种切法；第二对因子内互换变量书写顺序不改代价。矩阵分解可取整数。
+引用[欧氏张量几何预印本，Shifted crossing](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L21-L38)，题述中的两端对取 $(x,z)$ 与 $(j,b)$，位移参数取 0（不是本页的缺口比例 $\delta$）。预印本恰好给出 $(x,j)\mid(z,b)$、$(x,b)\mid(z,j)$ 两种切法；第二对因子内互换变量书写顺序不改代价。矩阵分解可取整数。
 
 为避免 $o(k)$ 项可能朝下，先在原定理中取两个速率都为 $1/2+\varepsilon$，规模参数取 $k$。充分大时两个字母表均能容纳所需宽度，裁掉多余字母即可。两个秩相加只多常数倍。所有块共用同一套大矩形配方，所以不存在对指数多个块各自选渐近阈值的问题。最后令 $\varepsilon\downarrow0$，每块的对数费用率至多 $1/\sqrt2$。记这套平衡矩形的总项数为 $C_k$，只需 $\limsup \log_2 C_k/k\le1/\sqrt2$。
 

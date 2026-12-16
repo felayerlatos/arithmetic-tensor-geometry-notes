@@ -8,7 +8,7 @@
 - 如果要求全对，增长指数的下极限至少是 **$1.3250261400\ldots$**。若只要求每个真格至少被一张表盖住，后一个数恰好够，**但覆盖一次以上不保证奇数次**。
 - 由此，在这个受限模型中，漏报不是只省一个常数：它确实能省下一个指数因子。未限制的两切法相加问题仍只知道[主文的区间](TRIDENT.md)。
 
-本页是**纸笔推导**，完整长方形的指数用[欧氏交叉定理](http[local path omitted])，**不用算术误差定理**。后者能处理放宽到任意模 2 配方且允许误报的情形。加权矩形覆盖已有[分数覆盖与整流网络](http[local path omitted])、[深度二线性电路](http[local path omitted])等背景。这里的计费既不是一张矩形算一个门，也不是两边标签数相加；不据此声称首创。
+本页是**纸笔推导**，完整长方形的指数用[欧氏交叉定理](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L183)，**不用算术误差定理**。后者能处理放宽到任意模 2 配方且允许误报的情形。加权矩形覆盖已有[分数覆盖与整流网络](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2017.23)、[深度二线性电路](https://arxiv.org/abs/2612.05835)等背景。这里的计费既不是一张矩形算一个门，也不是两边标签数相加；不据此声称首创。
 
 ## 1　先分清两种方向
 

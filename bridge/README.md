@@ -31,9 +31,9 @@
 
 ### 算术推广〔只作引用的推论，未在本机形式化〕
 
-[欧氏张量几何的网络约定](http[local path omitted])把每个端口内的线性变换视作免费。取单位等边三角形；固定 m≥2，做 r 份张量积。假如用 2^o(r) 项两两连线网络之和 Zᵣ 重现 T 的 r 份，Zᵣ 的最终条目是整数、与目标逐项模 2 相同，则对第三端口逐份差分后，目标正是 D₃(m) 的 r 份；误差仍逐项是偶数。对 [Arithmetic tensor geometry，推论 1.2](http[local path omitted]) 取分母位数 0、同余位数 1、欧氏误差 0，得到至少一项的加权线长 ≥ (3/2)r log₂ m − o(r)。这里 r 是独立副本数，不是对局步数。
+[欧氏张量几何的网络约定](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex)把每个端口内的线性变换视作免费。取单位等边三角形；固定 m≥2，做 r 份张量积。假如用 2^o(r) 项两两连线网络之和 Zᵣ 重现 T 的 r 份，Zᵣ 的最终条目是整数、与目标逐项模 2 相同，则对第三端口逐份差分后，目标正是 D₃(m) 的 r 份；误差仍逐项是偶数。对 [Arithmetic tensor geometry，推论 1.2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L261-L270) 取分母位数 0、同余位数 1、欧氏误差 0，得到至少一项的加权线长 ≥ (3/2)r log₂ m − o(r)。这里 r 是独立副本数，不是对局步数。
 
-若另外允许范数误差，必须核对差分后的误差仍满足论文条件，不能把棋盘手数容差直接塞进去。[上游自述的形式化范围](http[local path omitted])不包含通用张量界。**本例接上的是整数同余这一层，不是棋局的数域高度律。** 两个同样只动一格的合法分支，一个给全 1 表，一个给共享指标，正说明不能把网络代价直接换成需要走几手。
+若另外允许范数误差，必须核对差分后的误差仍满足论文条件，不能把棋盘手数容差直接塞进去。[上游自述的形式化范围](https://github.com/openai/math/blob/main/lean/docs/382.md)不包含通用张量界。**本例接上的是整数同余这一层，不是棋局的数域高度律。** 两个同样只动一格的合法分支，一个给全 1 表，一个给共享指标，正说明不能把网络代价直接换成需要走几手。
 
 ## 3　回到五岔口〔Lean 条件定理＋有限计算〕
 
@@ -60,7 +60,7 @@
     Z_N 的条目在 2^(−b_N)ℤ，G_N 的条目在 2^q_N ℤ，
     b_N≥0、q_N≥1 为整数，b_N/q_N→0，‖L_N‖_F / d^(N/2)→0。
 
-若 Z_N 是 2^o(N) 项论文所定义的两两连线乘积经局部线性变换后的和，那么至少一项的加权线长 ≥ **(5/2) N log₂ d − o(N)**。证明：各端口逐份删掉全零坐标，A 变成 D₅(d)。这是取子数组，不改变分母与整除条件，也不会放大误差范数。由于目标没有丢任何非零项，归一化分母仍是 d^(N/2)。现在直接用论文的[半周长定义](http[local path omitted])和[每副本下界](http[local path omitted])。仅要求整数输出逐项模 2 正确时，可令 b_N=0、q_N=1、L_N=0。
+若 Z_N 是 2^o(N) 项论文所定义的两两连线乘积经局部线性变换后的和，那么至少一项的加权线长 ≥ **(5/2) N log₂ d − o(N)**。证明：各端口逐份删掉全零坐标，A 变成 D₅(d)。这是取子数组，不改变分母与整除条件，也不会放大误差范数。由于目标没有丢任何非零项，归一化分母仍是 d^(N/2)。现在直接用论文的[半周长定义](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L164-L175)和[每副本下界](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L261-L270)。仅要求整数输出逐项模 2 正确时，可令 b_N=0、q_N=1、L_N=0。
 
 42 盘这份有限样本中，按完整观测行编号，d=3833；上述加权代价的渐近每副本下界约为 29.76。它是特定五端口模型的容量乘距离，不是存储字节、实际对局步数或副本数为 1 时的近似界。五边形是给网络选的计价方式，不是假装棋子站在五边形上。若只是为了排除四答案，直接用 `supply` 和 `miss` 即可，**无需依赖预印本**。
 

@@ -5,7 +5,7 @@
 
 **接手只攻第三支**：黑王、远处的后不动，白王在黑王右边。先试白王向右一格，最短强制将死手数是否至多增加 1。逐个比较太难，就按列数人：下一列真手数 >t 的局面，比本列 ≥t 的多几个？**只需控制多出来的总量，不必把每个白王位置一一对齐，更不要求五支同时使用同一几何刻度。**
 
-直接读 [计数引理](five-clock/Crossing.lean) 的 `shared` 与 `noHoles`、[研究札记 §3–4](five-clock/NOTES.md)、[原问题 §7](http[local path omitted])。若只有本目录，前两项与复算样本已自带。原研究目录为 [MathWorkbench](http[local path omitted])，原 456 候选见第 5 节，二者不是同一套样本。
+直接读 [计数引理](five-clock/Crossing.lean) 的 `shared` 与 `noHoles`、[研究札记 §3–4](five-clock/NOTES.md)、原问题 §7 (local material not included)。若只有本目录，前两项与复算样本已自带。原研究目录为 MathWorkbench (local material not included)，原 456 候选见第 5 节，二者不是同一套样本。
 
 ## 1　到底要证明什么
 

@@ -14,8 +14,8 @@
 
 ## 我准备这样证
 
-1. **下界：倒着找已知难题。** 把更新后的手数表在各端分别换基，再读奇偶，恰好得到 $[i=c][j=a]$，即两条交叉的等号。[这个等式已经过 Lean](BrimLens.lean)。直接用[算术预印本的双误差下界](http[local path omitted])给原整数表计价，再用[欧氏预印本的双中继估价](http[local path omitted])反推项数。目标是 $\liminf \log_2(m_k)/k\ge\sqrt2$。关键是**不把任意有理分解硬取模 2**，只对换基后的整数目标取模。
-2. **上界：从便宜的答案反推算法。** [已验出两种三项拆法](DriftForms.lean)，每种只有一项需要把一边的宽度翻倍，且可以选是哪边。哪边窄就加在哪边。全部棋盘分完，才对每片调用一次[交叉分解](http[local path omitted])。先争取把朴素指数 $2$ 降到 $\log_2(2+2^{1/\sqrt2})\approx1.861$，再压中间的差距。
+1. **下界：倒着找已知难题。** 把更新后的手数表在各端分别换基，再读奇偶，恰好得到 $[i=c][j=a]$，即两条交叉的等号。[这个等式已经过 Lean](BrimLens.lean)。直接用[算术预印本的双误差下界](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L301)给原整数表计价，再用[欧氏预印本的双中继估价](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L185)反推项数。目标是 $\liminf \log_2(m_k)/k\ge\sqrt2$。关键是**不把任意有理分解硬取模 2**，只对换基后的整数目标取模。
+2. **上界：从便宜的答案反推算法。** [已验出两种三项拆法](DriftForms.lean)，每种只有一项需要把一边的宽度翻倍，且可以选是哪边。哪边窄就加在哪边。全部棋盘分完，才对每片调用一次[交叉分解](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L21-L38)。先争取把朴素指数 $2$ 降到 $\log_2(2+2^{1/\sqrt2})\approx1.861$，再压中间的差距。
 3. **GPU 专找能改变这两条界的结构。** 从两三盘联合拆分开始，允许负号和抵消。优先找比逐盘平衡更便宜的恒等式；只回传配方、代价和失败反例。候选先做精确复算，再推任意盘数。若小规模没有收益，改攻“为什么这种拆法必然付这笔钱”，不盲扫大盘。
 
 **回到棋上检验：** 用同一套方法比较“有一个最优首着能同时封两格”和“所有最优首着都必须封两格”。[两张表的棋规对应已证](BrimReadout.lean)，后者[已有 1.346904 以下的算法上界](RAIN.md)。最后要找的是能提前识别哪些分支必须联合考虑的判据，而不是把表的复杂度当作将死步数。

@@ -7,7 +7,7 @@
 1. 同一行多算了任意多个 2。数值可以很大，但不改变答案。
 2. 某些行真的答错。每错一行，只要改一个单位就能把奇偶性纠正过来。
 
-OpenAI 的[算术张量几何，两误差定理及其逐份推论](http[local path omitted])正好能同时控制它们。**原文的逐份推论要求第二类误差在归一化后趋零**。下文先给一个放大引理，允许错误占真行数的固定比例，再推到四种棋着。这里不声称重证原论文，也不主张文献首创。
+OpenAI 的[算术张量几何，两误差定理及其逐份推论](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L301)正好能同时控制它们。**原文的逐份推论要求第二类误差在归一化后趋零**。下文先给一个放大引理，允许错误占真行数的固定比例，再推到四种棋着。这里不声称重证原论文，也不主张文献首创。
 
 ## 1　先说能排除什么
 
@@ -31,7 +31,7 @@ TP 是找回的真行数，FP 是误报数。左边是相对“一律拒绝”�
 
 为什么不用全表准确率？$k=10$，一律说“不可能”也有 $1-4^{-10}\approx99.999905\%$ 的准确率，却一行也没认出来。
 
-**精确问题的指数在这里仍然是最优的。** 只要净找回比例有固定正下界，(1) 就给出指数至少 $\sqrt2$。反向可以直接用[欧氏预印本的精确交叉分解](http[local path omitted])，取域 $\mathbb F_2$ 即可；尺寸插值见 [DIAMOND §4](DIAMOND.md)。第 5 节会连“净找回为正”这一要求也去掉。
+**精确问题的指数在这里仍然是最优的。** 只要净找回比例有固定正下界，(1) 就给出指数至少 $\sqrt2$。反向可以直接用[欧氏预印本的精确交叉分解](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L183)，取域 $\mathbb F_2$ 即可；尺寸插值见 [DIAMOND §4](DIAMOND.md)。第 5 节会连“净找回为正”这一要求也去掉。
 
 ## 2　从原文只取哪一条算术输入
 
@@ -46,7 +46,7 @@ $$P_n(X)=2^{(\mathcal P(X)-nw)/\Delta},\qquad E_n(X)=\frac{\|X\|_F}{\|Y\|_F^n},\
 $$Y^{\otimes n}\equiv A_n+D_n \pmod{2},\qquad
 P_n(A_n)\le r^n,\quad E_n(D_n)\le r^n.$$
 
-理由：取原文[逐份下界](http[local path omitted])中的 $b_n=0,\ q_n=1,\ Z_n=A_n,\ L_n=D_n$。余项 $G_n$ 逐项为偶数，大小不限。于是 $\liminf \mathcal P(A_n)/n\ge w$，与 $P_n(A_n)\le r^n$ 矛盾。若 $r=0$，直接改取稍大的正数。**不要求 $A_n$ 已有少项表分解**；使用的是该推论前半句。此处先固定 $k$，放大参数 $n$ 独立于 $k$。
+理由：取原文[逐份下界](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L279-L301)中的 $b_n=0,\ q_n=1,\ Z_n=A_n,\ L_n=D_n$。余项 $G_n$ 逐项为偶数，大小不限。于是 $\liminf \mathcal P(A_n)/n\ge w$，与 $P_n(A_n)\le r^n$ 矛盾。若 $r=0$，直接改取稍大的正数。**不要求 $A_n$ 已有少项表分解**；使用的是该推论前半句。此处先固定 $k$，放大参数 $n$ 独立于 $k$。
 
 这就是 [TwoBills.lean](TwoBills.lean) 中的显式条件 `Barrier`（写成也允许 $n=0$，有全长族当然也有正长度族）。不需要假设算术谱评价在每个复张量上都已唯一确定。
 
@@ -80,7 +80,7 @@ $$1\le\sqrt{2P(Z)}+\sqrt a,\qquad
 (1-a^2)^2\le32P(Z),$$
 因为 $1-a^2=(1-\sqrt a)(1+\sqrt a)(1+a)\le4(1-\sqrt a)$。见 [Parity.lean](Parity.lean)。
 
-**[几何上界]** 按两种切法把整数和 $Z$ 分为两张表，每张在自己的切法下实矩阵秩至多 $m$。用[原文交叉下界的双中心放法](http[local path omitted])。以第一种切法为例，两中心放在 $(-t,t),(t,-t)$；第二种取另外一对。四条外线的维数都是 $d$，中心间的线维数不超过 $m$。把各乘积的左右表放在中心，中心线的标签挑出同一项。$m=0$ 时直接全拒绝。记 $\rho=(\sqrt2-\delta)k$，则每张的价格至多
+**[几何上界]** 按两种切法把整数和 $Z$ 分为两张表，每张在自己的切法下实矩阵秩至多 $m$。用[原文交叉下界的双中心放法](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L159-L183)。以第一种切法为例，两中心放在 $(-t,t),(t,-t)$；第二种取另外一对。四条外线的维数都是 $d$，中心间的线维数不超过 $m$。把各乘积的左右表放在中心，中心线的标签挑出同一项。$m=0$ 时直接全拒绝。记 $\rho=(\sqrt2-\delta)k$，则每张的价格至多
 
 $$U(t)=4k\sqrt{(1-t)^2+t^2}+2\sqrt2\,t\rho.$$
 

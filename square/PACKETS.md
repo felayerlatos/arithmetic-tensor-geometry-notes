@@ -8,7 +8,7 @@ $$\limsup_k\frac1k\log_2 r_k\le\log_2(2.60178)<1.3795.$$
 
 这个结论对任意域适用。入门构造的上界是 $1.39644829$。本节只加强上界，不使用模 2 的下界，也不暗示下极限与上极限已相等。
 
-**来源与区别**：按集合大小先固定一行或一列，参见 Lixi Ye 介绍的 [Sergeev 分解，附录 A.2](http[local path omitted])；把一个分解按不同权重估价的思路可对照该作者的 [New Perspectives on Depth-2 Linear Circuits，第 6 节](http[local path omitted])。那些电路的规模、度数不是这里的项数。这里给出针对整批交叉代价的停止规则、精确计数和势函数估计。唯一作为定理调用的外部上界是[完整交叉的构造](http[local path omitted])，转为任意二次幂字母表见 [DIAMOND §4](DIAMOND.md)。
+**来源与区别**：按集合大小先固定一行或一列，参见 Lixi Ye 介绍的 [Sergeev 分解，附录 A.2](https://arxiv.org/pdf/2603.15565#page=32)；把一个分解按不同权重估价的思路可对照该作者的 [New Perspectives on Depth-2 Linear Circuits，第 6 节](https://arxiv.org/pdf/2612.05835#page=29)。那些电路的规模、度数不是这里的项数。这里给出针对整批交叉代价的停止规则、精确计数和势函数估计。唯一作为定理调用的外部上界是[完整交叉的构造](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L21-L38)，转为任意二次幂字母表见 [DIAMOND §4](DIAMOND.md)。
 
 ## 1　为什么不能把两边轮流翻转就算完
 

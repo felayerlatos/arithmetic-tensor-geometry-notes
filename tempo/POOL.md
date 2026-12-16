@@ -86,12 +86,12 @@ $$\frac{12}{13}\left(\frac{2d^3}{M}\right)^{2m}.$$
 
 ## 4　用算术预印本直接给原始手数定价
 
-这里比较的**不是棋盘里的物理距离**。计价点放在 $X=(0,0),Y=(1,0),A=(0,2),C=(1,2)$，凸包半周长 $\Delta=3$。两条长度 1 的线各抽出 $m\log_2 d$ 比特，改接到两条长度 2 的线上。其余项全相同。由[共享标签的半周长公式](http[local path omitted])（两条三方线的半周长各为 $(3+\sqrt5)/2$），令 $b=\log_2 d$：
+这里比较的**不是棋盘里的物理距离**。计价点放在 $X=(0,0),Y=(1,0),A=(0,2),C=(1,2)$，凸包半周长 $\Delta=3$。两条长度 1 的线各抽出 $m\log_2 d$ 比特，改接到两条长度 2 的线上。其余项全相同。由[共享标签的半周长公式](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L277)（两条三方线的半周长各为 $(3+\sqrt5)/2$），令 $b=\log_2 d$：
 $$
 w_U=m(6b+1+2\sqrt5 b+3+\sqrt5),\qquad w_S=w_U+2mb.
 $$
 
-即使只规定奇偶，真实手数仍必为 $Q=2X+2-F$，$F$ 是所要的整张共享表。给这个**不先减基线**的 $Q$ 计价。由[算术预印本的整数提升下界](http[local path omitted])及简单张量减 $F$ 的上界，
+即使只规定奇偶，真实手数仍必为 $Q=2X+2-F$，$F$ 是所要的整张共享表。给这个**不先减基线**的 $Q$ 计价。由[算术预印本的整数提升下界](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2030-L2064)及简单张量减 $F$ 的上界，
 $$w_F\le\mathcal P(Q)\le 3\log_2(1+2^{w_F/3}).$$
 故实际手数表的谱价也严格反转，S 相对 U 至少多 $2mb-3\log_2(1+2^{-w_U/3})$。例子中至少多 5.61。**这不是在用整盘枚举校正引用定理的系数，恰好相反：先挑出计价会反转的接线，再去做能保证它缩盘的编译器。**
 

@@ -34,7 +34,7 @@ $$
 
 ### 达到：直接拿移位交叉定理来用
 
-若一组就够，逐真行列出 $2^{hk+o(k)}$ 项即可。否则在两侧取对数宽度为 $\ell k+o(k)$ 与 $(h-\ell)k+o(k)$ 的子矩形，较小者放在较短一侧。在子矩形上用[欧氏预印本的移位交叉定理](http[local path omitted])，令 $D=\ell^2+(h-\ell)^2$，选择
+若一组就够，逐真行列出 $2^{hk+o(k)}$ 项即可。否则在两侧取对数宽度为 $\ell k+o(k)$ 与 $(h-\ell)k+o(k)$ 的子矩形，较小者放在较短一侧。在子矩形上用[欧氏预印本的移位交叉定理](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L21-L38)，令 $D=\ell^2+(h-\ell)^2$，选择
 $$D-s^2\le\delta\le r^2-D,\qquad -D<\delta<D.$$
 若两预算都小于 $h$ 且 (1) 的平方和条件成立，则两预算都正，且这样的 $\delta$ 存在。两组秩指数分别不超过 $\sqrt{D+\delta},\sqrt{D-\delta}$。原文给出整数因子，可直接取模。把矩形外的因子补零，不会误报。原文给出的是有 $o(k)$ 扰动的尺寸；可对稍大的参数作构造再裁切，先固定任意正的比例余量，再让它趋零。若一侧指数为 0，已由单切法覆盖。
 
@@ -50,7 +50,7 @@ $$D-s^2\le\delta\le r^2-D,\qquad -D<\delta<D.$$
 $$r<\|\alpha e+\beta f\|,\quad s<\|\alpha e-\beta f\|.$$
 若 $\alpha\beta>0$，两平方的和固定为 $2(\alpha^2+\beta^2)$，靠夹角可使任一长度在 $|\alpha-\beta|$ 至 $\alpha+\beta$ 间连续变化，严格余量允许避开重合。若一侧是 0，直接取垂直方向。
 
-把两对端点放到 $\pm e,\pm f$。每组用两个中继，分别从原点朝 $\pm(\alpha e+\beta f)$ 或 $\pm(\alpha e-\beta f)$ 的单位方向移动 $\epsilon$。由[欧氏预印本的双中继计价](http[local path omitted])，第一组长度除以 $2k$ 至多
+把两对端点放到 $\pm e,\pm f$。每组用两个中继，分别从原点朝 $\pm(\alpha e+\beta f)$ 或 $\pm(\alpha e-\beta f)$ 的单位方向移动 $\epsilon$。由[欧氏预印本的双中继计价](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L146-L185)，第一组长度除以 $2k$ 至多
 $$\alpha+\beta-\epsilon(\|\alpha e+\beta f\|-r)+O(\epsilon^2)+o(1),$$
 另一组同理。取充分小的固定 $\epsilon>0$，两组各省正比于 $k$ 的量。合并只多 $\Delta$，与[模 2 相关界](LIFT.md)要求的价格缺口 $o(k)$ 矛盾。这不是把每一份棋局随意换个切法后相乘。
 

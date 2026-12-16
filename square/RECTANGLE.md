@@ -54,7 +54,7 @@ $x\ne v$ 时原式恒零。$x=v$ 时只剩 $y=u$，且这条好行恰有一个�
 取 $j=\lfloor pk\rfloor$，$0<p<1$。西侧的对数宽度可取
 $a=\lfloor \log_2(\binom{k}{j}/4)\rfloor=k H(p)+o(k)$；北侧宽度 $b=k-j=(1-p)k+O(1)$。这里 $H(p)=-p\log_2 p-(1-p)\log_2(1-p)$。二项系数估计可直接对三个阶乘用 $\log n!=n\log n-n+O(\log(n+1))$。
 
-[欧氏交叉指数推论](http[local path omitted])给出两种展平秩的最小共同上限在指数尺度上为 $\sqrt{H(p)^2+(1-p)^2}$。项数夹在共同秩和它的两倍之间。原文尺寸为 $2^{tk+o(k)},2^{uk+o(k)}$，不是恰好 $2^a,2^b$；用 $(1\pm\epsilon)k$ 夹住、两对端点同步限标签即可，和[四着表的尺寸夹逼](DIAMOND.md)相同。因此
+[欧氏交叉指数推论](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L183)给出两种展平秩的最小共同上限在指数尺度上为 $\sqrt{H(p)^2+(1-p)^2}$。项数夹在共同秩和它的两倍之间。原文尺寸为 $2^{tk+o(k)},2^{uk+o(k)}$，不是恰好 $2^a,2^b$；用 $(1\pm\epsilon)k$ 夹住、两对端点同步限标签即可，和[四着表的尺寸夹逼](DIAMOND.md)相同。因此
 
 $$\liminf_{k\to\infty}\frac{\log_2 r_k}{k}\ \ge\
 \max_{1/3\le p\le 1/2}\sqrt{H(p)^2+(1-p)^2}=:\Gamma.$$

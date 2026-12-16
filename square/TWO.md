@@ -56,7 +56,7 @@ $A(h)$ 的第 $j$ 列、第 $y$ 行是 $\sum_x h_x A_j(x,y)$，$P(h),Q(v),R(v)$ 
 
 ### 一组只有一项
 
-将 (1) 改按 $(x,u)\mid(v,y)$ 展开，该单项对应算子 $Z\mapsto A Z^\top R$，另一组须补足 $Z-AZ^\top R$。这一步可对照 [CslibFrontier 的 RankOne 结果与证明提要](http[local path omitted])。
+将 (1) 改按 $(x,u)\mid(v,y)$ 展开，该单项对应算子 $Z\mapsto A Z^\top R$，另一组须补足 $Z-AZ^\top R$。这一步可对照 [CslibFrontier 的 RankOne 结果与证明提要](https://www.cslib.io/cslib-frontier/CslibFrontier/Foundations/LinearAlgebra/Matrix/PartialTransposeCrossing.html)。
 
 换变量 $Z'=U Z V$，$U,V$ 可逆，把 $U A V^{-\top}$ 化为开头若干个 1、其余 0 的对角阵 $D$。不动点方程变成 $Z'=D(Z')^\top R'$。若 $Z'$ 严格上三角，第一列零推出第一行零，顺次推出所有行零。因此该算子与恒等的差在严格上三角子空间上单射，至少要 $\binom d2$ 项来补。$d=4$ 时另一组至少六项。
 
@@ -76,7 +76,7 @@ $$\operatorname{rank} A(h)\le a-1,\qquad \operatorname{rank}P(h)\le b-1.$$
 
 若其次数为零，就是一条固定列关系，违反最少项数。若为正，给出以下两种验证：
 
-- 简证：$a<d$ 个正次齐次式在代数闭域上必有非零公共零点。确实，若只有原点，[零点定理](http[local path omitted])使每个变量的某次幂落在生成理想中，商环有限维。但按次数的维数生成函数在 $0<t<1$ 下，每商去一个 $m$ 次式至多扣掉原生成函数的 $t^m$ 倍，故最终仍至少 $(1-t^m)^a/(1-t)^d$，在 $t\uparrow1$ 时无界。
+- 简证：$a<d$ 个正次齐次式在代数闭域上必有非零公共零点。确实，若只有原点，[零点定理](https://stacks.math.columbia.edu/tag/00FV)使每个变量的某次幂落在生成理想中，商环有限维。但按次数的维数生成函数在 $0<t<1$ 下，每商去一个 $m$ 次式至多扣掉原生成函数的 $t^m$ 倍，故最终仍至少 $(1-t^m)^a/(1-t)^d$，在 $t\uparrow1$ 时无界。
 - 在二元域也可只数有限点：非零输入共有 $2^d-1$ 个，而核向量只有 $2^a-1$ 种。两个不同输入有同一核向量 $z$。线性性使两者张成的平面（包括扩域后）都杀掉 $z$。在平面上 $k$ 只能是 $z$ 乘一个正次二元齐次式，后者在代数闭包有非零零点，同样矛盾。
 
 这就排除了剩余的六项可能性。结合单项情形及 $\binom d2+1\ge d+3$（$d\ge4$），得到全域的 $d+3$ 下界，特别是 **$s_2=7$**。这里的代数闭包论证用于小尺寸的精确问题，与[预印本的算术两误差定理](ARITHMETIC.md)不是同一条工具。

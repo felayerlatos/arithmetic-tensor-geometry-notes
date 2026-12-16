@@ -24,7 +24,7 @@ $$
 | 全四着 | $s_1=2$ | $s_2=7$ | $s_3=16$ | $\log_2 s_k/k\to\sqrt2\approx1.414214$ |
 | 去掉 Qg6 | $r_1=3$ | $r_2=7$ | $r_3\le15$ | $\displaystyle 1.1414788789\;<\;\liminf\frac{\log_2 r_k}k\;\le\;\limsup\frac{\log_2 r_k}k\;<\;1.3795$ |
 
-所以对所有充分大的 $k$，有 $r_k<s_k$，且相差指数因子。[**首次严格反转就在第三份**](TURN.md)。没有假设筛选表的增长率极限存在，也没有由此断言第四份起逐份严格便宜。 两份的等式见[七比七：纸笔与有限计算](TWO.md)。 精确一份的 2 和 3 来自 [Elbow](Elbow.lean) 与 [FilterMenu](FilterMenu.lean)，完整表渐近式引自[欧氏预印本的交叉指数](http[local path omitted])，尺寸夹逼见 [DIAMOND §4](DIAMOND.md)。以下推导两条新界，分别说明外部依赖。
+所以对所有充分大的 $k$，有 $r_k<s_k$，且相差指数因子。[**首次严格反转就在第三份**](TURN.md)。没有假设筛选表的增长率极限存在，也没有由此断言第四份起逐份严格便宜。 两份的等式见[七比七：纸笔与有限计算](TWO.md)。 精确一份的 2 和 3 来自 [Elbow](Elbow.lean) 与 [FilterMenu](FilterMenu.lean)，完整表渐近式引自[欧氏预印本的交叉指数](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L183)，尺寸夹逼见 [DIAMOND §4](DIAMOND.md)。以下推导两条新界，分别说明外部依赖。
 
 ## 2　上界：把自由位轮流留给两端
 
