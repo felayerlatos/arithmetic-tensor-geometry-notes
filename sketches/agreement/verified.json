@@ -1,0 +1,161 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "Agreement": {
+      "sha256": "8eb22c966f605d41439853a1524fdd10aa3f23e4427c3303cbdc83f7faa4b301",
+      "bytes": 14766
+    },
+    "Fourth": {
+      "sha256": "6f24a584d4234a8a0220532caf970d1cec0e12de26a51296e67038d9c985db5a",
+      "bytes": 1829
+    },
+    "Fifth": {
+      "sha256": "fa23b0d50364923abdd457c963a5dc071e0a0d077c0439cd693c92e8df6f3e22",
+      "bytes": 2871
+    },
+    "FifthSharp": {
+      "sha256": "365a1f261650d759a57ac2bedf619e51dbe05378b3266b859aae4d1a8a1214fd",
+      "bytes": 11790
+    }
+  },
+  "steps": [
+    {
+      "name": "Agreement",
+      "exit": 0,
+      "seconds": 16.398,
+      "messages": []
+    },
+    {
+      "name": "Fourth",
+      "exit": 0,
+      "seconds": 17.161,
+      "messages": []
+    },
+    {
+      "name": "Fifth",
+      "exit": 0,
+      "seconds": 18.012,
+      "messages": []
+    },
+    {
+      "name": "FifthSharp",
+      "exit": 0,
+      "seconds": 37.411,
+      "messages": []
+    },
+    {
+      "name": "Audit",
+      "exit": 0,
+      "seconds": 15.194,
+      "messages": [
+        "'Agreement.bit_mod' depends on axioms: [propext, Quot.sound]",
+        "'Agreement.table' does not depend on any axioms",
+        "'Agreement.top_bound' does not depend on any axioms",
+        "'Agreement.best' does not depend on any axioms",
+        "'Agreement.Pencil.swap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Pencil.one_row' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Pencil.combined' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Pencil.count_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Pencil.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Pencil.extract' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Pencil.wires' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Count.odd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Count.odd_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Count.even_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Count.even_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Count.split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Count.step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Count.step_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Count.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.Count.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Agreement.move_one' depends on axioms: [propext, Quot.sound]",
+        "'Agreement.flatten' depends on axioms: [propext, Quot.sound]",
+        "'Agreement.margin_patch' depends on axioms: [propext]",
+        "'Agreement.product_test' depends on axioms: [propext, Quot.sound]",
+        "'Agreement.crossed' depends on axioms: [propext, Quot.sound]",
+        "'Agreement.pin' depends on axioms: [propext, Quot.sound]",
+        "'Agreement.unit_slope' depends on axioms: [propext]",
+        "'Agreement.quad_slice' depends on axioms: [propext, Quot.sound]",
+        "'Fourth.toggle' depends on axioms: [propext, Quot.sound]",
+        "'Fourth.top_slide' depends on axioms: [propext, Quot.sound]",
+        "'Fourth.side_slide' depends on axioms: [propext, Quot.sound]",
+        "'Fourth.upper' does not depend on any axioms",
+        "'Fourth.attain' depends on axioms: [propext]",
+        "'Fourth.weighted' does not depend on any axioms",
+        "'Fifth.normalized' does not depend on any axioms",
+        "'Fifth.even_cap' does not depend on any axioms",
+        "'Fifth.point' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Fifth.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Fifth.combined' does not depend on any axioms",
+        "'FiveSharp.mixed' does not depend on any axioms",
+        "'FiveSharp.shift_table' does not depend on any axioms",
+        "'FiveSharp.Witness.tag_range' depends on axioms: [propext]",
+        "'FiveSharp.Witness.uniform' depends on axioms: [propext]",
+        "'FiveSharp.Witness.score_table' does not depend on any axioms",
+        "'FiveSharp.Witness.exact' depends on axioms: [propext]",
+        "'FiveSharp.Witness.matched' does not depend on any axioms",
+        "'FiveSharp.Witness.decode' depends on axioms: [propext]",
+        "'FiveSharp.compare_rows' depends on axioms: [propext, Quot.sound]",
+        "'FiveSharp.eight' depends on axioms: [propext, Quot.sound]",
+        "'FiveSharp.sixteen' depends on axioms: [propext, Quot.sound]",
+        "'FiveSharp.odd_mul' depends on axioms: [propext]",
+        "'FiveSharp.odd_square' depends on axioms: [propext]",
+        "'FiveSharp.pair_shift' depends on axioms: [propext, Quot.sound]",
+        "'FiveSharp.orbit_mod' depends on axioms: [propext]",
+        "'FiveSharp.orbit_cap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveSharp.Mixed.miss' depends on axioms: [propext, Quot.sound]",
+        "'FiveSharp.Mixed.turn' depends on axioms: [propext, Quot.sound]",
+        "'FiveSharp.Mixed.parity_square' does not depend on any axioms",
+        "'FiveSharp.Mixed.congr_charge' does not depend on any axioms",
+        "'FiveSharp.Mixed.charge_bound' depends on axioms: [propext, Quot.sound]",
+        "'FiveSharp.Mixed.tile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveSharp.Mixed.mixed_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_score' does not depend on any axioms",
+        "'audit_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_separate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_flatten' depends on axioms: [propext, Quot.sound]",
+        "'audit_four_cap' does not depend on any axioms",
+        "'audit_four_rule' depends on axioms: [propext]",
+        "'audit_five_slope' does not depend on any axioms",
+        "'audit_five_mass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_sharp' depends on axioms: [propext]"
+      ]
+    },
+    {
+      "name": "replay Agreement",
+      "exit": 0,
+      "seconds": 17.007,
+      "messages": [
+        "replaying Agreement"
+      ]
+    },
+    {
+      "name": "replay Fourth",
+      "exit": 0,
+      "seconds": 17.134,
+      "messages": [
+        "replaying Fourth"
+      ]
+    },
+    {
+      "name": "replay Fifth",
+      "exit": 0,
+      "seconds": 17.147,
+      "messages": [
+        "replaying Fifth"
+      ]
+    },
+    {
+      "name": "replay FifthSharp",
+      "exit": 0,
+      "seconds": 26.909,
+      "messages": [
+        "replaying FifthSharp"
+      ]
+    }
+  ],
+  "ok": true
+}

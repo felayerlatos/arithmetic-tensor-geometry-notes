@@ -1,0 +1,79 @@
+{
+  "signs": {
+    "1ff:ffff": [
+      0,
+      43690,
+      26214,
+      49980,
+      38550,
+      4080,
+      42330,
+      52428,
+      27030
+    ],
+    "33f:ffff": [
+      0,
+      43690,
+      26214,
+      49980,
+      38550,
+      4080,
+      27030,
+      65280
+    ],
+    "3ff:3ff": [
+      0,
+      682,
+      102,
+      572,
+      150,
+      752,
+      90,
+      716,
+      510,
+      852
+    ]
+  },
+  "obstructions": {
+    "356:577": {
+      "dim_U": 36,
+      "relaxed_dimension": 680,
+      "augmented_dimension": 681
+    },
+    "356:153f": {
+      "rank": 4
+    },
+    "357:576": {
+      "dim_U": 35,
+      "relaxed_dimension": 688,
+      "augmented_dimension": 689
+    },
+    "357:5f3": {
+      "dim_U": 37,
+      "relaxed_dimension": 837,
+      "augmented_dimension": 838
+    },
+    "357:675": {
+      "dim_U": 31,
+      "relaxed_dimension": 652,
+      "augmented_dimension": 653
+    },
+    "357:67a": {
+      "dim_U": 35,
+      "relaxed_dimension": 685,
+      "augmented_dimension": 686
+    },
+    "357:16d8": {
+      "dim_U": 37,
+      "relaxed_dimension": 700,
+      "augmented_dimension": 701
+    }
+  },
+  "counts": {
+    "nonempty_translation_classes": 4335,
+    "ordered_pairs": 4294836225,
+    "zero": 2634642072,
+    "exactly_four": 15407616,
+    "at_least_five": 1644786537
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "modulus": 8,
+  "arrays": 4096,
+  "pure": 658,
+  "extensions": [
+    {
+      "r": 0,
+      "Lambda": [
+        0,
+        4,
+        8
+      ],
+      "periods": 16,
+      "extra_flag": 0,
+      "exact_one_way_bits": 8
+    },
+    {
+      "r": 1,
+      "Lambda": [
+        4,
+        8,
+        12
+      ],
+      "periods": 1,
+      "extra_flag": 0,
+      "exact_one_way_bits": 12
+    },
+    {
+      "r": 2,
+      "Lambda": [
+        0,
+        2,
+        4
+      ],
+      "periods": 256,
+      "extra_flag": 0,
+      "exact_one_way_bits": 4
+    },
+    {
+      "r": 3,
+      "Lambda": [
+        4,
+        8,
+        12
+      ],
+      "periods": 1,
+      "extra_flag": 0,
+      "exact_one_way_bits": 12
+    },
+    {
+      "r": 4,
+      "Lambda": [
+        0,
+        4,
+        8
+      ],
+      "periods": 16,
+      "extra_flag": 0,
+      "exact_one_way_bits": 8
+    },
+    {
+      "r": 5,
+      "Lambda": [
+        4,
+        8,
+        12
+      ],
+      "periods": 1,
+      "extra_flag": 0,
+      "exact_one_way_bits": 12
+    },
+    {
+      "r": 6,
+      "Lambda": [
+        0,
+        2,
+        4
+      ],
+      "periods": 256,
+      "extra_flag": 0,
+      "exact_one_way_bits": 4
+    },
+    {
+      "r": 7,
+      "Lambda": [
+        4,
+        8,
+        12
+      ],
+      "periods": 1,
+      "extra_flag": 0,
+      "exact_one_way_bits": 12
+    }
+  ],
+  "three_by_three_flag": [
+    {
+      "t": 3,
+      "polar_bits": 24,
+      "exact_one_way_bits": 25
+    },
+    {
+      "t": 4,
+      "polar_bits": 32,
+      "exact_one_way_bits": 33
+    },
+    {
+      "t": 5,
+      "polar_bits": 40,
+      "exact_one_way_bits": 41
+    }
+  ]
+}

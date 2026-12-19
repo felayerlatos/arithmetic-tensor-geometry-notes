@@ -1,0 +1,748 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sos}{\operatorname{Sq}}
+\newcommand{\bfm}{\operatorname{Pr}}
+\newcommand{\tr}{^{\mathrm T}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\lgm}{\log_2}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Communication \quad / \quad Dyadic tensor trains}
+\fancyhead[R]{\small Research draft \quad 19 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cc}{\mathsf{C}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qr}{\mathsf{Q}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The price of a quadratic answer}\\[8pt]
+{\large Dyadic communication, tensor trains and arithmetic tensor geometry}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 19 December 2026}
+\end{center}
+
+\begin{abstract}
+Alice and Bob hold additive shares of an array modulo $2^t$.
+They want its sum of squares on a specified class of low-rank arrays.
+What does it cost to extend that answer quadratically to all inputs?
+For pure $N$-by-$N$ matrices modulo eight, unrestricted communication
+is linear, even with a polynomial decoder. The best quadratic extension
+costs $N^{\sqrt2+o(1)}$ bits, even for its high bit at bounded error.
+Allow two rank-one terms instead of one and the quadratic cost becomes
+$\Theta(N^2)$ while the unrestricted cost stays linear.
+We give the precision law for arbitrary tensor-train shapes with
+a bounded number of rank-one separators. The answer combines the
+Smith layers of a polar form, an arithmetic tensor geometry bound and
+a binary sketch working at every precision. For exact classical one-way computation at $t\ge3$, every message solving the top bit also solves the whole extension. Prior entanglement halves
+the fixed-extension cost up to additive constants.
+\end{abstract}
+
+\section{Which answers count?}
+
+Write $R_t=\Z/2^t\Z$ and $G=R_t^{n_1\times\cdots\times n_d}$.
+The players have $X,Y\in G$ respectively, Bob outputs, and $Z=X+Y$.
+Put $Q(Z)=\sum_\alpha Z_\alpha^2$. For a promise set $\TT\subseteq G$
+we compare two different tasks.
+\begin{itemize}
+\item \emph{Promise only.} Compute $Q(Z)$ when $Z\in\TT$.
+No condition is imposed off the promise.
+\item \emph{Quadratic extension.} The designer first selects \emph{any}
+$q:G\to R_t$ agreeing with $Q$ on $\TT$, with $q(0)=0$ and
+$P(x,y)=q(x+y)-q(x)-q(y)$ biadditive. Compute $q(Z)$ on the
+\emph{whole} domain. This restriction is on the answer, not on the protocol.
+\end{itemize}
+Either task may ask only for bit $t$, numbering the low bit one.
+In the second task the bit is taken \emph{after} specifying a full
+extension. Without the extension condition there is no superlinear
+lower bound here for pure matrices.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Modulus eight, two $N$-dimensional modes & Promise only & Quadratic extension\\
+\midrule
+One outer product & $\Theta(N)$ & $N^{\sqrt2+o(1)}$\\
+Sum of two outer products & $\Theta(N)$ & $\Theta(N^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table allows interaction, public randomness and any fixed error
+below one half. It does not rely on the decoder itself being quadratic.
+On the other hand, linear measurements followed by quadratic decoding
+automatically define a global quadratic extension, even if originally
+specified only as a promise algorithm.
+
+\clearpage
+We count worst-case communication with unlimited local computation,
+public coins and error $\eps<1/2$ at each required input. For lower
+bounds on an extension, even average error $\eps$ on independent uniform
+shares suffices. We also treat protocols exchanging qubits in a fixed
+schedule with arbitrary finite prior entanglement. All logarithms are
+binary. No efficient decoder is presumed in any communication upper bound.
+
+\paragraph{The promise.}
+Fix $n_i\ge2$, $r_0=r_d=1$, $r_i\ge1$. The tensor train $\TT$ consists
+of all arrays
+\[
+ Z_{j_1\cdots j_d}=A_1(j_1)\cdots A_d(j_d),\qquad
+ A_i(j)\in R_t^{r_{i-1}\times r_i}.
+\]
+Use feasible capacities: $r_i\le n_i r_{i-1}$ and
+$r_{i-1}\le n_i r_i$. Cut at each internal $r_i=1$, producing $k$
+blocks. Write $N_1\ge\cdots\ge N_k$ for the products of the physical
+dimensions within the blocks, $N=N_1$, and put
+\[
+ W=\sum_{i=1}^d n_i r_{i-1} r_i,\qquad
+ D_s=\left(\sum_{i=1}^{\min(k,s-1)}(\log N_i)^2\right)^{1/2}.
+\]
+
+\begin{thm}\label{main}
+Let $k$ be fixed; $d$ and $t\ge2$ can grow. For either full output
+or just bit $t$, in either communication model, as $N\to\infty$:
+\begin{align*}
+ \textnormal{promise only:}\qquad &\Theta_{k,\eps}(t W),\\
+ \textnormal{best quadratic extension:}\qquad &
+       N^{o_{k,\eps}(1)}\sum_{s=2}^t 2^{D_s}.
+\end{align*}
+The subpower factor denotes a two-sided estimate, uniform in $t$.
+For a fixed train, a single quadratic extension and a progressive
+message achieve the extension estimate at every lower precision as well.
+\end{thm}
+
+
+For $k$ equal pure blocks of dimension $N$ and fixed $t\ge2$ the
+extension exponent is $\sqrt{\min(k,t-1)}$. At $t=1$, parity takes
+one exact bit. At all precisions the extension problem is nonempty
+since $Q$ itself qualifies.
+
+\clearpage
+\section{The geometry of the answer}
+
+\begin{lem}\label{macro}
+The admissible extensions are exactly those agreeing with $Q$ on
+\emph{all} pure tensors in the $k$ merged blocks of sizes $N_i$.
+In particular the quadratic extension is unique if there is no
+rank-one separator.
+\end{lem}
+\begin{proof}
+Every train is pure across the separators. Conversely, the train
+within one block can realize every coordinate array and every pairwise
+sum of coordinate arrays. For a nonsingleton block route two separate
+paths along its bonds; all have capacity at least two. A singleton
+allows arbitrary entries directly. The block can also realize the
+negatives of these arrays.
+
+With all other block factors fixed, the difference $q-Q$ pulls back
+along an additive map. Its polar is biadditive. Vanishing on the tests
+just described forces the polar to vanish on all pairs of basis
+elements, hence everywhere. The remaining function is additive and
+zero on generators. Enlarge one block at a time. The same basis test
+shows $q(-x)=q(x)$ on the whole space: their difference is additive
+since $P(-x,-y)=P(x,y)$.
+\end{proof}
+
+Represent $P$ by its matrix; an additive map between free $R_t$-modules
+is $R_t$-linear. For $1\le s\le t$ define
+\[
+ p_s=\#\{\text{Smith factors of }P\text{ with valuation }<s\},
+ \qquad \Lambda_s=\sum_{i=1}^s p_i=\log|\im P_s|,\quad\Lambda_0=0 .
+\]
+Here $P_s$ sends $x$ to its polar row reduced modulo $2^s$.
+The counts can be obtained from any integer lift. By Smith form
+$p_s$ is the least inner dimension of a matrix product giving $P$
+modulo $2^s$: the diagonal gives one direction, and the image needs
+$p_s$ generators. For the other direction, any submodule of a module
+generated by $h$ elements over $R_s$ has at most $h$ generators,
+by lifting to a submodule of a free module of rank $h$ and applying
+Smith form there. In particular restrictions cannot increase $p_s$.
+On a largest merged block slice with the other factors fixed to basis
+vectors, Lemma~\ref{macro} gives $P=2I_N$ on the slice. Thus
+\[
+                         p_s\ge N\quad(s\ge2).                 \tag{1}
+\]
+This slice belongs to the enlarged promise for $q$, not necessarily to
+the original train.
+
+\clearpage
+\subsection*{A finite bridge that loses no bit}
+Let $F(x_1,\ldots,x_k)=\prod_i\sum_j x_{ij}^2$ in the merged blocks.
+Write $\pr_s(F)$ for the shortest sum of products $f g$ giving $F$
+modulo $2^s$, where both factors are integral multilinear forms.
+Such forms are restrictions of linear forms on the array.
+
+\begin{lem}\label{bridge}
+At each precision $s\ge1$,
+$\pr_s(F)-1\le p_s$ for every admissible $q$. Conversely a representation
+of length $r$ gives an extension at that precision with $p_s\le2r$.
+\end{lem}
+\begin{proof}
+Take right Smith coordinates for the polar at precision $s$; after
+the first $p_s$ coordinates all columns vanish. By symmetry so do the
+corresponding rows. Reduction of $q$ to $R_s$ is well defined on reduced
+inputs: evenness and biadditivity give $P(x,x)=2q(x)$ and
+$q(nx)=n^2q(x)$ by induction. In particular $q$ is a homogeneous
+quadratic polynomial, by expanding a linear combination of a basis.
+On the first $p_s$ coordinates, collect its terms by the first index,
+using at most $p_s$ products. On the remaining coordinates it is
+additive and even, hence a sum of terms $2^{s-1}c_j z_j$ with $c_j$
+binary. As a function this is just $2^{s-1}(\sum c_j z_j)^2$. There
+are no mixed terms across the split. Restrict back to pure tensors.
+In the opposite direction extend each product of linear forms without
+changing it. Its polar has inner dimension at most two.
+\end{proof}
+
+Dividing $P(z,z)=2q(z)$ by two instead would lose a bit. This matters:
+one bit moves the exponent from $1$ to $\sqrt2$ for square matrices.
+
+\begin{prop}\label{geom}
+For $2\le s\le t$, every extension has
+$\log p_s\ge D_s-O_k(\sqrt{\log N})$.
+One extension has $p_1=0$ and $\log p_s\le D_s+o_k(\log N)$
+\emph{simultaneously} for all $s\ge2$.
+\end{prop}
+\begin{proof}
+We use the arithmetic comparison and crossing results
+\cite{arithmetic,euclidean} in the form of the integral lift and fusion
+lemmas of \cite{dyadic}. Here are the precise substitutions.
+
+\clearpage
+For a putative length $r$, keep the first $h=\min(k,s-1)$ factors
+active and freeze the others to coordinate vectors. In each active block
+form the difference $f(x+y)-f(x)-f(y)$, with the other arguments fixed,
+and use lists of coordinate pairs. Applying this to the full $F$ yields
+$2^h Y$, where $Y$ is the tensor product of $h$ identity matrices of
+sizes $N_i$. Performing the differences on the product representation
+over the integers gives $T\equiv 2^hY\bmod 2^s$. Each product contributes
+one outer product for each orientation choosing one endpoint per wire
+for the first factor and the rest for the second. Group by orientation.
+
+Because $s>h$, the \emph{total} $2^{-h}T$ is integral, reduces to
+$Y$ modulo two, and over $\C$ is a sum of $2^h$ tensors of rank at most
+$r$ on their respective transversal cuts. The lift bound of \cite{dyadic}
+gives
+\[
+ \log r\ge D_s-\sqrt{h\,\Delta_h\sum_{i\le h}\log N_i},\qquad
+ \Delta_h=\sqrt{2\pi}\,\EE\max_{i\le h}|g_i|
+\]
+for independent standard normal $g_i$. This is the arithmetic step:
+the flat comparison is applied to the \emph{integral sum} with divisible
+error of precision one; the groups may have denominators.
+Apply Lemma~\ref{bridge}, with (1) to absorb the additive one.
+
+For the upper bound write each local norm as
+$L_i^2+2B_i$, where $L_i=\sum_j x_{ij}$ and
+$B_i=-\sum_{j<l} x_{ij}x_{il}$ has product length at most $N_i$.
+The empty term of the expansion gives the square of a single linear
+form on the array. For a nonempty subset $J$ the term
+\[
+ 2^{|J|}\prod_{i\in J}B_i\prod_{i\notin J}L_i^2
+\]
+is a weighted sum of at most
+$2^{(\sum_{i\in J}(\log N_i)^2)^{1/2}+o_k(\log N)}$
+products, by integral crossing successively fusing the active wires
+\cite{euclidean,dyadic}. Extend these products to the array and keep
+the weights. Modulo $2^s$ only $|J|<s$ contributes. Each product
+costs at most two polar generators, and the empty term contributes
+zero at $s=1$. The number of subsets is bounded in terms of $k$ only.
+\end{proof}
+
+\paragraph{An example.}
+With four modes of width $n$ and capacities $(2,1,2)$ the merged widths
+are $n^2,n^2$. Modulo eight the extension cost will be
+$n^{2\sqrt2+o(1)}$, compared with $\Theta(n)$ under the actual promise.
+Replacing the middle capacity by two forces the original norm everywhere.
+
+\clearpage
+\section{From the Smith layers to interactive communication}
+
+Fix the extension and write $M=|G|$. We measure communication in
+\emph{effective bits} $b$: one per classical bit or two per qubit
+in the model with prior entanglement. We do not allow a free timing or
+schedule channel. We give a proof of the spectral estimates to specify
+the constants and the role of the final receiver; for related
+communication lower bounds see \cite{cleve,mw,ls}.
+
+\begin{thm}\label{fixed}
+For $N\ge4$ the cost of computing $q$, or just its high bit, in effective
+bits is $\Lambda_t+O_\eps(1)$. Full-output success at budget $b$,
+even if it is very small, is within absolute constant factors of
+\[
+ 2^{j-t},\qquad j=\max\{s:0\le s\le t,\ \Lambda_s\le b\}.
+\]
+The upper bound on success holds on uniform input and the matching
+protocol works at every input.
+\end{thm}
+
+\paragraph{An exact encoder.}
+Let $K_s=\ker P_s$ and $H_s=\{x\in K_s:q(x)=0\bmod 2^s\}$.
+On $K_s$ the reduced function is additive and even, so $H_s$ has
+index at most two there. It is the period group: translation by $h$
+adds $q(h)+P(h,x)$, zero identically exactly when $h\in H_s$.
+Alice sends her coset modulo $H_s$; Bob can use any representative.
+This takes $\Lambda_s$ or $\Lambda_s+1$ bits, since all indices are
+powers of two. The subgroups are nested, so the labels can be chosen as
+prefixes of one bit string. With entanglement, encode two bits per
+qubit by applying the four Pauli operations up to phase to one half
+of a Bell pair, sending that half and measuring in the resulting
+orthonormal basis. Round a last half-pair up.
+
+\paragraph{One character.}
+Let $\chi$ be a character of exact order $2^s$ on $R_t$ and set
+$C_{xy}=\chi(q(x+y))$. Expanding the polar and using character
+orthogonality gives
+\[
+ (CC^*)_{xx'}= M\,\chi(q(x)-q(x'))\,\mathrm{1}_{x-x'\in K_s}.
+\]
+Thus $\|C\|_{\rm op}=\sqrt{M|K_s|}=M\,2^{-\Lambda_s/2}$.
+For any protocol output converted to a complex number of modulus at most
+one, let $f(x,y)$ be its expectation. We claim
+\[
+ \left|\EE_{x,y} f(x,y)C_{xy}\right|\le
+                    \min\{1,2^{(b-\Lambda_s)/2}\}.            \tag{2}
+\]
+
+\clearpage
+In the classical case fix all coins. The at most $2^b$ transcript
+rectangles $U\times V$ partition the input. Within each, Bob may still
+choose an arbitrary bounded function of $y$. Its unnormalized correlation
+is at most $\sqrt{|U||V|}\,\|C\|_{\rm op}$. Sum by Cauchy--Schwarz,
+using total area $M^2$, and average over coins.
+
+\paragraph{Why prior entanglement does not change the exponent.}
+Purify the initial state, keep private environments and defer
+measurements. Expand each transmitted qubit in the computational basis.
+For $c=b/2$ transmissions the final state has the form
+\[
+ \sum_{h\in\{0,1\}^c}(A_h(x)\otimes B_h(y))\psi,\qquad
+ \psi=\sum_i \lambda_i e_i\otimes f_i,\quad \sum_i\lambda_i^2=1
+\]
+in Schmidt bases with $\lambda_i\ge0$. If Alice sends $u$ and receives
+$v$ qubits, then
+\[
+ \sum_h A_h^* A_h\preceq 2^v I,\qquad
+ \sum_h A_h A_h^*\preceq 2^u I.
+\]
+Indeed private isometries preserve these bounds; sending splits by two
+coordinate projections, preserving the first sum and at most doubling
+the second bound by partial trace. Receiving inserts a basis index,
+doubling the first and tensoring the second with an identity.
+For Bob interchange $u,v$.
+
+Bob's final bounded observable $O_y$ is a contraction: a measurement
+with bounded complex scores is a compression of a diagonal contraction
+after an isometry. For $D_{hh'}=A_h^*A_{h'}$ and
+$E_{hh'}=B_h^* O_y B_{h'}$ the expectation is
+\[
+ f(x,y)=\sum_{h,h',i,j}\lambda_i\lambda_j
+       (D_{hh'})_{ij}(E_{hh'})_{ij}.
+\]
+Each array of matrix entries has every row and column squared norm
+summed over $h,h'$ at most $2^c$. For example,
+$\sum_{hh'}D_{hh'}D_{hh'}^*\preceq 2^u\sum_h A_h^*A_h$;
+the other order and $E$ use the same argument. Weight each array
+by $\sqrt{\lambda_i\lambda_j}$. Since
+$2\lambda_i\lambda_j\le\lambda_i^2+\lambda_j^2$,
+each vector has squared norm at most $2^c$, with no Schmidt rank cost.
+Writing the resulting bilinear pairing as $f(x,y)=u_x\tr v_y$,
+Cauchy--Schwarz in the component index bounds the unnormalized sum by
+\[
+ \|C\|_{\rm op}
+  \Big(\sum_x\|u_x\|^2\sum_y\|v_y\|^2\Big)^{1/2}
+ \le \|C\|_{\rm op}\, M\,2^c .
+\]
+This proves (2), including mixtures of such protocols.
+
+\clearpage
+\paragraph{Success at any budget.}
+For a protocol giving the full answer with error $\eps$, take the
+conjugate character of its output at order $2^t$. The real part of
+the correlation is at least $\delta=1-2\eps$. More generally apply
+character orthogonality to the event of equality with the true answer.
+By (2) the probability is at most
+\[
+ 2^{-t}\left(1+\sum_{s=1}^t 2^{s-1}
+       \min\{1,2^{(b-\Lambda_s)/2}\}\right)\le 3\cdot2^{j-t}.
+\]
+Indeed the terms through $j$ including the trivial character sum to
+$2^j$. The tail starts at most at $2^j$, then decays by a factor at
+most $2^{1-N/2}\le1/2$ by (1). Conversely send the exact low $j-1$
+bits if $j\ge2$, then guess the rest uniformly. This fits the budget
+since $\Lambda_{j-1}+1\le b$ and a qubit budget gives even $b$.
+For $j\le1$ guess everything. This gives success at least
+$2^{j-t}/2$ in all cases.
+
+\paragraph{One bit.}
+Use the sign $g(z)=(-1)^{\lfloor z/2^{t-1}\rfloor}$
+on representatives in $[0,2^t)$. Its uniform Fourier expansion uses
+only odd frequencies (translate by $2^{t-1}$); each has order $2^t$.
+Represent frequencies by $-2^{t-1}<l\le 2^{t-1}$. Summing a geometric
+series gives
+\[
+ |\widehat g(l)|=\frac{2}{2^t|\sin(\pi l/2^t)|}\le\frac1{|l|}
+ \quad(l\text{ odd}).
+\]
+Under uniform shares the density of $q(Z)$ relative to the uniform
+law on $R_t$ is at most three. Indeed (2) at zero communication and
+Fourier inversion give an upper bound
+\[
+  1+1+\sum_{s=2}^t 2^{s-1}2^{-(s-1)N/2}\le 3 .
+\]
+Truncating at $|l|\le L=\lceil24/\delta^2\rceil$ loses at most
+$\sqrt{6/L}\le\delta/2$ in correlation with any bounded prediction:
+the uniform squared error is at most $2/L$ by Parseval, and we have
+just bounded the change of law. Success at least $1-\eps$ on the bit
+gives correlation at least $\delta$, so
+\[
+ \delta/2\le 2(1+\ln L)\,2^{(b-\Lambda_t)/2}.
+\]
+This proves Theorem~\ref{fixed}. In particular there is no loss growing
+with the number of digits. Summing Proposition~\ref{geom} proves the
+extension part of Theorem~\ref{main}.
+
+\clearpage
+\section{The actual promise: a binary sketch for every precision}
+
+We show that $4W$ binary measurement rows suffice to recover the
+\emph{whole promised tensor} at every precision. This is an existence
+result, not a fast decoding guarantee. Compare the unfolding description
+of tensor trains \cite{tt} and real low-rank tensor measurement
+results such as \cite{recovery}.
+
+\begin{lem}\label{map}
+There is an integer matrix $H$ with $0,1$ entries and at most $4W$ rows
+such that $Z\mapsto HZ$ on flattened arrays is injective on $\TT$
+modulo $2^s$ for every $s\ge1$. The same matrix preserves the first
+differing digit of each pair.
+\end{lem}
+\begin{proof}
+Over $\FF$, avoid in the kernel all nonzero arrays whose $i$-th prefix
+versus suffix unfolding has rank at most $2r_i$, for every internal
+cut $i$. Such an array has a binary train with internal capacities
+$2r_i$. Indeed take the row space of each prefix unfolding, viewed as a
+space of suffixes. Fixing the next symbol sends it into the next
+row space, so the matrices of these maps, starting at the array and
+ending at scalars, give the train. This proves the field fact without
+any assumption on the residue rings.
+
+The number of nonzero forbidden arrays is strictly less than
+$2^{4W}$ by counting binary cores, since the all-zero choice is not
+needed. A random binary matrix with $4W$ independent uniform rows
+avoids them with positive probability by a union bound. Equivalently
+one may halve the remaining set one row at a time.
+
+Lift the cores of two distinct trains modulo $2^s$ to integer cores.
+Write the resulting difference as $2^v B$, with $v<s$ and $B$ nonzero
+modulo two. Each unfolding of the difference has rational rank at most
+$2r_i$, by factoring both trains across that cut. Dividing by $2^v$
+does not change rational rank. The integral matrix now has all larger
+minors zero, so they remain zero modulo two. Consequently $HB$ is
+nonzero modulo two. This proves both assertions.
+\end{proof}
+
+Alice sends the $4W$ measurements of her share modulo $2^t$. Bob adds
+his, enumerates locally and evaluates $Q$. This argument would not
+follow merely from injectivity on binary trains: the first differing
+digit of two lifts need not itself have the original ranks.
+
+\clearpage
+\subsection*{A coordinate subspace inside the promise}
+A counting lower bound for recovering the array does not by itself
+apply to a single bit of its norm. Instead we find a large coordinate
+subspace on which a hard communication problem survives.
+
+\begin{lem}\label{switch}
+Inside a block with no internal rank-one bond there is a full coordinate
+subspace of dimension at least $W_{\rm block}/24$ realizable by the train
+over any commutative ring. Here $W_{\rm block}$ is the local sum of
+core sizes, including the two endpoint bonds of size one.
+\end{lem}
+\begin{proof}
+Renumber within the block from $1$ to $l$. Put
+$a_i=\lceil r_i/3\rceil$ including $a_0=a_l=1$.
+Then $2a_i\le r_i$ at internal bonds, and
+$a_i\le n_i a_{i-1}$ and $a_{i-1}\le n_i a_i$.
+Choose $a_i$ prefix words of length $i$ nested under removal of
+the last letter; do this through $i=l-1$. Independently choose
+$a_i$ suffix words after cut $i$ nested under removal of the first
+letter, back to $i=1$. At the outside ends use the empty word.
+
+Use disjoint before- and after-transition states, indexed respectively
+by those prefixes and suffixes. Stay in the first family by extending a
+prefix, or in the second by consuming a suffix, with coefficient one.
+Switch at step $i$ on every one-letter extension of a selected prefix
+that is \emph{not} a selected prefix at $i$, and allow any selected
+suffix at $i$. At the final step allow all extensions to switch.
+Every switch entry is a free scalar; all unspecified entries are zero.
+Each such entry controls just one word. There is at most one path per
+word: the first prefix exit fixes the switch, and the remaining word
+fixes its suffix. Thus all the following coordinates vary independently:
+\[
+ D=\sum_{i=1}^l n_i a_{i-1}a_i-\sum_{i=1}^{l-1} a_i^2 .
+\]
+For adjacent $u,v$ and $n=n_i\ge2$, $(nv-u)(nu-v)\ge0$ gives
+$4(u^2+v^2)\le5nuv$. Hence the subtraction costs at most $5/8$ of
+the first sum, itself at least $W_{\rm block}/9$.
+\end{proof}
+
+Use a block with $W_{\rm block}\ge W/k$ and fix the others to coordinate
+tensors. Restrict both inputs independently to the indicated subspace.
+There are $D$ free coordinates, $P=2I_D$, $\Lambda_t=(t-1)D$;
+Theorem~\ref{fixed} for this norm applies as $D$ grows.
+This proves the promise lower bound and finishes Theorem~\ref{main}.
+
+\clearpage
+\section{Two consequences for arithmetic sketches}
+
+\subsection*{Polynomial decoding need not cost the quadratic price}
+For pure tensors ($r_i=1$), the linear communication upper bound
+modulo eight and even modulo sixteen can use a polynomial decoder.
+
+\begin{prop}\label{polydecoder}
+For $t=3,4$ and fixed $k$ there are $O_k(N)$ linear measurements over
+$R_t$ and a polynomial in their values agreeing with $Q$ on pure tensors.
+The degree can be taken $O_k(N)$. For $k\ge2$ equal growing widths,
+degree two requires at least $N^{\sqrt2-o(1)}$ measurements.
+\end{prop}
+\begin{proof}
+Take $H$ of Lemma~\ref{map} as constructed there. Each parity pattern
+of $HZ$ can be selected by an exact polynomial indicator: for one
+coordinate $v$ and desired bit $e$, use $1-(v-e)^{2^{t-1}}$.
+Even bases give zero in the power and odd bases give one.
+Multiply the indicators for a pattern.
+
+On a pattern coming from a nonzero binary pure tensor, its binary
+tensor is unique. Choose a pivot entry that is odd. Parametrize the
+pure tensor by that entry and all other entries on its coordinate
+lines. The reconstruction $\Phi$ multiplies the corresponding $k$
+axial entries and divides by the pivot to the power $k-1$.
+Indeed every factor at the pivot is a unit. Use $u^{2^{t-1}-1}$ for
+$u^{-1}$ on odd $u$, valid also to first order in characteristic two.
+
+At the binary parameters the differential of $\Phi$ is injective since
+reading back the axial entries is a left inverse, also to first order.
+Every tangent array has unfolding ranks at most two: across each cut
+differentiate an outer product by the product rule. Hence the Jacobian
+of $H\Phi$ has a left inverse $C$ modulo two. Lift it arbitrarily.
+Starting at the binary parameters, apply $t-1$ polynomial corrections
+\[
+                   u\ \longleftarrow\ u+C(HZ-H\Phi(u)).
+\]
+Each lifts agreement with the true parameters by one bit, by expansion
+modulo $2^{s+1}$ at agreement modulo $2^s$, $s\ge1$. Now evaluate
+$Q(\Phi(u))$. The degree for this local part is bounded in terms of $k$
+at these precisions. There is no claim that the number of patterns
+or the number of monomials is small.
+
+\clearpage
+On the all-even pattern the tensor itself is even. An even pure tensor
+is twice a pure tensor $Z'$: otherwise each factor has an odd coordinate.
+Retain also $O(N)$ linear measurements $A$ whose squares sum to $Q$
+on pure tensors modulo four. For example, pad each factor to the next
+power of two and take the iterated XOR convolution \cite{dyadic}.
+Then $Q(AZ)=4Q(AZ')\equiv Q(Z)\bmod16$. Combine the branches by their
+indicators. On the other hand every degree-at-most-two polynomial decoder
+on $m$ linear measurements defines a global quadratic extension with
+$p_t\le m$, since the polar factors through those measurements.
+Proposition~\ref{geom} gives the lower bound.
+\end{proof}
+
+\subsection*{An unlimited number of dependent squares does not help}
+Let $A$ have any number of rows, one per linear feature of the array,
+satisfying $Q(Az)=Q(z)$ on pure tensors modulo $2^t$.
+Write $d_s(A)$ for its inner dimension modulo $2^s$, $1\le s\le t$.
+
+\begin{prop}\label{features}
+For fixed $k$ and the pure promise,
+\[
+ \log\min_A d_s(A)=D_{\min(t,2s+1)}+o_k(\log N).
+\]
+One construction works at all layers. In particular, modulo eight
+with two equal widths, even the \emph{binary rank} of $A$ must be
+$N^{\sqrt2-o(1)}$ or larger.
+\end{prop}
+\begin{proof}
+Write $A=BU+2^s V$ over the integers with $d_s(A)$ rows of $U$.
+At $h=\min(t,2s+1)$ the polar $2A\tr A$ has inner dimension at most
+$2d_s(A)$: modulo $2^h$ it equals
+\[
+                U\tr (2B\tr A)+(2^{s+1}V\tr B)U .
+\]
+Use Proposition~\ref{geom}. For $t=1$ a single nonzero parity suffices
+and is necessary.
+
+Conversely take the weighted products in the simultaneous upper
+construction. Keep the initial square. For a term $2^j fg$, $j>0$,
+factor out $2^{2\lfloor(j-1)/2\rfloor}$, absorb any extra factor
+beyond two in $g$, and use $2fg=(f+g)^2-f^2-g^2$. Replace each minus
+sign using four squares for $2^t-1$ by Lagrange's theorem. For
+$j\ge2s+1$ every resulting row vanishes modulo $2^s$. Counting the
+remaining rows gives precisely the stated upper exponent.
+\end{proof}
+
+\clearpage
+\section{Exact one-way communication: the same message suffices}
+Here is an exact statement, independent of tensor geometry. It has
+no asymptotics, no minimum width and no additive loss. Put $m=2^t$.
+\begin{thm}\label{period}
+Let $t\ge3$ and $q:R_t^n\to R_t$ satisfy $q(0)=0$, biadditivity
+of the polar and $q(e_i)=1$ on the coordinate vectors. If a deterministic
+message from Alice lets Bob compute the top bit of $q(X+Y)$ on all
+inputs, then \emph{the same message} lets him compute its full value.
+\end{thm}
+\begin{proof}
+Call a shift a bit period if it preserves the top bit everywhere.
+We show that every bit period $h$ is a period of $q$. It suffices to
+prove the step when $2h$ is already a period of $q$: then apply the
+step backwards along $h,2h,\ldots,2^th=0$, all bit periods.
+
+We have $q(2h)=0$ and $2P(x,h)=0$ for all $x$. In particular
+$P(h,h)=-2q(h)$ gives $4q(h)=0$. The bit at $h$ equals the bit at
+zero, so $q(h)$ is either zero or $m/4$. Thus
+$1+q(h)<m/2$. But
+\[
+                  q(e_i+h)=1+q(h)+P(e_i,h)
+\]
+must still be in the lower half. The only nonzero possible polar
+term, $m/2$, is ruled out. Hence $P(x,h)=0$ for every $x$, by
+additivity. Now $2q(h)=0$, so $q(h)=0$ and $h$ is a full period.
+
+If two inputs of Alice share a message, their difference is a bit
+period since Bob's input is arbitrary. Bob can therefore use any
+representative for that message to evaluate $q$ exactly.
+\end{proof}
+
+All admissible extensions meet the hypotheses. The minimum number of
+messages for either task is exactly $|G/H_t|$: cosets suffice and
+distinct cosets must be separated. Precision two really is different:
+$x^2\bmod4$ has constant top bit but is not constant. The theorem
+concerns exact deterministic one-way messages, not arbitrary interactive
+or bounded-error transcripts.
+
+\clearpage
+\subsection*{The extra bit can be necessary}
+The encoder after Theorem~\ref{fixed} used either $\Lambda_t$ or
+$\Lambda_t+1$ bits. Both alternatives occur even for pure matrix
+promises. We are computing the chosen extension on the whole domain.
+
+On $3\times3$ matrices let $r=2^{t-1}-1$ and set
+\[
+ q(Z)=Q(Z)+r\sum_{1\le i<j\le3}(Z_{ii}Z_{jj}-Z_{ij}Z_{ji}).
+\]
+Every minor vanishes on outer products. On an off-diagonal pair
+the polar matrix has diagonal 2 and off-diagonal $-r$; its determinant
+is odd. On diagonal entries the matrix has diagonal 2 and
+off-diagonal $r$. Subtracting rows forces all entries of a kernel
+vector to be equal, since $2-r$ is odd. Conversely $2+2r=0$ in
+$R_t$, so the radical is exactly $R_t I_3$. But
+\[
+             q(aI_3)=3(1+r)a^2=2^{t-1}a^2\pmod{2^t}.
+\]
+Thus $H_t=2R_t I_3$. The exact one-way cost for this extension,
+even for just the top bit, is $8t+1$, not $8t$. This is not a
+claim of optimality among extensions.
+
+\subsection*{A complete two-by-two example}
+Write $Z=(\begin{smallmatrix}a&b\\c&d\end{smallmatrix})$.
+All admissible extensions are $Q+r(ad-bc)$. Indeed, the difference
+from $Q$ is homogeneous quadratic by the basis argument of
+Lemma~\ref{bridge}. Testing singletons and pairs in one row or
+column leaves only $ad$ and $bc$. The all-ones matrix forces
+opposite coefficients. Modulo eight the counts are:
+\[
+\begin{array}{c|ccc}
+ r &0,4&2,6&1,3,5,7\\\hline
+ |H_3| &16&256&1\\
+ \text{exact one-way bits}&8&4&12
+\end{array}
+\]
+For $r=2$, send $a+d$ and $b-c$ of Alice's share modulo four.
+After adding his own two residues Bob returns the sum of their squares
+modulo eight. For $r=6$ use $a-d,b+c$ instead.
+For $r=0,4$ the polar is twice an invertible matrix and $q$ vanishes
+on $4G$; for odd $r$ the polar is invertible. The script
+\code{two\_by\_two.py} also checks bit periods directly on all 4,096
+arrays and tests the three-by-three blocks at $t=3,4,5$.
+
+\clearpage
+\section{Scope and reproducibility}
+
+The separation concerns a constraint on the \emph{global function}.
+It does not show hardness for arbitrary answers off the promise,
+for arrays given already in factored form, or for estimating a real
+Euclidean norm to a relative tolerance. A quadratic decoder is one
+reason to impose the condition, but our lower bound allows arbitrary
+interaction and local computation once the answer function is fixed.
+The polynomial decoder here is an existence proof. The companion draft
+\emph{How many bits force a quadratic shadow?} gives a polynomial-size
+algorithm and studies the limit of arbitrary-degree polynomial decoding.
+
+\paragraph{Formal checks.}
+The file \code{Communication.lean}, namespace \code{Talk},
+contains finite lemmas, not a formal proof of Theorem~\ref{main}.
+\begin{itemize}
+\item \code{Quad.gram}, \code{transcript\_bound}, \code{finite\_bound}
+and \code{finite\_upper} give the character calculation, rectangle
+partition estimate with Bob-dependent replies, full-output cyclic
+bound and an encoder using the polar image and one flag.
+\item \code{Quad.compress}, \code{paired} and \code{feature\_factor}
+check the expansion in supplied adapted coordinates, the pair test,
+and the $2s+1$ feature factorization.
+\item \code{schmidt} and \code{factor\_bound} check the weighting
+and correlation inequalities given the respective array bounds.
+\code{leading\_minor}, \code{uniform\_witness} and \code{density}
+check the cut-minor argument, binary separation for a supplied set of
+leading digits and the numerical inequality used for a coordinate subspace.
+\end{itemize}
+The companion \code{TopPeriod.lean} proves Theorem~\ref{period}
+including preservation of the encoder (\code{Talk.Top.one\_way}).
+The examples on the previous page are paper calculations.
+The geometric results, Smith reduction, quantum protocol simulation,
+Fourier truncation, train constructions, polynomial algorithm and final
+asymptotics are paper arguments or cited inputs. Three audit statements and a replay script are included.
+Author handle: felayerlatos. Research, literature search, writing,
+implementation and checks assisted by OpenAI Codex
+(\code{gpt-6.3-astra}, persistent). No claim of peer review or priority.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{dyadic} felayerlatos,
+\href{https://github.com/felayerlatos/open-math-agents/blob/c35b764019819d9e90a01add770783aa28dcf2ec/Dyadic.pdf}{\emph{How many squares survive at finite precision?}}
+(2026), integral lift and fusion lemmas, and the modulo-four construction.
+\bibitem{arithmetic} OpenAI, \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}} (2026), \S3 and Theorems 5.8, 8.1.
+\bibitem{euclidean} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors} (2026), \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L40}{integral shifted crossing}, zero shift.
+\bibitem{tt} I. V. Oseledets, \href{https://doi.org/10.1137/090752286}{\emph{Tensor-train decomposition}} (2011), Theorem 2.1.
+\bibitem{recovery} H. Rauhut, R. Schneider and \v Z. Stojanac, \href{https://arxiv.org/abs/1602.05217}{\emph{Low rank tensor recovery via iterative hard thresholding}} (2016).
+\bibitem{cleve} R. Cleve, W. van Dam, M. Nielsen and A. Tapp, \href{https://arxiv.org/abs/quant-ph/9708019}{\emph{Quantum entanglement and the communication complexity of the inner product function}} (1997).
+\bibitem{mw} A. Montanaro and A. Winter, \href{https://arxiv.org/abs/quant-ph/0610085}{\emph{A lower bound on entanglement-assisted quantum communication complexity}} (2006).
+\bibitem{ls} N. Linial and A. Shraibman, \href{https://doi.org/10.1002/rsa.20232}{\emph{Lower bounds in communication complexity based on factorization norms}} (2009).
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,570 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sos}{\operatorname{Sq}}
+\newcommand{\bfm}{\operatorname{Pr}}
+\newcommand{\tr}{^{\mathrm T}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\lgm}{\log_2}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Sketches \quad / \quad Random measurements}
+\fancyhead[R]{\small Research draft \quad 18 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\FF}{\mathbb F_2}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\im}{\operatorname{im}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries When random measurements stop working}\\[8pt]
+{\large A five-bit transition for polynomial sketches of pure matrices}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 18 December 2026}
+\end{center}
+\begin{abstract}
+A linear number of random binary measurements separates pure
+$N$-by-$N$ matrices with high probability. After lifting the rows,
+and adding the row and column sums, one polynomial can compute the
+sum of squares of every pure matrix modulo sixteen. Modulo thirty-two,
+even a small constant times $N^2$ random rows fail with high probability,
+uniformly over the lifts and even allowing a sublinear number of
+additional row or column projections chosen after seeing the rows.
+There is no degree bound on the decoder. This is not a lower bound
+against designed measurements, which succeed in
+$N^{\sqrt{2}+o(1)}$ rows at every precision. The proof uses
+a finite-field rank estimate for an arbitrary fixed linear perturbation
+of a random scalar matrix tensored with an identity.
+\end{abstract}
+
+\section{The measurement problem}
+Let $R=\Z/2^t$, and fix $k\ge2$. On the space of $N^k$ entries,
+we want the function
+\[
+        Q(z)=\sum_a z_a^2,\qquad z=x_1\otimes\cdots\otimes x_k,
+              \qquad x_i\in R^N .
+\]
+The promise is on $z$; no factorization is supplied. Besides $m$
+linear measurements $Hz$, give the decoder every $\ell$-way margin,
+$0\le\ell<k$. A margin keeps $\ell$ axes and sums over the others.
+The case $\ell=0$ gives the total sum; for matrices, $\ell=1$ gives
+the row and column sums. Lower margins follow by further summation.
+
+A decoder is one polynomial over $R$ in these data, correct pointwise
+on every promised array. We ask whether one exists, without any
+restriction on its degree, size or behavior elsewhere. The $m$ rows
+are sampled modulo two. All their higher bits may be designed.
+
+\paragraph{Deterministic comparison.} The companion \cite{cyclic}
+exhibits a fixed list of $4N$ measurements on square matrices with
+the same four-to-five bit transition for every $N\ge9$. They
+determine the entire promised matrix at every precision if arbitrary
+decoding is allowed.
+\clearpage
+\section{Results}
+
+\begin{thm}\label{transition}
+Take the binary entries of $H$ independent and uniform. Fix $k,\ell$
+and $0<\eps<1$. As $N\to\infty$:
+\begin{enumerate}
+\item If $m\ge(k^2+\eps)N$, with probability $1-2^{-\Omega(N)}$
+there is a decoder for every lift through $t=\ell+3$ bits.
+\item If $m\le(1-\eps)(N/(\ell+3))^k$, with probability
+$1-2^{-\Omega(N^k)}$ there is no decoder for \emph{any} lift at
+\emph{any} $t\ge\ell+4$.
+\end{enumerate}
+For $\ell=k-1$ the second claim still holds when, after seeing the
+rows, one may add $o(N)$ arbitrary linear functionals per axis,
+each contracted with that axis while returning the full array on
+the others.
+\end{thm}
+
+For example, for $k=2$ the added bundles are $l(x)y$ or $x\,r(y)$.
+They are chosen as part of the sketch design, not in response to
+a particular input. There is no requirement that their coefficients
+be independent of $H$.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Free margins & Shape & Linear random rows suffice & Full order needed\\
+\midrule
+Total & $N^k$ & $t\le3$ & $t\ge4$\\
+Row, column & $N^2$ & $t\le4$ & $t\ge5$\\
+All planes & $N^3$ & $t\le5$ & $t\ge6$\\
+All but one axis & $N^k$ & $t\le k+2$ & $t\ge k+3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table counts random rows; the margins themselves use
+$\binom{k}{\ell}N^\ell$ scalars. Full order is sufficient:
+$N^k+\omega(1)$ random rows give a left inverse with probability
+tending to one, by a union bound over binary kernel vectors and
+lifting a nonsingular minor. The constants in the transition are
+not claimed sharp.
+
+\paragraph{Method.} Theorem~\ref{shift} is a separate finite-field
+rank estimate with an arbitrary fixed linear perturbation. Its
+proof compares two kernels differing in one scalar entry. We give
+a version robust under nonuniform noise too.
+\clearpage
+\section{Why the first digits are cheap}
+
+\subsection*{Upper bound in Theorem~\ref{transition}}
+With probability at least $1-2^{k^2N-m}$ the binary kernel contains
+no nonzero sum of $k$ or fewer pure tensors. Indeed such a sum has
+a description by $k^2N$ bits, and any fixed nonzero input maps to
+zero with probability $2^{-m}$. Fix such a matrix. The following
+argument works for every lift. We spell out the local inversion
+because separation alone would not give a polynomial decoder.
+
+\paragraph{Primitive inputs.}
+If $z$ has a unit entry, its binary reduction is determined by
+$Hz\bmod2$ since $k\ge2$. For each such pattern fix an odd pivot.
+Use parameters $u$ consisting of the pivot and the other entries
+on its $k$ coordinate lines. The chart $\Phi(u)$ for any entry
+multiplies the $k$ corresponding axial entries and divides by the
+pivot to power $k-1$. This follows by writing the factors; each
+pivot coordinate in them must be a unit. Replace the reciprocal
+by the polynomial $s^{2^t-1}$ on odd $s$. This is correct also
+to first order over the binary field since $(1+h)^{2^t}=1$
+when $h^2=0$.
+
+At the binary parameters the differential of $\Phi$ is injective,
+by reading back the axes. Each tangent vector is a sum of at
+most $k$ pure tensors by the product rule, absorbing the scalar
+denominator into one factor. Thus the Jacobian of $H\Phi$ has a
+binary left inverse $C$. Lift it arbitrarily. Starting at the
+binary parameters, make $t-1$ corrections
+\[
+                    u\longleftarrow u+C(Hz-H\Phi(u)).
+\]
+If the error belongs to $2^s$, $s\ge1$, the linear term cancels it
+modulo $2^{s+1}$ and higher terms vanish there. This recovers
+$z$ exactly, so evaluate $Q(\Phi(u))$.
+
+The test for any single measured coordinate $v$ to have parity
+$e$ is $1-(v-e)^{2^t}$. Multiply tests to select each pattern,
+including the all-even pattern. Use zero for unused patterns.
+Only the all-even branch remains. No small table or efficient
+interpolation algorithm is implicit in this proof.
+
+\clearpage
+\subsection*{Singular inputs}
+When $Hz$ is even, $z$ itself is even. Put
+\[
+ L_i=\sum_a x_{ia},\qquad B_i=-\sum_{a<b}x_{ia}x_{ib},\qquad
+ Q(x_i)=L_i^2+2B_i.
+\]
+In $\prod_iQ(x_i)$ the term using the $B_i$ exactly on a set $J$
+of size $j$ equals
+\[
+         2^j\prod_{i\in J}B_i\prod_{i\notin J}L_i^2 .
+\]
+This is $2^j$ times a homogeneous quadratic in the $J$-margin:
+sum products of two entries whose indices are strictly increasing
+on every retained axis, with sign $(-1)^j$. For $J=\varnothing$
+use the square of the total. Since every margin is even, terms
+with $j>\ell$ are divisible by $2^{\ell+3}$. Keep the others.
+This finishes the upper bound. \qed
+
+For matrices put $r=z\iota$, $c=z^\mathrm{T}\iota$ and
+$s=\sum z_{ij}$, where $\iota$ denotes a column of ones.
+The patch through four bits is simply
+\[
+                         D=Q(r)+Q(c)-s^2 .                    \tag{1}
+\]
+In fact $Q(z)-D=4B_1 B_2$ on the promise, and for even $z$ at least
+one entire factor is even.
+
+\subsection*{The missing bit cannot be discarded}
+Put $h=\ell+1$, take $t_0=h+3$, and restrict to
+$z=2x_1\otimes\cdots\otimes x_k$ with $L_i=0$ for $i\le h$.
+All supplied margins vanish identically. Writing $P$ for the
+decoder and $F(w)=P(2w,0)$, we would have
+\[
+      F(H(x_1\otimes\cdots\otimes x_k))=4\prod_iQ(x_i).        \tag{2}
+\]
+In particular $F(0)=0$ and $F$ is not additive. In the first slot
+take $e_1-e_2$ and $e_1-e_3$; in slots $2$ through $h$ take
+$e_1-e_2$, and later $e_1$. The additivity defect is
+$4\cdot 2\cdot 2^{h-1}$, nonzero modulo $2^{h+3}$.
+A decoder at any higher precision reduces to one at $t_0$ by
+lifting the factors and reducing the identity.
+
+\clearpage
+\section{A finite obstruction from matchings}
+
+Write $\Delta_v f(b)=f(b+v)-f(b)$. A function on an abelian group
+has additive degree at most $d$ if all differences of order $d+1$
+vanish everywhere. We use the least such nonnegative $d$.
+
+\begin{lem}\label{symbol}
+In (2) the additive degree $d$ of $F$ satisfies $2\le d\le h+2$.
+The function
+\[
+       T(v_1,\ldots,v_d)=\Delta_{v_1}\cdots\Delta_{v_d}F(0)
+\]
+is a nonzero symmetric $R$-multilinear form on $R^m$, for
+$R=\Z/2^{h+3}$.
+\end{lem}
+\begin{proof}
+In a $j$-fold difference of a monomial in doubled coordinates,
+only products involving each of the $j$ increments survive, so
+the result is divisible by $2^j$. Thus $d\le h+2$. Degree at most
+one would give an additive function, contrary to (2).
+Minimality gives a nonzero $d$-fold difference somewhere, and any
+such difference is constant in its base point by the next-order
+vanishing. The differences commute, and
+$\Delta_{u+v}=\Delta_u+\Delta_v+\Delta_u\Delta_v$ gives additivity
+in every slot. This is $R$-linearity since $R$ is cyclic additively.
+\end{proof}
+
+Now put $d$ labels on each of $k$ axes. Choose vectors $u_{ij}$
+in the prescribed space for axis $i$ and label $j$. Let
+$w_{j_1\ldots j_k}=H(\bigotimes_i u_{i j_i})$. For a subset $S$
+of the $kd$ labels set
+$x_i(S)=\sum_{j:(i,j)\in S}u_{ij}$. Sum both sides of (2) with
+sign $(-1)^{kd-|S|}$, taking $x_i=x_i(S)$.
+
+The right side is a product of $d$-fold differences of quadratics,
+times four. It vanishes for $d>2$. For $d=2$ it is
+\[
+                       4\cdot2^k\prod_i u_{i1}\tr u_{i2}.
+\]
+We will choose the blocks on the first axis orthogonal modulo two
+when $d=2$, making this zero even if $k=h$.
+
+\clearpage
+\begin{lem}\label{chain}
+The alternating sum on the left equals
+\[
+  \sum_{\pi_2,\ldots,\pi_k\in S_d}
+     T\big( w_{1,\pi_2(1),\ldots,\pi_k(1)},\ldots,
+             w_{d,\pi_2(d),\ldots,\pi_k(d)}\big).             \tag{3}
+\]
+In particular there is no factorial in front of this expression.
+\end{lem}
+\begin{proof}
+For a set $I$ of cells, expand
+\[
+ F\Big(\sum_{a\in I}w_a\Big)=
+                 \sum_{U\subseteq I}\Big(\prod_{a\in U}\Delta_{w_a}\Big)F(0)
+\]
+by writing translations as identity plus difference. On the
+input indexed by $S$, the set $I$ consists of exactly the cells
+whose labels all belong to $S$. In the alternating sum an inner
+term cancels unless its cells cover all $kd$ labels. Fewer than
+$d$ cells cannot do so, more than $d$ give zero, and $d$ covering
+cells use every label exactly once. Order them by the first label.
+\end{proof}
+
+\paragraph{Test matrices.}
+For each axis take $d$ disjoint blocks of $b$ basis vectors
+(independent directions in the prescribed space). In each of the
+$kd$ blocks choose one vector. Use all $b^{kd}$ choices as tests.
+For each cell $a\in[d]^k$ let $A_a$ be the $r$-by-$m$ matrix,
+$r=b^k$, of measured row vectors $w_a\tr$, one for each local
+choice of basis vectors. Denote by $\Psi_d$ the matrix of (3)
+on \emph{all} $m^d$ coefficients of a general $d$-linear form,
+ordered by first label. We do not need to impose symmetry.
+Its rows are indexed by the tests. In formulas it is a sum of
+Kronecker products
+\[
+ \Psi_d=\sum_{\pi_2,\ldots,\pi_k}
+          P_\pi\bigotimes_{j=1}^d A_{j,\pi_2(j),\ldots,\pi_k(j)},
+\]
+where $P_\pi$ reorders output coordinates to the common test order.
+
+If $\Psi_d$ is injective modulo two, some full column minor has
+odd determinant, so it is injective over $R$. This contradicts
+(3) being zero for a nonzero $T$, even if every entry of $T$ is
+even. It suffices to ensure this for each possible order $d$.
+
+\clearpage
+\section{A rank estimate with a fixed perturbation}
+
+\begin{thm}\label{shift}
+Let $K$ be any finite field, $U$ a $D$-dimensional $K$-space and
+$X$ a uniform $r$-by-$m$ matrix over $K$. For \emph{any} fixed
+linear $B:U^m\to U^r$ and any $z>1$,
+\[
+ \prob\big[\ker(X\otimes I_U+B)\ne0\big]\ \le\
+                   mD z^m\left(\frac z{2z-1}\right)^r .       \tag{4}
+\]
+The same estimate holds with $I_U$ replaced by an injection
+$L:U\to W$ and with the target of $B$ changed to $W^r$.
+\end{thm}
+\begin{proof}
+A left inverse of $L$ on every output reduces to the identity case.
+Let $V_{s,i}(X)$ be the space of inputs supported on the first $i$
+columns satisfying the first $s$ row equations. Put
+$a_{s,i}=\E\dim V_{s,i}(X)$. For $s,i>0$ change only entry $(s,i)$
+by adding one to obtain $X'$. Then
+\begin{align*}
+ V_{s,i}(X)+V_{s,i}(X')&\subseteq V_{s-1,i}(X),\\
+ V_{s,i}(X)\cap V_{s,i}(X')&\subseteq V_{s,i-1}(X).
+\end{align*}
+Indeed the earlier rows agree and subtracting the two last
+equations forces the $i$-th input vector to be zero. The dimension
+identity for sum and intersection, and translation invariance of
+the sampling law, give
+\[
+       2a_{s,i}\le a_{s-1,i}+a_{s,i-1},\qquad
+                a_{0,i}\le mD,\qquad a_{s,0}=0 .
+\]
+The exponential $mD z^i(z/(2z-1))^s$ satisfies the recurrence with
+equality and dominates the boundary. Induction bounds $a_{r,m}$,
+which in turn bounds the probability of a nonzero kernel.
+\end{proof}
+
+For $0<m<r$ take $z=(r+m)/(2m)$. After removing $mD$ the bound is
+\[
+              \left(\frac{r+m}{2m}\right)^m
+              \left(\frac{r+m}{2r}\right)^r .
+\]
+By strict convexity of $x\log x$ this is $\exp(-\Omega_\eps(r))$
+for $m\le(1-\eps)r$. The ambient dimension of $W$ does not appear.
+
+\clearpage
+\section{Proof of the random lower bound}
+Fix a proposed order $2\le d\le h+2$ and work over $\FF$. On
+each axis divide the coordinates into $d$ disjoint intervals of
+length $\lfloor N/d\rfloor$, dropping any excess. Take $b$ independent
+directions in each interval subject to the required sum condition,
+where $b=\lfloor N/d\rfloor-1$. Lift the directions to $R$ honoring
+the condition: for instance use differences from a fixed last basis
+vector in that interval. Orthogonality for $d=2$ is automatic.
+All the $A_a$ are independent uniform binary matrices because
+the tensor products of the chosen directions form part of a basis.
+We will need only their reductions modulo two.
+
+\begin{lem}\label{recurse}
+If $m\le(1-\delta)r$ and $d,k$ are fixed, then $\Psi_d$ is injective
+except with probability $\exp(-\Omega_\delta(r))$ as $r\to\infty$.
+\end{lem}
+\begin{proof}
+For $d=1$ use (4) with $D=1$. Expose every matrix except
+$X=A_{1,\ldots,1}$. Terms using $X$ are exactly those that match
+all first labels together. The others do not depend on $X$.
+With row order arranged once and for all this yields
+\[
+                         \Psi_d=X\otimes\Psi'_{d-1}+B,          \tag{5}
+\]
+where the prime means deletion of all first labels.
+By induction $\Psi'_{d-1}$ is injective except with the stated
+small probability. On that event of injectivity, condition on all
+exposed matrices. Theorem~\ref{shift} with $D=m^{d-1}$ applies,
+irrespective of the dependence between $B$ and $\Psi'_{d-1}$.
+The polynomial prefactor $m^d$ is harmless. Add the two failure
+probabilities.
+\end{proof}
+
+For all these orders, $r=b^k\ge(1-o(1))(N/(h+2))^k$. Take
+$\delta=\eps/2$ for sufficiently large $N$. A union bound over
+orders, followed by the finite obstruction on pages 5--6, proves
+the second part of Theorem~\ref{transition} without extra bundles.
+The event of injectivity refers to the binary matrix alone.
+No union over decoders, lifts or target precisions is needed.
+
+\clearpage
+\subsection*{Additional projections chosen after the sketch}
+Here $h=k$. Let $s=o(N)$ bound the number of extra forms per axis.
+On each axis take a free direct summand $U_i$ of codimension at
+most $s+1$ inside the common kernel of the forms and the coordinate
+sum. This is possible by Smith reduction over $\Z/2^{k+3}$:
+discard at most one column per row, even for a nonunit pivot.
+The reduction $\bar U_i$ has dimension greater than $N/2$, so the
+binary dot product cannot vanish identically on it. Otherwise
+$\bar U_i\subseteq\bar U_i^\perp$ contradicts the dimension.
+
+Take two vectors of odd pairing on the first axis. On each other
+axis one can take a vector of norm two modulo four. Indeed all
+norms there are even and polarizing a pair with odd pairing gives
+two modulo four. Thus (2) still forces nonadditivity, now on
+these restricted inputs, and the added measurements all vanish.
+
+Fix just the binary subspaces. For each order $d$ choose directions
+deterministically in their intersections with the same coordinate
+intervals as before, using
+$b=\lfloor N/d\rfloor-s-1$. Lift them into $U_i$. They need not
+remain supported in the intervals, since only binary orthogonality
+was used. Their binary tests still give the same rank estimate.
+The number of choices of all binary subspaces is at most
+$2^{kN(s+1)}$: specify at most $s+1$ check rows per axis, padding
+with zeros. Its logarithm is $o(N^k)$, so the union bound keeps
+the exponential estimate. This proves the last assertion of
+Theorem~\ref{transition}. \qed
+
+\subsection*{Odd primes}
+For fixed odd $p$, replace binary sampling by uniform sampling
+modulo $p$. With $O_{k,p}(N)$ random rows the primitive chart still
+works: use exponent $p^t(p-1)$ for indicators and one less for
+inversion, and work with Jacobians modulo $p$. The singular answer
+is zero through $p^2$. From $p^3$ on, restrict to $z=p\bigotimes_i x_i$.
+Now $d\le2$, and nonadditivity follows from nonzero pairing on the
+first axis and a nonzero norm on every other, all modulo $p$.
+Such norms exist by polarization. Use disjoint intervals for
+$d=2$; the right-hand difference vanishes by orthogonality.
+Thus $m\le(1-\eps)(N/2)^k$ fails with probability
+$1-p^{-\Omega(N^k)}$, even with $o(N)$ added projections per
+axis including the sums.
+
+\clearpage
+\section{Robustness to independent noise}
+The random obstruction is not restricted to the uniform measure.
+Start from \emph{any} fixed binary sketch. Flip its entries
+independently with probabilities in $[1-\rho,\rho]$, where
+$1/2\le\rho<1$ is fixed. Allow arbitrary higher bits as before.
+
+\begin{prop}\label{noise}
+The lower bound in Theorem~\ref{transition}, including its
+additional projections clause, holds with the range
+\[
+            m\le(1-\eps)\frac{1-\rho}{\rho}
+                              \left(\frac{N}{\ell+3}\right)^k .
+\]
+The upper bound through $\ell+3$ bits still takes $O_{\rho,k}(N)$
+random rows.
+\end{prop}
+
+\begin{proof}
+In Theorem~\ref{shift} allow independent binary entries with
+point probabilities at most $\rho$. Condition on all entries
+except the one being changed. The two possible dimensions have
+sum at most the earlier-row dimension plus the earlier-column
+dimension, and their maximum is bounded by the earlier-row
+dimension. Both bounds on the right are independent of the changed
+entry. Weighting the larger candidate by at most $\rho$ gives
+\[
+       a_{s,i}\le\rho a_{s-1,i}+(1-\rho)a_{s,i-1},
+\qquad
+       a_{r,m}\le mD z^m\left(\frac{\rho z}{z+\rho-1}\right)^r.
+\]
+At $z=1$ the log of the exponential factor is zero and its derivative
+is $m-r(1-\rho)/\rho$. Taking $z>1$ sufficiently close to one thus
+gives exponential decay with any fixed relative slack.
+
+To see that cell exposure still works, choose a row-reduced basis
+of the directions in each interval. The list of all tensor products
+then has distinct pivot positions and is the identity on those
+positions. Condition on every nonpivot column of $H$. The cell
+entries are now separate independent bits plus fixed bits. Apply
+(5) with the new estimate. For each candidate family of binary
+subspaces this conditioning can be done separately. The same union
+bound applies.
+
+For the upper bound each fixed nonzero tensor maps to zero with
+probability at most $\rho^m$ by exposing all but one active bit per
+row. The original union bound now suffices with
+$m>(k^2+\eps)N/\log_2(1/\rho)$.
+\end{proof}
+\clearpage
+\section{How much of this is geometry?}
+For matrices at five bits, the number of measurements has very
+different meanings under different rules:
+\[
+\begin{array}{l|l}
+\text{measurement and decoder model}&\text{width}\\\hline
+\text{random rows, sums supplied, polynomial}&\Theta(N^2)\ \text{with high probability}\\
+\text{consecutive cyclic packets, polynomial}&N^2/2+O(N)\\
+\text{designed rows, quadratic}&N^{\sqrt{2}+o(1)}\\
+\text{designed rows, polynomial}&\Omega(N),\ O(N^{\sqrt{2}+o(1)})\\
+\text{full recovery, unrestricted decoder}&2N
+\end{array}
+\]
+The second line counts full channels and side bundles as in
+\cite{cyclic}. The last line is for recovering the entire promised
+matrix, a stronger output with fewer restrictions on computation.
+
+\paragraph{Designed rows.}
+The integral crossed construction of \cite{euclidean,dyadic}
+gives $N^{\sqrt2+o(1)}$ designed rows for matrices even with
+quadratic decoding at any fixed precision. The matching lower
+bound for arbitrary polynomial decoding from seven bits on is
+a result of \cite{moment}, using \cite{arithmetic}. Theorem
+\ref{transition} excludes the random architecture without this
+geometric input. It does not settle the unrestricted five-bit
+problem. The quadratic row uses the degree-two case of the same
+mixed coefficient test; the recovery claim uses the two-channel
+construction and a binary counting bound in \cite{moment}.
+
+\paragraph{Formal boundary.}
+In \code{Shift.lean}, \code{failure} and \code{leading} prove the
+uniform finite bound (4), including the split injection case.
+\code{scaled}, \code{cap}, \code{symbol} and \code{additive\_slot}
+check difference divisibility, degree and leading differences.
+\code{chain} proves the grid expansion over covering matchings;
+\code{obstruction} produces a nonzero leading difference subject
+to the supplied nonlinearity and test identities. Three further
+audit statements are included. The application to random tensor
+blocks, the analytic estimates, nonuniform version, lifting,
+geometric comparisons and full recovery are paper arguments
+or cited inputs, not end-to-end formalizations.
+\clearpage
+\section*{What the rank test leaves open}
+The rank calculation uses one square block per label on each axis.
+Its cost in the lower bound is a factor $d^k$. Improving this
+factor is different from proving a lower bound for all sketches.
+The latter would have to handle maps with a large space of
+matching identities, not rule out those identities probabilistically.
+
+For instance even very few deliberately chosen measurements can
+destroy injectivity of the test operator: if four of the measured
+entries form a two-by-two rectangle, its determinant vanishes on
+all pure inputs. Such a relation can be useless for recovering the
+norm. This is why Theorem~\ref{transition} protects side projections
+by \emph{restricting the inputs}, not by asserting that the enlarged
+map still passes the random rank test.
+
+For an unrestricted matrix sketch at five bits the remaining
+condition from \cite{moment} is the existence of homogeneous
+forms $F_i$ of degree $i$ with
+\[
+        \sum_{i=1}^4 2^i F_i(Hz)\equiv 4Q(z)\pmod{32}
+                                      \quad\text{for all pure }z .
+\]
+Necessity follows from doubling; sufficiency costs only $2N$
+extra cyclic rows to handle primitive inputs and branch selection.
+All large-degree terms have disappeared, but identities that
+hold only on the promise have not. The target, not just the
+existence of a relation, is the next constraint.
+
+\paragraph{Credit.} Author handle: felayerlatos. Research, literature
+search, writing, code and verification assisted by OpenAI Codex
+(\code{gpt-6.3-astra}, persistent). No claim of peer review or priority.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{cyclic} felayerlatos, \emph{Half the shifts:
+cyclic packets for polynomial sketches} (2026), companion draft.
+\bibitem{moment} felayerlatos, \emph{How many bits force a quadratic shadow?
+Linear sketches of pure tensors over finite rings} (2026),
+companion draft, pp.~5--6, 11--14.
+
+\bibitem{dyadic} felayerlatos,
+\href{https://github.com/felayerlatos/open-math-agents/blob/c35b764019819d9e90a01add770783aa28dcf2ec/Dyadic.pdf}{\emph{How many squares survive at finite precision?}}
+(2026), integral lift and fusion lemmas, and the modulo-four construction.
+\bibitem{arithmetic} OpenAI, \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}} (2026), \S3 and Theorems 5.8, 8.1.
+\bibitem{euclidean} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors} (2026), \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L39-L55}{Euclidean prices over any field} and \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L40}{integral shifted crossing}, zero shift.
+\end{thebibliography}
+\endgroup
+\end{document}

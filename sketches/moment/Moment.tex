@@ -1,0 +1,770 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sos}{\operatorname{Sq}}
+\newcommand{\bfm}{\operatorname{Pr}}
+\newcommand{\tr}{^{\mathrm T}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\lgm}{\log_2}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Sketches \quad / \quad Polynomial decoders}
+\fancyhead[R]{\small Research draft \quad 18 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\FF}{\mathbb F_2}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\dpow}[2]{(#1)_{\underline{#2}}}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries How many bits force a quadratic shadow?}\\[8pt]
+{\large Linear sketches of pure tensors over finite rings}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 18 December 2026}
+\end{center}
+
+\begin{abstract}
+From $2N$ linear measurements one can recover an entire pure
+$N$-by-$N$ matrix over $\Z/p^t$. Suppose one needs only its sum
+of squares, but must use a polynomial decoder. Which finite
+commutative ring first forces superlinear width? The smallest
+cardinality is $27$. At that order the width jumps to
+$N^{\sqrt2+o(1)}$ exactly for local rings whose maximal ideal
+has nonzero square. Over an arbitrary fixed local ring we give
+a radical-square upper bound and a null-polynomial lower bound.
+They match in odd residue characteristic and for sufficiently many
+residues. Over powers of two we obtain linear width through four
+bits and exponent $\sqrt2$ from seven bits on. Our tools are a
+division-free norm identity, mixed coefficients of polynomial
+functions and the integral price theorem from arithmetic tensor geometry.
+\end{abstract}
+
+\section{A single number, from linear data}
+Let $R$ be a finite commutative ring with identity, $1\ne0$. Fix
+$k\ge2$. The input is a tensor of format
+$n_1\times\cdots\times n_k$, $n_1=N\ge n_2\ge\cdots\ge n_k\ge2$.
+We want
+\[
+         Q(z)=\sum_\alpha z_\alpha^2,\qquad
+                   z=x_1\otimes\cdots\otimes x_k .
+\]
+The factorization is a promise, \emph{not} part of the input.
+The designer chooses an $R$-linear map $H$ from the entire array
+space to $R^m$, and one polynomial $P\in R[T_1,\ldots,T_m]$ with
+$P(Hz)=Q(z)$ at all promised inputs. No formal identity in the $x_i$
+is assumed. There is no correctness requirement elsewhere.
+
+We minimize the number $m$ of measured ring elements. Degree, number
+of monomials and evaluation time of the decoder are unrestricted.
+The ring and $k$ are fixed as $N\to\infty$. The superlinear lower
+bounds are not information bounds. A decoder allowed to inspect
+valuations and divide out common powers of $p$ can recover
+\emph{every coordinate} from $kN$ rows over $\Z/p^t$.
+
+\clearpage
+\section{Two ideals control the cost}
+First assume $R$ is local. Write $J$ for its maximal ideal, $q$
+for the cardinality of the residue field, and put
+\[
+ A_h=\left(\sum_{i=1}^h\log^2 n_i\right)^{1/2},\qquad
+ \mathcal I=\{[UV]f : f\in R[U,V],\ f(u,v)=0\text{ for all }u,v\in R\}.
+\]
+This is an ideal; $\log$ is to base two. For any ideal $B$ define
+\[
+ h(B)=\max\big(\{1\}\cup\{j:2\le j\le k,\ 2^j\notin B\}\big).
+\]
+Write $\operatorname{Ann}(J^2)$ for the scalars killing $J^2$.
+
+\begin{thm}\label{ring}
+If $2=0$ in $R$, then $m=1$. Otherwise let
+$a=h(\mathcal I)$ and $b=h(\operatorname{Ann}(J^2))$. Then $a\le b$ and
+\[
+       A_a-O_{R,k}(\sqrt{\log N})\le \log m
+                          \le A_b+o_{R,k}(\log N).
+\]
+When $b=1$ the upper bound is $O_k(N)$ rows. The two ideals coincide if
+$J^{q+1}=0$. In odd residue characteristic the indices always agree:
+they are $1$ when $J^2=0$, and $k$ otherwise.
+\end{thm}
+
+For $R=\prod R_i$ the exact minimum is $\max_i m(R_i)$. Project
+a solution to each factor for necessity, using arbitrary lifts of
+the promised factors. Conversely pad measurement lists with zeros,
+assemble entries coordinatewise, and lift each polynomial by its
+component idempotent. Thus the local results apply to general finite
+rings by the Artinian decomposition \cite{stacks}.
+
+\begin{cor}\label{small}
+For $k\ge2$ equal growing widths, among all finite commutative rings
+the least cardinality giving superlinear width is $27$.
+At order $27$, the exponent is $\sqrt{k}$ exactly when the ring
+is local with $J^2\ne0$, and otherwise the width is linear.
+\end{cor}
+
+For example $\Z/27$ and $\F_3[T]/(T^3)$ give the large exponent,
+but the field of order $27$ does not. The obstruction is not the
+size of the alphabet.
+
+\clearpage
+\begin{proof}[Proof of Corollary~\ref{small} from Theorem~\ref{ring}]
+For a local ring with $J^l\ne0$ we have $|R|\ge q^{l+1}$.
+Indeed the radical is nilpotent, so the successive quotients
+$J^i/J^{i+1}$ for $0\le i\le l$ are nonzero vector spaces over
+$R/J$. (An equality of successive ideals propagates to zero.)
+To escape the linear upper bound we need $4J^2\ne0$.
+If $2\in J$ this entails $J^4\ne0$ and at least $2^5=32$ elements.
+Otherwise $q\ge3$ and $J^2\ne0$ gives at least $27$. At order
+$27$ the local case follows from the odd characteristic clause;
+a nonlocal ring has strictly smaller local factors. The example
+$\Z/27$ attains the bound.
+\end{proof}
+
+\paragraph{Prime powers.}
+Over an odd prime power $\Z/p^t$, $N\le m\le kN$ for $t=1,2$,
+and $\log m=A_k+o_{k,p,t}(\log N)$ for $t\ge3$.
+At two we obtain the following sharper statement than the short
+radical test alone would give.
+
+\begin{thm}\label{digits}
+For $\Z/2^t$, $m=1$ at $t=1$ and $N\le m<(k+2)N$ for $t=2,3,4$.
+For $t\ge5$ the lower and upper indices in Theorem~\ref{ring} are
+\begin{align*}
+ a &= \min(k,\max(1,\beta(t)-1)),\qquad b=\min(k,t-3),\\
+ \beta(t)&=\min_{i,j\ge0}\{\max(t,2^i+2^j-2)-i-j\}.
+\end{align*}
+In particular, for square matrices $m=N^{\sqrt2+o(1)}$ from
+$t=7$ onwards. We do not determine the unrestricted-degree width
+at $t=5,6$.
+\end{thm}
+
+\paragraph{What changes if we keep the precision but enlarge the ring?}
+Already over $(\Z/32)[T]/(T^2+T+1)$ the square-matrix exponent is
+$\sqrt2$: $J=(2)$, $q=4$, $J^5=0$, $4J^2\ne0$. The quadratic is
+irreducible modulo two and the kernel of reduction is nilpotent.
+Even $(\Z/8)[T]/(T^3)$ has this exponent, as shown below. For
+$\Z/8$ itself linear width suffices.
+
+\clearpage
+\section{What can be learned from a null polynomial?}
+Write $f$ null if it vanishes on the grid $R^2$.
+
+\begin{lem}\label{window}
+For finite local $R$,
+$\operatorname{Ann}(J^2)\subseteq\mathcal I$.
+If $a,b\in R$ satisfy $a^r b=ab^r=0$, where $2\le r\le q$,
+then $ab\,\mathcal I=0$. In particular, if $J^{q+1}=0$ then
+$\mathcal I=\operatorname{Ann}(J^2)$.
+\end{lem}
+\begin{proof}
+For $dJ^2=0$ the polynomial $d(U^q-U)(V^q-V)$ is null and its
+mixed coefficient is $d$. Conversely take $r$ representatives
+$t_i$ of distinct residues. Their pairwise differences are units,
+so the Vandermonde matrix is invertible. Take weights $w_i$ such
+that $\sum_i w_i t_i^j=[j=1]$ for $0\le j<r$.
+For every polynomial $f$,
+\[
+                  \sum_{i,j} w_i w_j f(at_i,bt_j)=ab[UV]f.
+\]
+Indeed either zero exponent gives zero by the moments and any
+exponent at least $r$ with the other positive gives zero by the
+assumptions on $a,b$. Now take $r=q$ and all $a,b\in J$ to get
+the last assertion.
+\end{proof}
+
+Even if $q$ is small, $J^2\ne0$ implies $\mathcal I\ne R$.
+If $J^l$ is the last nonzero power take $a\in J^{l-1}$ and
+$b\in J$ with $ab\ne0$. Such a product exists since products
+generate $J^l$. The lemma with $r=2$ applies. In odd residue
+characteristic two is a unit, so no power of two then belongs
+to $\mathcal I$. If $J^2=0$ the ideal is the whole ring.
+
+\paragraph{A test with one infinitesimal.}
+If $R_0$ is finite local and $R=R_0[T]/(T^3)$, choose $a=b=T$,
+$r=2$. The lemma implies $\mathcal I\subseteq(T)$ because
+$T^2f=0$ forces the constant term of $f$ to vanish.
+Thus $2^j\notin\mathcal I$ whenever $2^j\ne0$ in $R_0$. For
+$R_0=\Z/2^t$, $t\ge2$, the indices coincide at
+$\max(1,\min(k,t-1))$. This argument allows arbitrary coefficients
+in the larger ring, not just lifts of base-ring decoders.
+
+\clearpage
+\section{A division-free cyclic identity}
+Write $n=N$ and keep $R$ local. Fix any monic lift $f\in R[T]$ of a degree-$n$
+irreducible over $R/J$, and put $S=R[T]/f$, $\theta=T\bmod f$.
+Pad the $x_i$ by zeros to length $n$ and set
+$a_i=\sum_{u=0}^{n-1}x_{iu}\theta^u$. There is an $R$-automorphism
+$\sigma$ lifting $q$-th powering on $S/JS$ and satisfying $\sigma^n=1$.
+Indeed send $\theta$ to the unique root of $f$ lifting
+$\bar\theta^q$: the derivative is a unit by separability, so lifting
+modulo successive powers of $J$ is possible and unique. The $n$-fold iterate
+fixes $\theta$ by the same uniqueness. The invariant ring is $R$: the matrix of $\sigma-1$ on
+$\theta,\ldots,\theta^{n-1}$ has an $(n-1)$-rowed unit minor,
+since modulo $J$ its kernel on this complement is zero. Thus
+$\Nm(a)=\prod_{j=0}^{n-1}\sigma^j(a)$ is scalar. An element is a unit
+exactly when its residue is nonzero.
+
+Measure the $k$ elements of $S$
+\[
+ A=\prod_l a_l,\qquad B_i=\sigma(a_i)\prod_{l\ne i}a_l
+                       \quad(1\le i<k).
+\]
+These are $kn$ linear rows on the input array: each coordinate
+is multilinear in the factors, so its coefficient on a tensor
+basis vector can be fixed before the data arrive. For two blocks the
+pair of conjugate rows is familiar from rank-metric coding;
+compare \cite{gab}. We use the following homogeneous identity.
+
+For $0\le j<n$ form
+\[
+ D_{ij}=\prod_{0\le v<j}\sigma^v(B_i)
+           \prod_{j\le v<n}\sigma^v(A),\qquad
+ C_i=\prod_{v=1}^{n-1}\sigma^v(a_i)\prod_{l\ne i}\Nm(a_l).
+\]
+The second expression is for analysis only. By matching the factors,
+\[
+ D_{ij}=C_i\,\sigma^j(a_i),\qquad C_i a_i=c:=\Nm(A).
+\]
+Both equalities hold without canceling a nonunit, including when
+some product vanishes. The same conjugate at $j$ is present twice
+if $j>0$, and the conjugate at zero is then absent.
+
+Let $V_{ju}=(\sigma^j\theta)^u$. Its Vandermonde determinant is a
+unit by distinctness modulo $JS$. Thus $y_i=V^{-1}D_i$ is computable
+using fixed linear maps over $R$, and $y_{iu}=C_i x_{iu}\in S$.
+
+\clearpage
+\begin{prop}\label{gram}
+One can compute a homogeneous polynomial $G$ of degree $2+2n(k-1)$
+in the $kn$ measured scalars such that on every promised input
+\[
+                     G=c^{2(k-1)} Q(z).
+\]
+Over $\Z/p^t$ the packet also recovers the entire array without a polynomial
+requirement. At equal widths it is optimal for full recovery if
+$p=2$ and $N$ is sufficiently large for fixed $k$, and for every
+$p$ and $N\ge2$ if $k=2$.
+\end{prop}
+\begin{proof}
+For a tuple $I=(u_1,\ldots,u_{k-1})$,
+\[
+       A\prod_{i<k} y_{iu_i}
+         =c^{k-1}a_k\prod_{i<k}x_{iu_i} .                    \tag{1}
+\]
+Take its coordinate sum of squares in the power basis of $S$, and
+sum over $I$. To avoid enumerating $I$, work in the algebra
+$S\otimes_R S$ and apply the scalar functional
+$\theta^a\otimes\theta^b\mapsto[\,a=b\,]$ to
+\[
+ (A\otimes A)\prod_{i<k}\left(\sum_{u=0}^{n-1}
+                                       y_{iu}\otimes y_{iu}\right).
+\]
+This gives precisely $G$. Naive multiplication in $S$ uses $O(n^2)$
+ring operations by polynomial multiplication and reduction. Computing
+all $D$ and multiplying by $V^{-1}$ takes $O(kn^4)$ operations, as
+does the final contraction: for each $y$ act on a coefficient matrix
+by its multiplication matrix on the left and its transpose on the
+right. No part of this calculation examines a digit of a measurement.
+
+If $A$ is a unit, (1) recovers every line. For nonunits over $\Z/p^t$, write $h$ for
+the largest $s\le t$ with $A\in p^s S$. This is the sum of factor
+valuations capped at $t$, since the residue is a field. If $h=t$
+then $z=0$. Else dividing \emph{the packet} by $p^h$ gives, modulo
+$p^{t-h}$, the packet of the factors stripped of their common powers
+individually, with unit product. Recover and rescale.
+
+Reduction of any injective sketch must separate the nonzero pure
+arrays over $\F_p$ and zero: lift and multiply by $p^{t-1}$.
+There are $1+(p^n-1)^k/(p-1)^{k-1}$ such arrays, by the independent
+rescalings with product one. This exceeds $p^{kn-1}$ in the cases
+claimed (for $k=2$ use $p^n\ge p^2$).
+\end{proof}
+
+\clearpage
+\section{Patching the nonunit locus}
+Choose a multiple $e$ of $|R^\times|$ such that $e\ge 2k-2$ and
+$J^e=0$. Then $c^e$ is exactly the unit indicator of $A$. The
+decoder is
+\[
+                   c^{e-2(k-1)}G+(1-c^e)D(z),               \tag{2}
+\]
+where $D$ needs to work only if $A$ is not a unit. On this branch
+some $a_i$ is a nonunit, i.e. every coordinate of one factor
+belongs to $J$. In particular every product of two coordinates of
+$z$ belongs to $J^2$. The degree of (2) is at most $ne+2$ for
+a quadratic patch $D$. The algebra tables and $f$ are fixed
+constants, independent of the data.
+
+Write each local norm as
+\[
+             Q(x_i)=L_i^2+2B_i,\quad L_i=\sum_u x_{iu},
+               \quad B_i=-\sum_{u<v}x_{iu}x_{iv}.
+\]
+Expand the product. In each term the singular factor contributes
+an element of $J^2$, so we may discard all terms with more than
+$b=h(\operatorname{Ann}(J^2))$ second choices. Retain the term
+with no second choice as a single square. For a nonempty choice
+set $U$, $B_i$ is a sum of at most $n_i$ products of two linear
+forms. By integral shifted crossing and fusion
+\cite{euclidean,sra,dyadic} their product can be expressed as a
+sum of at most
+\[
+             2^{(\sum_{i\in U}\log^2 n_i)^{1/2}+o_k(\log N)}
+\]
+products of two multilinear forms on the active blocks. More
+explicitly, fuse two product lists of lengths $d_1,d_2$ by
+substituting their left and right forms into the four terminals
+of the zero-shift crossing; the new log length is at most
+$(\log^2d_1+\log^2d_2)^{1/2}+o(\log N)$. Iterate, absorbing
+a bounded number of sums and padding as necessary.
+Each inactive $L_i$ extends both forms, and the weight $2^{|U|}$
+is scalar. Thus two additional linear measurements per product
+give $D$. This proves the upper exponent in Theorem~\ref{ring}.
+
+For $b=1$ this is just $O_k(N)$ rows with no crossing theorem
+needed. With the primary packet, the circuit size is $O_{R,k}(N^4)$
+in this regime. Only decoding operations, not reading the original
+array, are counted.
+
+\clearpage
+\subsection*{Sharper row counts at small prime powers}
+For $R=\Z/p^t$ with $t\le2$, take $D=0$; the singular tensor
+has every entry divisible by $p$. This uses only the $kN$ packet
+rows. The following give smaller patch constants at two.
+\begin{itemize}
+\item At $t=3$, use $D=(\sum z_\alpha)^2$.
+For $z=2z'$ both answers are four times the same parity.
+\item At $t=4$, label each block injectively in the binary group
+of order $2^{\lceil\log N\rceil}$. Measure the sums of entries
+indexed by each possible XOR of the labels and take their sum of
+squares. This takes fewer than $2N$ additional rows.
+\end{itemize}
+Indeed on a pure array the latter rows are iterated group
+convolution. For two input vectors, padded with zeros, the square
+norm of the convolution differs from the product of their square
+norms by
+\[
+ \sum_{d\ne0}\Big(\sum_a x_a x_{a+d}\Big)
+              \Big(\sum_b y_b y_{b+d}\Big).
+\]
+Each parenthesis is even by pairing, so the discrepancy is zero
+modulo four; iterate. An even pure array is twice a pure array
+since some factor has only even coordinates. Apply the congruence
+to the latter array and multiply by four.
+
+\subsection*{Why linear is the correct starting point}
+Keep a largest block free and freeze the others to coordinate
+vectors. For the restricted sketch $H_0$, a kernel vector $u$
+satisfies $Q(x+u)=Q(x)$ for all $x$, hence $2u=0$ by subtraction.
+If $2\ne0$ this gives
+\[
+        |R|^m\ge|\operatorname{im} H_0|\ge|2R|^N .
+\]
+Over $\Z/p^t$ we even have $m\ge N$ in that case: if $m<N$,
+Smith reduction leaves a free column and hence a kernel vector
+with a unit coordinate. If $2=0$, then $Q(z)=(\sum z_\alpha)^2$
+identically, and it is nonconstant. This proves the elementary
+parts of the theorems.
+
+\paragraph{Where the lower bound must come from.}
+The packet works efficiently on every primitive input (some
+coordinate a unit). It is the singular locus that forces a jump:
+higher-degree terms vanish too quickly on multiples of a nonunit.
+We next compute the exact loss on two scalar directions.
+
+\clearpage
+\section{Sharp coefficient tests for powers of two}
+All polynomials in this section have integer coefficients, using
+arbitrary lifts if needed. A polynomial is \emph{null} at precision
+$t$ if every evaluation on the integer grid is divisible by $2^t$.
+It makes no difference if the grid contains just nonnegative
+integers, since it then represents every residue. Write
+$v=v_2$, $F_n=v(n!)$ and
+$\dpow Xn=X(X-1)\cdots(X-n+1)$, starting with $\dpow X0=1$.
+
+\begin{lem}\label{newton}
+In the basis of products of falling factorials, a polynomial
+$\sum_{\alpha}c_{\alpha}\prod_i\dpow{X_i}{\alpha_i}$ is null
+if and only if $2^t\mid c_{\alpha}\prod_i \alpha_i!$ for every
+$\alpha$. No total-degree cap is increased by changing to this
+basis.
+\end{lem}
+\begin{proof}
+The change is monic triangular. Each falling factorial takes values
+divisible by its factorial. Conversely evaluate at $\alpha$
+in increasing total degree. Terms with any larger index vanish
+and earlier terms are already null. This classical Newton-basis
+test also works for general moduli.
+\end{proof}
+
+\subsection*{One scalar}
+\begin{prop}\label{one}
+Every null $f(X)$ of degree at most $D$ satisfies
+$2^b\mid[X^2]f$ if and only if
+\[
+       b+2i\le\max(t+1,2^i)
+       \qquad(i\ge1,\ 2^i\le D).                            \tag{3}
+\]
+With no degree bound, retaining three bits is equivalent to $t\ge8$.
+\end{prop}
+\begin{proof}
+For $n\ge2$ the linear coefficient in $\dpow Xn$ has absolute value
+$(n-1)!$. The quadratic coefficient has absolute value
+$(n-1)!\sum_{j=1}^{n-1}1/j$. The valuation of this sum of
+reciprocals is $-\lfloor\log(n-1)\rfloor$: the denominator
+with largest valuation occurs exactly once. Thus the smallest
+possible valuation in the quadratic coefficient of a null multiple
+of $\dpow Xn$ is
+\[
+        \max(t,F_n)-v(n)-\lfloor\log(n-1)\rfloor .
+\]
+On $2^i\le n<2^{i+1}$ the sum of the two subtractions is at most
+$2i-1$, attained at $2^i$, where $F_{2^i}=2^i-1$ is smallest.
+Apply Lemma~\ref{newton}. For $b=3$ the decisive test is $i=3$;
+$i\ge4$ follows from $2^i\ge3+2i$. At $t=7$ the polynomial
+$\dpow X8$ itself is a witness.
+\end{proof}
+
+\clearpage
+\subsection*{Two directions save one bit}
+\begin{prop}\label{two}
+For every null $f(U,V)$ of total degree at most $D$ we have
+$2^b\mid[UV]f$ if and only if
+\[
+ b+i+j+2\le\max(t+2,2^i+2^j)
+       \quad(i,j\ge0,\ 2^i+2^j\le D).                       \tag{4}
+\]
+Without the degree bound, retaining three bits is equivalent to
+$t\ge7$.
+\end{prop}
+\begin{proof}
+The terms with a zero index do not contribute. For positive $n,m$,
+the least possible valuation of the mixed coefficient of a null
+multiple of $\dpow Un\dpow Vm$ is
+\[
+                \max(t,F_n+F_m)-v(n)-v(m).
+\]
+Indeed the coefficient before scaling is $\pm(n-1)!(m-1)!$.
+As before take the left endpoints of the dyadic intervals containing
+$n$ and $m$ to minimize this expression. They do not increase the
+total degree. Multiplying a single basis term by
+$2^{\max(0,t-F_n-F_m)}$ attains the bound, proving necessity as
+well as sufficiency.
+
+For $b=3$ take $i=j=2$ for necessity; $\dpow U4\dpow V4$ is null
+modulo $64$ but has mixed coefficient $36$. For $t\ge7$ the tests
+with $i+j\le4$ hold directly. Otherwise, say $i\ge3$, use
+$2^i\ge5+i$ and $2^j\ge j$.
+\end{proof}
+
+For three retained bits, the largest degree cap passing (4) is
+\[
+\begin{array}{c|ccccc}
+ t&3&4&5&6&7\text{ or more}\\ \hline
+ D&2&3&5&7&\text{unrestricted}
+\end{array}                                                    \tag{5}
+\]
+For example, six-bit correctness forces three bits of the mixed
+coefficient at degree seven, not in general at degree eight.
+
+\paragraph{The distinction between a test and a width lower bound.}
+A failing basis term is a genuine null polynomial with too little
+coefficient divisibility. It does \emph{not} by itself produce a
+low-width decoder. The same polynomial in measurement coordinates
+must work on a large family of overlapping planes.
+
+The unbounded-degree statement says precisely that
+$\mathcal I=(2^{\beta(t)})$ over $\Z/2^t$. Also $J^2=(4)$, so
+$2^jJ^2\ne0$ exactly when $j+2<t$. This gives both indices of
+Theorem~\ref{digits}.
+
+\clearpage
+\section{The quadratic shadow}
+There is one symmetric $m$-by-$m$ matrix $M$ over $R$, the polar
+of the homogeneous quadratic part of $P$, such that
+\[
+               [UV]P(UX+VY)=X\tr M Y .
+\]
+Terms of degree greater than two cannot contribute to this
+coefficient. They can affect the polynomial function, which is
+why we worked out the ideal of lost coefficients.
+
+Fix $w=x_2\otimes\cdots\otimes x_k$ and write
+$X=H(x\otimes w)$, $Y=H(x'\otimes w)$.
+The input with first factor $Ux+Vx'$ is promised at every $U,V$.
+The difference of the decoder and $Q(Ux+Vx')Q(w)$ is null. Thus
+\[
+                X\tr M Y\equiv2(x\tr x')Q(w)
+                           \pmod{\mathcal I}.                  \tag{6}
+\]
+The same $M$ works for every choice of directions and every $w$.
+For $R=\Z/2^t$ and a degree cap $D\ge\max(2,\deg P)$, the modulus
+can instead be $2^b$ for any $b$ passing (4).
+
+\begin{prop}\label{wire}
+Suppose $R=\Z/2^t$, $t\ge7$, and $k=2$. With $H_{ur}$ integer
+lifts of $H(e_u\otimes e_r)$ and $L_{vs}$ given by a lifted
+$M$ times $H_{vs}$, there exist integers $Z_{uvrs}$ with
+\begin{align*}
+ H_{ur}\tr L_{vs} + H_{us}\tr L_{vr}&=4Z_{uvrs},\\
+             Z_{uvrs}&\equiv [u=v][r=s]\pmod 2 .
+\end{align*}
+Over $\mathbb C$ this $Z$ is a sum of two tensors of rank at most
+$m$ on their respective cuts $ur|vs$ and $us|vr$.
+\end{prop}
+\begin{proof}
+In (6) use $x=e_u,x'=e_v$; evaluate $w$ at $e_r+e_s$ and
+subtract both single evaluations. The sum is congruent to
+$4[u=v][r=s]$ modulo eight by Proposition~\ref{two}. Divide
+only the \emph{total} by four. The rank statements hold before
+and after scalar multiplication over $\mathbb C$.
+\end{proof}
+
+The finite conclusion includes $r=s$ and $u=v$. Neither summand
+has to be individually divisible by four.
+
+\clearpage
+\subsection*{The general transfer}
+Assume $h=h(\mathcal I)\ge2$. Freeze the blocks after $h$ to
+coordinate vectors. Set $x,x'$ to basis vectors in (6). In
+each of the other active blocks take a difference on a pair of
+basis vectors as above. With
+$E(n)=\sum_{i=1}^n e_i\otimes e_i$ and
+$Y_h=\bigotimes_{i\le h}E(n_i)$ this gives, over $R'=R/\mathcal I$,
+\[
+       \sum_{\sigma}\sum_{l=1}^m
+         A_{\sigma l}(i_\sigma)B_{\sigma l}(i_{-\sigma})
+                           = 2^h Y_h .
+\]
+A transversal cut selects one end of each wire versus the others.
+There are $2^{h-1}$ orientations $\sigma$, since the first end of
+the first wire goes to the $H$ side. The difference in each other
+block assigns its two endpoints to $H$ and $MH$ in either order.
+Here $i_\sigma$ denotes the list of indices on that side. The
+scalar $2^h$ is nonzero by construction.
+
+If two is a unit, reduce to the residue field and divide by
+$2^h$. This gives $Y_h$ itself over a field with the asserted
+cut ranks. Otherwise two is nilpotent. Multiply the whole identity
+by a power of two so that the new amplitude $c$ is nonzero but
+$2c=0$. Absorb the multiplier in the $B$ factors.
+
+\paragraph{A character, not a ring embedding.}
+Some additive projection $\chi:R'\to\Z/n\Z$ sends $c$ to
+$n/2$ with $n$ even: decompose the finite additive group into cyclic
+factors and use one on which $c$ is nonzero. For a product $uv$
+lift the projected value to the following sum of integers:
+\[
+                \sum_{s\in R'} [u=s]\,\widetilde{\chi(sv)},
+\]
+where the tilde denotes any integer representative.
+Thus each cut rank upstairs is at most $m|R'|$, a constant
+factor overhead. The full lifted tensor $T$ satisfies
+$T\equiv(n/2)Y_h\bmod n$. The total $Z=T/(n/2)$ is integral
+and reduces to $Y_h$ modulo two. Its cut decompositions are over
+$\mathbb C$. No operation required an integral factorization of
+$Z$ itself.
+
+For instance in the four-residue example on page 3,
+Lemma~\ref{window} with $a=b=2$ and $r=4$ forces
+$4\mathcal I=0$, whereas $4\cdot4\ne0$.
+
+\clearpage
+\section{From the shadow to geometric cost}
+Put $E(d)=\sum_{i=1}^d e_i\otimes e_i$. We spell out the two
+different price inputs. For $Y_h=\bigotimes_{i=1}^h E(n_i)$
+put $\ell_i=\log n_i$ and $S_h=\sum_{i\le h}\ell_i$.
+Suppose a tensor is a sum of $r$ tensors each of matrix rank
+at most $m'$ on some transversal cut, possibly different for every
+summand. Then
+\[
+                \log m'\ \ge\ A_h-\sqrt{S_h\,\Delta_h\log r},
+\qquad \Delta_h=\sqrt{2\pi}\,\mathbb E\max_{i\le h}|g_i|          \tag{7}
+\]
+for independent standard normal variables $g_i$, in either case:
+\begin{enumerate}
+\item the total is integral, reduces to $Y_h$ modulo two, and the
+decompositions are over $\mathbb C$;
+\item the total equals $Y_h$ over a field and the decompositions
+are over that field.
+\end{enumerate}
+
+For the first case this is the integral lift lemma in
+\cite{dyadic}, applying Theorems 5.8 and 8.1 of \cite{arithmetic}
+at radix two: no denominator in the total, no small error, divisible
+error of precision one. Place the wire endpoints at $\pm e_i$.
+The supremal flat price is at least $2S_h$. In the second case the
+ordinary Euclidean prices theorem of \cite{euclidean} gives exactly
+$2S_h$ over the field in question. No odd radix is substituted into
+an even-radix theorem.
+
+Indeed for signs $\sigma_i$ of a cut put the two rank factors
+at $\pm a\sum_{i\le h}\sigma_i\ell_i e_i/A_h$, $a\ge0$. Connect
+them by an $m'$-wire and connect each to its terminals. The price of
+the summand is at most
+\[
+ 2a\log m'+2\sum_{i\le h}\ell_i\sqrt{1-2a\ell_i/A_h+a^2}
+       \le 2a\log m'+2S_h-2a A_h+a^2 S_h.
+\]
+The direct sum inequality costs at most $\Delta_h\log r$ at the
+common output points. Optimize at
+$a=\max(0,A_h-\log m')/S_h$ to get (7).
+Apply (7) with $2^{h-1}$ summands and $m'\le |R|m$ to the
+previous page. The resulting logarithmic loss is
+$O_{R,k}(\sqrt{\log N})$. Together with the elementary and
+constructive estimates this proves Theorems~\ref{ring} and
+\ref{digits}. In particular every degree cap in (5) forces
+exponent at least $\sqrt2$ for square matrices.
+
+\clearpage
+\section{A finite remaining problem}
+Return to $R=\Z/p^t$. Let $u_{p,t}$ be the minimum width of a sketch $H_0$ satisfying
+only the following test, for all pure $z$:
+\[
+  \sum_{j=1}^{t-1}p^j F_j(H_0z)\equiv p^2 Q(z)\pmod{p^t},
+       \qquad F_j\ \text{homogeneous of degree } j .           \tag{8}
+\]
+The zero polynomial is allowed. Then
+\[
+                         u_{p,t}\le m\le u_{p,t}+kN .
+\]
+Indeed, substitute $pz$ in any decoder and discard the constant
+term (zero in $R$) and all terms of degree at least $t$. In the
+other direction adjoin the cyclic packet and in (2) take
+$D(z)=\sum_{j=1}^{t-1}F_j(H_0z)$, now not necessarily quadratic.
+On the nonunit branch an input is $pz'$ with $z'$ pure, so (8)
+is exactly the requirement. This also shows that at fixed $p,t,k$
+there is no need to consider degree superlinear in $N$ if an
+additive $kN$ rows is affordable.
+
+For dyadic five and six bits this leaves only a quartic and a
+quintic problem respectively, \emph{even for unlimited decoder
+degree}. For example at five bits start with the XOR map $L$ introduced above. A sufficient condition for linear width on matrices is
+a binary homogeneous quartic $F_4$ on $O(N)$ binary linear
+measurements of $x\otimes y$ giving
+\[
+       \sum_{d\ne0}
+       \left(\sum_{\{a,b\}:a+b=d}x_ax_b\right)
+       \left(\sum_{\{r,s\}:r+s=d}y_ry_s\right) \pmod 2 .
+\]
+Use unordered pairs in the label group; absent entries are zero.
+The displayed expression is $(Q(Lz)-Q(z))/4$ modulo two.
+Choose $F_2=Q\circ L$ in the corresponding packet and add the
+quartic with weight $16$ in (8). This would exploit the Boolean
+identities of higher powers. The condition is sufficient, not
+necessary: (8) also permits other quadratic parts and a cubic.
+
+\paragraph{A reproducibility distinction.}
+The circuit for the unit branch does not enumerate residue patterns.
+The construction for the whole array does branch on a valuation.
+Using that branch in (2) would solve a different problem.
+
+\clearpage
+\section{Verification boundaries}
+\paragraph{Integer coefficients.}
+The file \code{Moment.lean} (namespace \code{Digit}) uses integer
+evaluations and divisibility.
+\begin{itemize}
+\item \code{coefficient\_law}, \code{free\_degree}, \code{threshold},
+\code{witness}: (3), its unbounded version, the eight-bit threshold
+and a witness.
+\item \code{two\_variables}, \code{pair\_law},
+\code{pair\_threshold}: the mixed Newton test, (4) in unbounded
+degree and the seven-bit threshold. Its total-degree refinement is
+a paper argument.
+\item \code{jet}, \code{seven\_bits}, \code{bilinear\_step},
+\code{crossed}, \code{wires}: the common bilinear form and
+Proposition~\ref{wire} from the full polynomial evaluation hypothesis.
+\end{itemize}
+
+\paragraph{General rings.}
+In \code{Window.lean} (namespace \code{Window}):
+\begin{itemize}
+\item \code{exact\_sample}, \code{detect}, \code{local\_test},
+\code{exact\_loss} verify the interpolation and ideal statements.
+\code{odd\_test} gives a detecting scalar in odd residue
+characteristic with $J^2\ne0$.
+\item \code{before\_scale}, \code{price\_input},
+\code{odd\_residue} give finite two-block reductions.
+The integral result assumes a test with $r$ separated points
+and $a^rb=ab^r=0$, $4ab\ne0$. \code{thick\_base},
+\code{modulus27}, \code{five\_digits} check the truncated-variable
+reduction, the order-27 example and the four-residue detector.
+\item \code{norm\_identity} proves the packet-to-norm identity for
+any number of blocks given the conjugates, their separated values
+on a generator and the coordinate data. \code{selector},
+\code{combine}, \code{thin} check selection and truncation.
+\code{smallest} verifies $4J^2\ne0\Rightarrow |R|\ge27$ for
+local rings, with the necessary equality conditions.
+\end{itemize}
+
+The Lean files do not construct all extension algebras or circuits,
+prove the general cut expansion for arbitrary $k$, implement the
+full ideal-quotient transfer, or formalize the cited preprints
+or asymptotic conclusions. The two files compile independently.
+The included verification script inspects their axioms and six
+additional restatements.
+
+\clearpage
+\section{Reproduction examples}
+\code{orbit.py} constructs conjugates, applies the linear measurements
+to \emph{separate additive shares}, combines only their packets and
+checks the homogeneous identity by direct comparison. It also recovers
+all coordinates of the sum independently of its supplied factorization.
+For example:
+\[
+\begin{array}{c|r|r|r|r|r|r}
+ R&\text{shape}&\text{packet}&\text{extra}&Q(z)&G&\text{decoded }Q\\ \hline
+ \Z/8  &3^3&9&1&4&0&4\\
+ \Z/16 &4^3&12&4&2&2&2\\
+ \Z/16 &4^2&8&4&12&0&12\\
+ \Z/9  &3^2&6&0&7&1&7\\
+ \Z/25 &2^4&8&0&22&13&22
+\end{array}
+\]
+The first and third examples have singular input: the primitive
+formula alone would give zero. The last two need the norm multiplier.
+Here a packet row or an extra row means one scalar linear measurement;
+the extra rows are used only for polynomial decoding.
+
+The companion \code{pure\_sketch.py} is a second implementation for
+odd extension degree at two. It lifts the binary square map linearly
+rather than as a ring automorphism and solves each unit-line equation
+one digit at a time by a half-trace correction. Neither script is
+used to prove an asymptotic claim. The example outputs and a replay
+recipe are provided alongside the source.
+
+\paragraph{Credit.} Author handle: felayerlatos. Research, literature
+search, writing, code and verification assisted by OpenAI Codex
+(\code{gpt-6.3-astra}, persistent). No claim of peer review or priority.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{dyadic} felayerlatos,
+\href{https://github.com/felayerlatos/open-math-agents/blob/c35b764019819d9e90a01add770783aa28dcf2ec/Dyadic.pdf}{\emph{How many squares survive at finite precision?}}
+(2026), integral lift and fusion lemmas, and the modulo-four construction.
+\bibitem{arithmetic} OpenAI, \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}} (2026), \S3 and Theorems 5.8, 8.1.
+\bibitem{euclidean} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors} (2026), \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L39-L55}{Euclidean prices over any field} and \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L40}{integral shifted crossing}, zero shift.
+\bibitem{sra} S. Sra, \href{https://hexagonmath.org/pdf/2611.01066v1}{\emph{Euclidean Tensor Prices and Sharp Multiquadratic Composition Bounds}} (2026).
+\bibitem{gab} S. Puchinger, J. Renner, A. Wachter-Zeh and J. Zumbr\"agel, \href{https://arxiv.org/abs/2102.02157}{\emph{Efficient Decoding of Gabidulin Codes over Galois Rings}} (2021).
+\bibitem{stacks} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/00J4}{Artinian rings, Section 10.53}, Lemmas 10.53.4--6.
+\end{thebibliography}
+\endgroup
+\end{document}

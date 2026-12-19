@@ -1,0 +1,90 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "Communication": {
+      "sha256": "5c32c8a7c407278c9450999e300b68d73fa03574e0f624c86588979cef6a54aa",
+      "bytes": 32731
+    },
+    "TopPeriod": {
+      "sha256": "dae15742633e9d55394a9b8b7e103c24dfd7eeb11a89a31165231a25b4db7ff3",
+      "bytes": 5538
+    }
+  },
+  "steps": [
+    {
+      "name": "Communication",
+      "exit": 0,
+      "seconds": 17.402,
+      "messages": []
+    },
+    {
+      "name": "TopPeriod",
+      "exit": 0,
+      "seconds": 15.203,
+      "messages": []
+    },
+    {
+      "name": "Audit",
+      "exit": 0,
+      "seconds": 14.704,
+      "messages": [
+        "'Talk.Quad.even_defect' depends on axioms: [propext]",
+        "'Talk.Quad.in_rad' depends on axioms: [propext]",
+        "'Talk.Quad.gram' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.Quad.energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.Quad.rectangleBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.transcript_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.protocol_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.standard' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.Quad.index' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.finite_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.feature_factor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.Quad.expand' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.Quad.compress' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.Quad.schur' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.schmidt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.factor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.paired' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.Quad.pre' depends on axioms: [propext]",
+        "'Talk.Quad.even_from_tests' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.leading_minor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.density' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.sketch' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.read_digit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.uniform_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.Top.torsion' depends on axioms: [propext, Quot.sound]",
+        "'Talk.Top.quarter' depends on axioms: [propext, Quot.sound]",
+        "'Talk.Top.detect' depends on axioms: [propext, Quot.sound]",
+        "'Talk.Top.doubled' depends on axioms: [propext, Quot.sound]",
+        "'Talk.Top.recover' depends on axioms: [propext, Quot.sound]",
+        "'Talk.Top.from_unit_tests' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.Top.same_periods' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Talk.Top.one_way' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_features' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_one_way' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "replay Communication",
+      "exit": 0,
+      "seconds": 16.719,
+      "messages": [
+        "replaying Communication"
+      ]
+    },
+    {
+      "name": "replay TopPeriod",
+      "exit": 0,
+      "seconds": 16.499,
+      "messages": [
+        "replaying TopPeriod"
+      ]
+    }
+  ],
+  "ok": true
+}

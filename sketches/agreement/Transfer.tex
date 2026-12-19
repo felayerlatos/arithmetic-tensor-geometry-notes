@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sos}{\operatorname{Sq}}
+\newcommand{\bfm}{\operatorname{Pr}}
+\newcommand{\tr}{^{\mathrm T}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\lgm}{\log_2}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Quadratic sketches \quad / \quad Finite templates}
+\fancyhead[R]{\small Research draft \quad 19 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\FF}{\mathbb F_2}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cost}{\lambda}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathbb C}
+\newcommand{\chara}{\mathrm e}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A finite template for cheap predictions}\\[6pt]
+{\large Supplement to The three-quarter threshold}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 19 December 2026}
+\end{center}
+\begin{abstract}
+For every fixed binary precision, the optimal limiting high-bit
+agreement of subcritical quadratic sketches is a computable real.
+A table of dimension $d$ gives its value within $2^{1-d}$ in
+probability. The table uses two small vectors, two scalars and a
+single quadratic polynomial with two homogeneous slope corrections.
+Conversely these tables are realized by at most $2dN$ readings.
+This rules out any fixed advantage at intermediate exponents for these
+scores. At five bits it also rules out the natural cell-by-cell
+answer $39/64$: the optimum is $37/64$, attained using two coordinates.
+\end{abstract}
+
+\section{The finite game}
+Keep the notation of the main paper: $R=\Z/2^t$, $t\ge3$ fixed,
+$Q(x)=\sum x_i^2$, $L(x)=\sum x_i$, and
+$B(x)=-\sum_{i<j}x_ix_j$, so $Q=L^2+2B$. Draw independent uniform
+$x,y\in R^N$. A quadratic $q$ on matrices has biadditive polar $P$
+of inner rank $m$. Write $w=q(x\otimes y)$.
+Let $J(u,v,w)$ be real, bounded in absolute value by one and
+supported on odd frequencies in $w$. For example use
+$g_t(uv)g_t(w)$ for the high bit, where $g_t$ is $+1$ on the
+first half of the residues and $-1$ on the second.
+
+For $d\ge1$, draw independent uniform $\alpha,\beta\in R^d$,
+$a,b\in R$. Maximize the expected value of
+\[
+  J\big(\alpha_1^2+2a,\ \beta_1^2+2b,\
+      h(\alpha\otimes\beta)+a C(\beta)+bD(\alpha)\big)       \tag{S1}
+\]
+over a degree at most two polynomial $h$ in $d^2$ entries and
+homogeneous quadratic forms $C,D$ in $d$ variables. Call the
+maximum $V_d$. It is nonnegative by averaging constant answers,
+and nondecreasing since coordinates can be ignored. Put
+$V=\sup_d V_d$. Neither the table nor its optimization uses $N$.
+
+
+\clearpage
+\begin{thm}\label{transfer}
+Each table value $V_d$ is achievable within $O_t(2^{d-N/2})$
+by a degree at most two polynomial of at most $2dN$ linear
+measurements for $N\ge 2d$. For each fixed $d$ and $\epsilon>0$,
+\[
+  \limsup_{N\to\infty}\ \sup_{q:\ m\le N^{\sqrt2-\epsilon}}
+        \E J(Q(x),Q(y),w) \ \le\ V_d+2^{2-d}.                \tag{S2}
+\]
+Consequently $V_d\le V\le V_d+2^{2-d}$. For $0<\epsilon<\sqrt2-1$
+the optimal limiting score at that polar budget is exactly $V$.
+The same holds for the corresponding budget on the number of
+linear readings followed by a quadratic polynomial.
+\end{thm}
+
+Thus a constant advantage over $V$ on an unbounded sequence
+requires $m\ge N^{\sqrt2-o(1)}$ along it. For a rational score
+this is also an algorithm for evaluating the low-cost limit to
+any desired absolute accuracy, not a practical complexity bound
+for enumerating the finite game. In terms of success rather than
+sign correlation, divide the error in (S2) by two.
+
+\begin{proof}[Realization]
+Use $\alpha=(L(x),x_2,\ldots,x_d)$ and likewise $\beta$ for
+$y$. Read all $x_i\beta_j$ and $\alpha_j y_i$ as linear forms
+on $x\otimes y$. They also give $\alpha\otimes\beta$ linearly.
+Use $a=B(x)$, $b=B(y)$ in (S1). Each product $B(x)C(\beta)$ is a
+sum of products of the first set of readings, and likewise for
+$B(y)D(\alpha)$. This uses homogeneity, not division by two.
+
+Conditional on $\alpha$, the polar of $B$ on the free direction
+module of codimension $d$ is the dot product since the sum is
+fixed. It has binary rank at least $N-2d$. Every nontrivial
+character of $B(x)$ has conditional bias at most $2^{d-N/2}$
+by (6) in the main paper. Fourier inversion gives the desired
+near-uniform law; the two sides are independent. For fixed $d$
+the resulting polar budget is at most $2dN$. Applying (S2) to
+each fixed larger table proves the last assertions.
+\end{proof}
+
+
+\clearpage
+\section{Sampling the two factors together}
+We prove (S2). All constants below can depend on $t,d$ and an
+arbitrarily small accuracy parameter; they are independent of
+$N$ and the sketch. In particular, only a finite number of
+sample directions must be managed simultaneously.
+
+\paragraph{Inputs from the main paper.}
+For a bilinear form $F$ on finite free modules write
+$\lambda(F)$ for the binary logarithm of its row-image size.
+This is a subadditive cost. If both arguments are restricted to
+a free summand of codimension $r$, the cost drops by at most
+$2tr$: in adapted coordinates the removed rows and columns have
+inner rank at most $2r$ in total. On a free summand in $R^N$ of
+codimension $\le N/4$, the restricted dot product has a unit
+minor of size $\ge N/2$. Each nonzero scalar multiple therefore
+has cost at least $N/2$.
+
+It suffices to treat a sequence with score bounded below by a
+positive constant. By finite Fourier expansion, some odd
+frequency in the last coordinate has correlation bounded away
+from zero on the original input. By the bias lemma and restriction
+dichotomy of the main paper, for all large $N$ there are free
+summands $U,V_0$ on the two sides of codimensions at most $N/8+1$
+and within $\ker L$, such that for
+\[
+ A_x(p,r)=P(x\otimes p,x\otimes r),\quad
+ E_y(u,v)=P(u\otimes y,v\otimes y)
+\]
+all second differences of $A_x$ in $U$ have bounded cost on
+$V_0$, and conversely for $E_y$. We reserve $V$ for the optimal
+score. The extra coordinate allows imposing sum zero by Smith
+reduction. This is where the inverse and arithmetic theorems
+enter. The other alternative of the dichotomy contradicts the
+power saving on $m$.
+
+\paragraph{Random samples.}
+Draw $\xi_1,\ldots,\xi_d$ independently and uniformly subject to
+$L(\xi_i)=[i=1]$. Draw $\zeta_i$ independently in the same way.
+Write $X_\alpha=\sum\alpha_i\xi_i$, $Y_\beta=\sum\beta_i\zeta_i$.
+A primitive vector has at least one odd coordinate. For primitive
+$\alpha$, $X_\alpha$ is uniform conditional on sum $\alpha_1$, by
+varying the vector with unit coefficient. Likewise for $Y_\beta$.
+
+
+\clearpage
+First condition each $\xi_i$ to a coset of $U$ and each $\zeta_i$
+to a coset of $V_0$. Call these specifications a parent. Within a
+parent the samples remain independent. For each primitive $\alpha$,
+$X_\alpha$ is uniform on a coset of $U$; the same holds for
+$Y_\beta$ and $V_0$.
+
+\section{A common refinement}
+Choose $0<\eta<1/2$ and $0<\tau<\eta^2$. On any final sample cell
+and for any primitive pair, call $(i,j,c)$ relevant if $c$ is odd
+and the conditional expectation of
+\[
+     \chara_t\big(c\,q(X_\alpha\otimes Y_\beta)
+                       -iQ(X_\alpha)-jQ(Y_\beta)\big)          \tag{S3}
+\]
+has absolute value at least $\eta$.
+We construct the cells before computing these expectations.
+
+Let $r_*$ be $|R|^d$ times the codimension bound in the dense
+difference lemma of the main paper at density $\tau$. In
+particular $r_*$ is independent of any cost cutoff. Set
+$C_0=2\log_2(2/\eta)$ and $C_*=C_0+2tr_*$. In a given parent
+call a primitive $\alpha$ regular if for some $b_0\in R$
+\[
+ \Prb\big[\lambda(A_{X_\alpha}-2b_0 D_{V_0})\le C_*\big]\ge\tau ,
+                                                              \tag{S4}
+\]
+where $D_{V_0}$ denotes dot product on $V_0$. Use the analogous
+rule for $\beta$ with $E_{Y_\beta}$.
+
+For each regular $\alpha$, the dense difference lemma applied
+to (S4) supplies a free summand of $U$ of codimension at most
+$r_*/|R|^d$. Along every increment from this summand, at every
+base in the coset, $A_x$ varies by bounded cost on $V_0$. Indeed
+each difference of two good points costs at most $2C_*$ there,
+moving it to another base costs at most the second-difference
+bound, and one telescopes a bounded list of differences.
+Take a common free summand $U'$ of further codimension at most
+$r_*$ in $U$, by collecting the linear constraints and using
+Smith reduction. Independently construct $V'$ inside $V_0$.
+
+
+\clearpage
+Refine the parent by all cosets of $U'$ for each $\xi_i$ and
+$V'$ for each $\zeta_i$. This gives the final sample cells.
+Conditional on one cell, $X_\alpha,Y_\beta$ for each primitive
+pair are independent uniform on their respective cosets. If
+(S3) is relevant, the quadratic phase estimate (6) conditional
+on $X_\alpha$ gives
+\[
+    \lambda\big(A_{X_\alpha}|_{V'}-2(j/c)D_{V'}\big)\le C_0
+                                                               \tag{S5}
+\]
+with probability at least $\eta/2$ in that cell. The other side
+satisfies the reversed statement with $i/c$.
+
+\paragraph{Irregular indices.}
+If $\alpha$ is not regular, (S5) implies the event in (S4) with
+$b_0=j/c$ because the loss from further restriction is at most
+$2tr_*$. Hence for this pair the fraction of sample cells within
+the parent with any relevant frequency is at most $2|R|\tau/\eta$,
+by summing over $b_0$. Use the same argument if $\beta$ is not
+regular. This estimate is per pair, so no large union over pairs
+is required. On other cells of such a pair every odd coefficient
+is small.
+
+\paragraph{Regular indices.}
+For a regular pair in a cell, one point satisfying (S5) suffices
+to deduce the same estimate with an enlarged constant for
+\emph{all} samples in that cell, by the bounded variations just
+proved. We need simultaneous fits for all regular pairs:
+\[
+                 D(\alpha)=2j/c,\qquad C(\beta)=2i/c           \tag{S6}
+\]
+for every relevant frequency. We cannot choose the slopes
+separately for each pair; a single pair of homogeneous forms
+must work on the whole cell.
+
+Choose a reference sample in the cell. The matrix $A_{X_\alpha}$
+restricted to $V'$ is linear in the list
+$z(\alpha)=(\alpha_i\alpha_j)_{i\le j}$. For any $R$-linear
+relation among these lists in (S6), the same relation among
+the reference matrices vanishes exactly. Subtract the
+corresponding multiples of the dot product.
+
+
+\clearpage
+By subadditivity the resulting scalar multiple of $D_{V'}$
+costs at most a bounded constant: the number of imposed
+equations is bounded just in terms of $t,d$. For large $N$
+this is less than $N/2$, so the scalar vanishes. Thus the
+desired values $2j/c$ respect every linear relation among the
+lists $z(\alpha)$.
+
+The resulting functional on their span extends to the ambient
+free module: in Smith coordinates a generator $2^l e_i$ must
+map to a multiple of $2^l$ since its image is killed by
+$2^{t-l}$. Choose a preimage under multiplication by $2^l$ as
+the value on $e_i$. This gives $D$; the other argument gives
+$C$. Both are fixed within the sample cell. In particular we
+did not divide the coefficients of a quadratic form by two.
+
+\section{Replacing the two norm noises}
+For each specific sample, put
+\[
+  h(\alpha\otimes\beta)=q(X_\alpha\otimes Y_\beta)
+              -B(X_\alpha)C(\beta)-B(Y_\beta)D(\alpha).
+\]
+This really is a polynomial of degree at most two in the entries
+$\alpha_i\beta_j$. The two products are separately homogeneous
+of bidegree $(2,2)$, and $X_\alpha\otimes Y_\beta$ is linear in
+these entries. To see that our general $q$ is a polynomial,
+expand on a basis using the polar. Along a basis vector $e$,
+$P(e,e)$ is even, by expanding $q(2^t e)$ with the binomial
+coefficient $\binom{2^t}{2}$. Hence the term
+$\binom{n}{2}P(e,e)$ is an ordinary polynomial modulo $2^t$;
+cross terms are already bilinear.
+
+Compare (S3) with its version in (S1) using this $h$. Averaging
+over $a,b$ kills the new coefficient unless both equations (S6)
+hold. If they hold it gives precisely the old coefficient, by
+$Q=L^2+2B$. The decision to retain or kill is constant on the
+cell, which is why comparison of the \emph{averages} works.
+All relevant odd coefficients survive for regular pairs, and
+a discarded non-relevant coefficient has modulus below $\eta$.
+
+
+\clearpage
+The error in the score for a primitive pair, averaged within
+each parent, is therefore at most
+\[
+                    |R|^3\eta+4|R|\tau/\eta
+\]
+by Fourier expansion and the exceptional cell bound. On averaging
+over the original samples, a primitive pair has the correct law
+conditional on its sums. For a nonprimitive pair compare directly
+with fresh original inputs conditional on the same sums; the
+score difference is at most two. The probability that at least
+one vector is nonprimitive is at most $2^{1-d}$. The two sums
+are unconditionally uniform and independent.
+
+Every sample determines one admissible table, valid for all
+indices including the exceptional ones. Therefore the average
+score of these tables is at most $V_d$. This proves (S2) by
+first taking a limsup in $N$ and then sending $\eta$ to zero
+with $\tau=\eta^3$. \hfill\qedsymbol
+
+\section{At five bits, separate affine fits overestimate}
+Write $P_*=(1+V)/2$ for the limiting high-bit success at $t=5$.
+We claim
+\[
+                         \frac9{16}<P_*=\frac{37}{64}
+                                  <\frac{39}{64}.             \tag{S7}
+\]
+For any fixed $\alpha,\beta$ let $e,f$ be their first coordinate
+parities. If one of $C(\beta),D(\alpha)$ is odd, adding sixteen
+to the corresponding scalar $a$ or $b$ toggles the predicted
+bit with target unchanged: success is one half. Otherwise the
+table prediction has the form
+\[
+     A u+B' v+z,\quad
+     A=C(\beta)/2,\quad B'=D(\alpha)/2\pmod {16},
+\]
+where $u,v$ are independent uniform in parity classes $e,f$ and
+$z$ absorbs all fixed terms. Mismatched slope parities give half
+by shifting $u$ or $v$ by sixteen. With matched parities both
+shifts preserve success; we use counts out of 64 taking the
+first eight representatives in each class.
+
+If both inputs are even, divide them by two and discard the
+bottom two bits of the target and prediction. This is the
+three-bit product versus an affine function on two unrestricted
+uniform residues. Only one of their four parity pairs can have
+matching slopes, with success at most $3/4$; the others give
+half. Hence the bound is $36/64$.
+
+
+\clearpage
+If $f=1$ and parities match, normalize using
+$(u,v)\mapsto(Au,A^{-1}v)$, which preserves the target. The
+normalized prediction is $u+b'v+c'$ with $b'=AB'\bmod16$;
+a slope adjustment by sixteen is absorbed into $c'$. Thus
+$e=b'\bmod 2$. For $b'=0,\ldots,15$ the maxima out of 64 are
+\[
+ 36,36,32,40,\quad36,36,40,40,\quad
+ 36,40,40,36,\quad36,40,32,36.
+\]
+This small table is obtained by taking the maximum over
+$c'=0,\ldots,31$ of the number of matches at
+$u=e+2i,v=1+2j$ for $0\le i,j<8$. The transposed case follows
+by symmetry. The resulting four separate maxima would give
+$(36+40+40+40)/256=39/64$.
+
+\paragraph{Even--odd.}
+Fix $\beta$ with $f=1$. We may assume $C(\beta)=2A$ with $A$
+odd, else success is half. The only way to exceed $36/64$
+is $b'=6$ or $10$, so $A D(\alpha)\equiv\pm12\bmod32$.
+For uniform $\alpha$ with even first coordinate the chance of
+this event is at most one half. We supply the detail because
+a three-quarter bound for a single level is not sharp enough.
+
+Substitute $\alpha=(2z_1,z_2,\ldots,z_d)$ for uniform $z$ and
+write $A D(\alpha)=2^j F(z)$ with $F$ an integral homogeneous
+quadratic having an odd coefficient. If the polynomial is zero
+or $j>2$ we are done. If the binary polar of $F$ vanishes, its
+binary reduction is a nonzero linear function; the event fixes
+its parity, so has probability at most half.
+
+Otherwise pick two coordinates $x,y$ whose mixed coefficient
+is odd, and fix all other coordinates. On the four parity
+pairs the reduction of $F$ has the form
+$xy+p x+q y+r$. The desired parity therefore occurs on at most
+three pairs: the sum of all four values is odd. At most one
+pair has both partial derivatives even, since the derivatives
+modulo two are $y$ and $x$ plus constants.
+
+On any other pair with the desired parity, translate a coordinate
+with odd derivative by $s=2$ if $j<2$, by $s=4$ if $j=2$.
+For $j<2$ the event fixes a single residue of $F$ modulo four,
+whereas the shift adds two modulo four. For $j=2$ it requires
+$F\equiv 3,5\bmod8$, whereas the shift adds four modulo eight.
+So at most half the points on this parity pair can qualify.
+The total proportion is at most $(1+2/2)/4=1/2$. Equivalently,
+average over translates of $\{0,1,s,1+s\}^2$; each contains at
+most eight hits. This last form is used in the Lean check.
+The mixed-class bound is therefore $38/64$, also by transposition.
+
+\clearpage
+\paragraph{Odd--odd: keep the intercept.}
+The separate maxima at odd $b'$ and $9b'$ add to 76. A sharper
+bound follows by keeping the same quadratic along the entire
+unit orbit. For fixed $\alpha,\beta$ average over
+$\alpha\mapsto l\alpha$ for all sixteen odd $l$ modulo 32.
+This preserves the input law. Unmatched cases give half throughout.
+In a matched case choose lifts $A,B'$ before scaling. We may use
+$l^2 B'$ as the second slope after scaling, since $D$ is homogeneous.
+The intercept before normalizing the slopes is
+\[
+ h(l\alpha\otimes\beta)-A l^2\alpha_1^2-l^2 B'\beta_1^2.
+\]
+It is a polynomial of degree at most two in $l$. Normalization
+uses the same $A$ throughout. Thus, setting $b_0=AB'\bmod16$
+and absorbing any multiple of sixteen times the odd input into
+the quadratic offset, the prediction has form
+\[
+                    u+b_0l^2 v+Hl^2+Jl+K .
+\]
+Let $S(b,c)$ count matches of $u+bv+c$ against $uv$ on the 64
+odd representative pairs. For odd $b$, adding sixteen to either
+$b$ or $c$ complements all matches. We need just one more table:
+\[
+  S(b,c)+S(b+r,c+s)\le72,\qquad r,s\in\{8,24\}.             \tag{S8}
+\]
+This is a $16\times32$ table with four comparisons per entry:
+for each odd $b\bmod32$ and each $c\bmod32$, loop over
+$u,v=1,3,\ldots,15$ and compare bit five. See
+\code{FiveSharp.shift\_table}.
+
+In our orbit $b=b_0l^2$ and $c=Hl^2+Jl+K$. Choose a single
+translation of $l$ for the whole orbit:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item If $J$ is odd, add 16. The increments of $(b,c)$ are
+$(0,16)$ modulo 32.
+\item If $J=2j$ and $H+j$ is even, add 8. The increments are
+$(16,0)$.
+\item Otherwise $J=2j$ and $H+j$ is odd. Add 4. The increments
+are $8 b_0(l+2)$ and $8(H(l+2)+j)$, both 8 or 24 modulo 32.
+\end{itemize}
+Thus every paired sum is at most 72. Each translation permutes
+the sixteen units. Summing and dividing by two gives at most
+576 hits, or $36/64$. The four bounds together give
+$(36+38+38+36)/256=37/64$. Crucially, independent choices of
+offset for different $l$ would invalidate this comparison.
+
+\clearpage
+\paragraph{Sharpness and the smallest template.}
+For $d=2$ take $B'=\alpha_1^2+6\alpha_2^2$,
+$A=\beta_1^2+6\beta_2^2$. Predict $Au+B'v-AB'$.
+This is admissible: $C=2A$, $D=2B'$ and the remaining term is
+homogeneous of bidegree $(2,2)$. Adding sixteen to $A$ changes
+the prediction by $16(u-B')=0$ modulo 32, and similarly for $B'$.
+Group either slope modulo sixteen into the four sets
+\[
+       \{0,4,8,12\},\quad\{6,10\},\quad\{1,15\},\quad\{7,9\}.
+\]
+Each set occurs 16 times among the $8^2$ pairs of coordinates
+modulo eight. Counting the matches on the 64 representatives
+as on page 8, the score is constant within each pair of sets:
+\[
+       \begin{pmatrix}
+       36&36&36&36\\
+       36&36&40&40\\
+       36&40&32&40\\
+       36&40&40&32
+       \end{pmatrix}.
+\]
+The mean is $37$. This attains all four coupled bounds.
+
+No table of dimension one exceeds $9/16$. If either slope
+form has odd coefficient, half the labels give $32/64$ and
+the others at most $40/64$. If both coefficients are even,
+then in either mixed case the slope from the even coordinate
+is divisible by four after halving. The scalar table caps the
+score at $36/64$, and both equal-parity classes already have
+that averaged cap. The basic rule (1) meets this bound.
+Thus two is the least dimension in (S1) for the optimum.
+This is not a claim of minimality among all measurement schemes.
+
+\paragraph{Reading the witness from a matrix.}
+For $Z=xy^{\mathrm T}$ let $r,c$ be its row and column sums,
+$s$ its total, $R_2,C_2$ its second row and second column.
+Take $Q(r)+Q(c)+6Q(R_2)+6Q(C_2)$ and subtract
+\[
+                  s^2+6r_2^2+6c_2^2+36 Z_{22}^2.
+\]
+Expansion gives the prediction above with first coordinates
+$L(x),L(y)$ and second coordinates $x_2,y_2$.
+Only $4N$ scalar readings are needed. As in the realization
+proof, their success approaches $37/64$ exponentially fast.
+\clearpage
+\section{Checks, dependencies and limits}
+\paragraph{Reproducible counts.}
+Run \code{python fifth\_bit.py}. It recomputes the normalized
+row, all $8\cdot32^3$ quadratic-offset cases over the sixteen
+units, the four separate maxima and both constructions.
+In the two-coordinate example the match counts out of $2^{26}$
+in the four parity classes are
+$37748736,39845888,39845888,37748736$.
+These are exact finite-game counts. Separately,
+\code{python fifth\_actual.py} propagates the joint law of the
+sum and the norm on the original input and appends the
+distinguished coordinate. At $N=64$ it gives
+$0.5781249999708962$ (rounded). This is not a proof of the limit.
+
+\paragraph{Formal coverage.}
+\code{Fifth.lean} contains the first finite slope bounds and a
+weaker obstruction. In \code{FifthSharp.lean}:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \code{mixed} and \code{Mixed.mixed\_square} check the
+exceptional slopes and the sixteen-point inequality in the
+odd mixed coefficient case, using the value, first derivatives
+and three quadratic coefficients at a base point.
+\item \code{shift\_table}, \code{pair\_shift} and \code{orbit\_cap}
+give (S8), the uniform translate and the 576 bound for every
+odd initial slope and every quadratic offset.
+\item \code{Witness} checks the four tags, their frequencies,
+the score table and its weighted value, and the expanded
+decoder identity given the row and column identities.
+\end{itemize}
+The reductions to the finite statements, the probability
+arguments and (S2) are written proofs, not end-to-end Lean.
+
+\paragraph{Inputs.}
+See \href{Agreement.pdf}{\emph{The three-quarter threshold}},
+pp.~3--11, in this same folder. Its principal dependencies are
+\href{https://arxiv.org/pdf/1902.11207}{Janzer, Theorem 1.10},
+and \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{OpenAI, Arithmetic tensor geometry, Theorems 5.8 and 8.1}.
+Here we use the resulting cheap second differences only.
+No algorithm from those papers has to be run on each sample.
+
+\paragraph{What remains open here.}
+For six bits and beyond we have not evaluated the limit. The finite
+template characterization concerns bounded odd-frequency
+scores, not arbitrary distributions, unrestricted polynomial
+decoders or growing precision.
+
+\paragraph{Credit.}
+felayerlatos with OpenAI Codex (\code{gpt-6.3-astra}, persistent):
+research, mathematical exploration, writing, code and checks.
+Working paper, not peer reviewed.
+\end{document}

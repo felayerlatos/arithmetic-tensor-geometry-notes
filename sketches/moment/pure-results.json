@@ -1,0 +1,102 @@
+[
+  {
+    "bits": 3,
+    "field_degree": 5,
+    "blocks": 2,
+    "valuation": 0,
+    "measurements": 10,
+    "coordinates": 25,
+    "full_recovery": true,
+    "target": 1,
+    "polynomial": 1,
+    "extra_rows": 1
+  },
+  {
+    "bits": 3,
+    "field_degree": 5,
+    "blocks": 3,
+    "valuation": 1,
+    "measurements": 15,
+    "coordinates": 125,
+    "full_recovery": true,
+    "target": 4,
+    "polynomial": 4,
+    "extra_rows": 1
+  },
+  {
+    "bits": 4,
+    "field_degree": 5,
+    "blocks": 3,
+    "valuation": 0,
+    "measurements": 15,
+    "coordinates": 125,
+    "full_recovery": true,
+    "target": 12,
+    "polynomial": 12,
+    "extra_rows": 8
+  },
+  {
+    "bits": 4,
+    "field_degree": 5,
+    "blocks": 2,
+    "valuation": 1,
+    "measurements": 10,
+    "coordinates": 25,
+    "full_recovery": true,
+    "target": 12,
+    "polynomial": 12,
+    "extra_rows": 8
+  },
+  {
+    "bits": 4,
+    "field_degree": 5,
+    "blocks": 2,
+    "valuation": 3,
+    "measurements": 10,
+    "coordinates": 25,
+    "full_recovery": true,
+    "target": 0,
+    "polynomial": 0,
+    "extra_rows": 8
+  },
+  {
+    "bits": 7,
+    "field_degree": 3,
+    "blocks": 3,
+    "valuation": 2,
+    "measurements": 9,
+    "coordinates": 27,
+    "full_recovery": true,
+    "target": 64
+  },
+  {
+    "bits": 11,
+    "field_degree": 7,
+    "blocks": 2,
+    "valuation": 1,
+    "measurements": 14,
+    "coordinates": 49,
+    "full_recovery": true,
+    "target": 1444
+  },
+  {
+    "bits": 16,
+    "field_degree": 5,
+    "blocks": 2,
+    "valuation": 0,
+    "measurements": 10,
+    "coordinates": 25,
+    "full_recovery": true,
+    "target": 36354
+  },
+  {
+    "bits": 16,
+    "field_degree": 5,
+    "blocks": 2,
+    "valuation": 16,
+    "measurements": 10,
+    "coordinates": 25,
+    "full_recovery": true,
+    "target": 0
+  }
+]

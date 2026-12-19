@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} One bit less \quad / \quad Approximation and communication}
+\fancyhead[R]{\small Research draft \quad 19 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries One bit less}\\[7pt]
+{\large A sharp error tradeoff for one-way quadratic answers}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 19 December 2026}
+\end{center}
+
+\begin{abstract}
+Alice sends a message and Bob must output just the highest bit
+of a fixed quadratic extension of the sum of squares on outer
+products. How much error does saving one classical bit force?
+On independent uniform shares the error is at least $1/6-o(1)$;
+this is attained for a family of extensions within $1+o(1)$ of
+the optimal exact cost. Saving two bits similarly costs $1/4-o(1)$.
+We prove an asymptotically linear tradeoff in alphabet size between these points and zero error.
+The key is to merge four input rows, not two. The lower bound works
+for every extension, but savings are always relative to that
+extension's own exact message length.
+\end{abstract}
+
+\section{The task and the scale}
+Let $m=2^t$, $t\ge3$, $R=\Z/m\Z$, $G=R^{N\times N}$ and
+$Q(Z)=\sum_{i,j} Z_{ij}^2$. A designer fixes a function $q:G\to R$
+with biadditive polar $P(x,y)=q(x+y)-q(x)-q(y)$, agreeing with $Q$
+on every outer product. In particular $q(0)=0$. With
+$g(a)=(-1)^{\lfloor 2a/m\rfloor}$ on standard representatives,
+Bob must return
+\[
+                        g(q(X+Y)).
+\]
+Alice knows $X$, Bob knows $Y$. There is no promise on their sum.
+Use one classical message with at most $K$ possible values; coins
+are allowed. Error is averaged on independent uniform shares
+and the coins, not a worst-case guarantee.
+
+Let $H=\{h:q(x+h)=q(x)\ \text{for every }x\}$, $L=|G/H|$ and
+$B=\log_2 L$. The $L$ possible full answer rows are indexed by
+cosets of $H$. Define $e_q(K)$ as the least average bit error at
+budget $K$. Local computation is free.
+\clearpage
+
+\begin{thm}\label{main}
+Let $N\ge8$ and put $\zeta=(2^{(N-4)/2}-1)^{-1}$.
+For every such $q$ and $1\le K\le L$, writing $\beta=K/L$,
+\begin{align}
+ e_q(K)&\ge (1/3-\zeta/2)(1-\beta), \label{linear}\\
+ e_q(K)&\ge \tfrac12\big(1-\sqrt{\zeta+(1-\zeta)\beta}\big).
+ \label{curve}
+\end{align}
+For each $N,t$ there is a single admissible $q$ such that
+\[
+  e_q(K)\le (1-\beta)/3+1/L\qquad (L/4\le K\le L).       \tag{3}
+\]
+More generally, for $1\le d\le N/4$, one can choose $q$ satisfying
+(3) and $e_q(L/4^j)\le (1-2^{-j})/2$ for $1\le j\le d$.
+These choices have exact cost $B$ at most $8dtN$ bits above
+the minimum exact cost at the same $N,t$.
+\end{thm}
+
+In particular $B$ is also the exact top-bit cost, by (1).
+For fixed $t,d$, the minimum exact cost is
+$N^{\sqrt2+o(1)}$ by the arithmetic comparison and construction
+in the companion \href{../communication/Communication.pdf}{\emph{The price of a quadratic answer}},
+Theorem~1. Thus these choices have asymptotically optimal exact
+cost in relative terms. Only this comparison to the minimum
+uses arithmetic tensor geometry. Here the tradeoff itself
+uses elementary Fourier estimates, counting and minors.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Bits saved from $B$ & All extensions: limiting lower bound
+ & Examples: limiting error\\
+\midrule
+One & $1/6$ & $1/6$\\
+Two & $1/4$ & $1/4$\\
+$2j$ for fixed $j\ge1$ & $(1-2^{-j})/2$ & $(1-2^{-j})/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why not just pair the rows?}
+Two typical distinct rows disagree almost half the time. Merging
+each pair then costs about $1/4$ error for a one-bit saving.
+Merging a specially chosen quartet also costs $1/4$ \emph{within}
+the quartet, but saves three message labels per four rows.
+We need compress only two thirds of the rows to halve the
+message alphabet. The lower bound must allow arbitrary mixtures
+of different group sizes, not just pairs.
+\clearpage
+
+\section{The bit rows are nearly orthogonal}
+Write $f(x)=g(q(x))$. Two full answer rows coincide exactly
+when their difference is in $H$. Since $q(-x)-q(x)$ is additive
+and vanishes on coordinate vectors, $q$ is even and
+$P(x,x)=2q(x)$. On the submodule supported on one matrix row,
+$q=Q$ and $P=2I_N$, since these matrices are outer products.
+
+\begin{lem}\label{separation}
+For $h\notin H$,
+\[
+                    \E_{x\in G} f(x)f(x+h)\le\zeta .          \tag{4}
+\]
+More precisely the absolute correlation is at most $\zeta$,
+except that opposite rows can have correlation $-1$.
+\end{lem}
+\begin{proof}
+Let $D=P(x,h)$ and let $I$ be the image of this linear form.
+If $I=0$, then $2q(h)=0$. Since $h\notin H$, translation by
+$h$ adds precisely $m/2$ to $q$, proving the exceptional case.
+Otherwise $D$ is uniform on $I$, and given $D=a$ the shift of
+$q$ is the constant $\delta_a=q(h)+a$.
+
+We first show that, conditional on $D=a$, the law of $q(x)$
+can be replaced, with error at most $\zeta$ against tests
+bounded by one, by its actual parity followed by uniform higher
+digits. Indeed $x$ is uniform on a coset of $\ker D$, where
+we use $D$ also for the map. Intersect its kernel with the
+one-row submodule. It contains a free direct summand there of
+rank at least $N-1$, by one Smith pivot. On this summand the
+dot product modulo two has rank at least $N-2$, since the
+orthogonal complement has dimension at most one. Hence there
+is a unit minor of size $N-2$ for the dot product.
+
+For any additive character $\chi$ of order $2^s$, $s\ge2$,
+the absolute conditional expectation of $\chi(q(x))$ is at most
+$2^{-(s-1)(N-2)/2}$. To see this, square its absolute value
+and average over increments in the kernel. Averaging over the
+base kills each increment whose polar character is nontrivial.
+The fraction left is the reciprocal size of the image of the
+polar characters, at most $2^{-(s-1)(N-2)}$ by the unit minor
+and the factor two in $P$.
+\clearpage
+
+The replacement keeps characters of orders one and two and
+annihilates the others. Fourier expansion of the test bounds the
+error by
+\[
+ \sum_{s=2}^t 2^{s-1}2^{-(s-1)(N-2)/2}\le\zeta ,
+\]
+since each normalized Fourier coefficient has modulus at most one.
+
+Now test $g(u)g(u+\delta_a)$. Pair $a$ with $a+m/2$ in $I$.
+The two tests are negatives, but their parity laws might differ.
+If $|I|\ge4$, take $w$ with $P(w,h)=m/4$. Translation by $2w$
+couples the two cosets preserving the parity of the answer:
+$q(x+2w)-q(x)=4q(w)+2P(x,w)$. Hence the replaced expectations cancel.
+If $|I|=2$, then $2q(h)=P(h,h)$ is a multiple of $m/2$, so
+$\delta_a$ is even since $t\ge3$. For even $\delta$ the test
+has the same value at $2v$ and $2v+1$. Thus its average under the
+replaced law does not depend on parity. Cancellation holds in
+this case too. This proves (4).
+\end{proof}
+
+\paragraph{The square-root bound.}
+Fix the coins. For a given message, let $w_i$ be the conditional
+probabilities of the $L$ row classes. The sign vector of a row
+is $f_i$ in normalized $L^2$ of Bob's input. By (4),
+\[
+ \Big\|\sum_i w_i f_i\Big\|_2^2
+  \le \zeta+(1-\zeta)\sum_i w_i^2
+  \le \zeta+(1-\zeta)\max_i w_i .
+\]
+Bob's correlation is at most the norm, by Cauchy--Schwarz.
+Averaged over messages, the largest conditional weight has
+mean at most $K/L$: each most likely row contributes at most
+its prior $1/L$ per message. Use concavity of square root, then
+average over coins. This proves (2).
+
+\paragraph{The remaining gap.}
+At $K=L/2$, (2) gives only $(1-1/\sqrt2)/2-o(1)$.
+The missing improvement comes from the integrality of the
+number of incorrect rows within a message.
+
+\clearpage
+\section{A sharp bound for merging rows}
+Fix a nonempty set of $r$ distinct full rows and a common Bob
+reply function. On input $y$ let $k$ be the number of rows on
+which this reply is wrong. Exactly $k(r-k)$ unordered pairs
+disagree there. By (4),
+\[
+             \E_y k(r-k)\ \ge\ \frac{r(r-1)}4(1-\zeta).       \tag{5}
+\]
+We claim $\E k\ge (r-1)c$, where $c=1/3-\zeta/2$.
+For $r=1$ it is immediate. For $2\le r\le4$, integrality gives
+$k(r-k)\le (r-1)k$, so $\E k\ge r(1-\zeta)/4\ge (r-1)c$.
+For $r\ge4$, use
+\[
+ k(r-k)=rk/2+r^2/16-(k-r/4)^2\le rk/2+r^2/16.
+\]
+It follows from (5) that
+\[
+ \E k\ge \frac{r-1}{2}(1-\zeta)-\frac r8
+        =(r-1)c+\frac{r-4}{24}.
+\]
+The two arguments meet at $r=4$. They use no structure beyond
+the upper correlation bound (4).
+
+\paragraph{Splitting a row across messages does not evade the bound.}
+Fix all coins and one message. Let $n_i$ count Alice inputs
+in row class $i$ sending this message. Apply the bound to each
+nonempty set $\{i:n_i\ge j\}$ for positive integer $j$, using
+the same reply. Summing, the contribution to error before
+normalization is at least
+\[
+                  c\left(\sum_i n_i-\max_i n_i\right).
+\]
+Sum over messages; a largest class in any message contributes
+at most $|G|/L$. Divide by $|G|$ and average over coins to prove (1).
+
+In fact, with the same message one may try to recover the
+\emph{entire row}, by selecting a most frequent class. Its
+failure probability is at most $\eps/c$ for a bit protocol of
+error $\eps$. This requires identifying the full answer for all
+possible Bob inputs at once. It is stronger than success on a
+fresh random Bob input. The limiting factor three is sharp for
+row recovery, as the next example shows.
+\clearpage
+
+\section{Four rows from a corner}
+For a $4\times4$ matrix $Z$ set
+$D_{ij}=Z_{ii}Z_{jj}-Z_{ij}Z_{ji}$ and $e=m/2$. Take
+\[
+            q_*(Z)=Q(Z)+2D_{12}+2D_{34}+eD_{13}.
+\]
+All three minors vanish on outer products. Put
+$u=E_{11}-E_{22}$ and $v=E_{33}-E_{44}$, using matrix units.
+Since the first two diagonal squares and twice their product
+form a single square, and likewise for the last two,
+\[
+ q_*(Z+a u+b v)=q_*(Z)+e(aZ_{33}+bZ_{11}+ab).                 \tag{6}
+\]
+Thus $2u,2v$ are periods, and $u,v,u+v$ are not. They give a
+subgroup of order four in the quotient by full periods.
+For any fixed base $Z$ the four translated signs are, up to a
+common sign,
+\[
+               1,\quad A,\quad B',\quad -AB',\qquad
+            A=(-1)^{Z_{33}},\quad B'=(-1)^{Z_{11}} .
+\]
+They have one dissenter. If Alice sends just the coset of this
+subgroup, Bob takes the majority of the four bit answers.
+For each message and each Bob input, conditional on the message,
+the error is $1/4$, since Alice's four classes are equiprobable.
+The probability of failing to recover her entire row is $3/4$.
+
+\paragraph{Intermediate budgets.}
+The $L$ row classes split into disjoint quartets. For $K\ge L/4$,
+compress $b=\lceil(L-K)/3\rceil$ of the quartets and send the
+remaining classes individually. This uses $L-3b\le K$ labels
+and has error $b/L$. In particular saving one bit relative to
+$B$ costs at most $\lceil L/6\rceil/L$.
+
+\paragraph{More corners.}
+Use $d$ disjoint diagonal $4\times4$ blocks with these extensions.
+For any $j\le d$ the first $j$ pairs of shifts generate a group
+of size $4^j$ in the quotient, by (6) and disjointness. The sum
+of the signs over each such group, in absolute value, is the
+product of $j$ absolute four-sign sums, namely $2^j$. Majority
+therefore has error $(1-2^{-j})/2$ with $L/4^j$ labels.
+\clearpage
+
+\section{Keeping the exact cost nearly optimal}
+Use any extension of minimum exact full-answer bit cost on a
+trailing $(N-4d)\times(N-4d)$ square, taking zero on an empty
+square. On all other entries use the norm except for the $d$
+specified corner modifications. Every submatrix of an outer
+product is an outer product, so their sum is admissible. The
+remaining terms are independent of the corner variables and do
+not affect (6).
+
+A minimum-cost extension on the big square restricts to an
+extension on the trailing square by zero padding both shares,
+so the latter minimum costs no more. Send its optimal message
+and the remaining entries of Alice's array, at raw cost
+\[
+                 t\big(N^2-(N-4d)^2\big)\le8dtN .
+\]
+This proves the asserted upper bound for $B$ and finishes
+Theorem~\ref{main}. In taking limits, $L$ diverges even without
+the geometric comparison: on one row the polar is $2I_N$, hence
+$L\ge 2^{(t-1)N}$.
+
+\paragraph{What the result does not say.}
+It does not optimize over extensions \emph{after} fixing the
+absolute budget one bit below the global minimum. The constructed
+extension need not be an exact minimizer. Nor does it give a
+worst-case or interactive tradeoff. In the promise-only task the
+same separation of answer rows need not hold.
+
+\paragraph{A first open interval.}
+Saving three bits gives $\beta=1/8$. The square-root bound gives
+limiting error at least $(1-1/\sqrt8)/2$. With two corners,
+use quartets on one third of the rows and groups of sixteen on
+the rest, up to rounding whole sixteen-row blocks towards more
+compression. This gives error at most $1/3+O(1/L)$.
+Can the gap be closed? A useful obstruction to test is a
+nine-row set whose sum of signs has absolute value close to
+three on most inputs. The second moment alone allows this;
+the actual rows are translates of a single function.
+
+\paragraph{Dependency.}
+The companion \href{../communication/Communication.pdf}{\emph{The price of a quadratic answer}},
+Theorem~10, proves the exact period statement at every width.
+Here (4) suffices at large widths. The arithmetic comparison
+is used only as stated on page 2.
+\clearpage
+\section{Only two group sizes can beat the next line}
+The three-bit question can be reduced further. Put
+$S=\sum_{i\in A} f_i(Y)$ for $r=|A|$ distinct rows. Uniformly in
+the extension, if $r\notin\{9,11\}$ then
+\[
+                 \E|S|\le (r+8)/6+O(r\sqrt{\zeta}).           \tag{7}
+\]
+Indeed $\E S^2\le r+r(r-1)\zeta$ by (4). For $r\ge16$, use
+Cauchy--Schwarz and $\sqrt r\le(r+8)/6$. For $1\le r\le15$,
+the parity of $S$ is that of $r$. Use the following integer
+inequalities, obtained by multiplying the differences of
+$|S|$ from the two adjacent permitted magnitudes indicated:
+\[
+\begin{array}{c|c|c}
+ r &\text{magnitudes}& \text{inequality}\\\hline
+ \text{even}&2,4&6|S|\le S^2+8\\
+ \text{odd},\ r\le7&1,3&4|S|\le S^2+3\\
+ \text{odd},\ r\ge13&3,5&8|S|\le S^2+15
+\end{array}
+\]
+Taking expectations gives (7) in each case. The last two
+ranges end exactly where the resulting affine bounds cease
+to imply the first line's estimate.
+
+Fix all coins. For a given set of Bob reply functions, reassign
+each row class to a single best message. This cannot decrease
+correlation. A group of $r$ rows contributes at most $\E|S|/L$.
+If (7), with error $o(1)$, also holds for the two missing sizes,
+summing would bound total correlation by $(1+8\beta)/6+o(1)$.
+For $1/16\le\beta\le1/4$ this is attained up to rounding by
+mixing the two- and four-bit savings within sixteen-row blocks.
+
+In particular, a fixed improvement over $1/3$ error at three
+saved bits requires, on an unbounded sequence, a family with
+$r=9$ and $\E|S|>17/6$ or $r=11$ and $\E|S|>19/6$, with a fixed
+positive gap. The converse is not asserted: these exceptional
+groups would still have to be packed into an encoder. This is
+a necessary test on actual translates, not on arbitrary sign
+vectors with small pair correlations.
+
+\clearpage
+
+\section{Reproduction and proof boundary}
+\paragraph{Lean.} The standalone file \code{Budget.lean} uses
+Lean 4.33.1 with Mathlib. The finite counting proof takes a
+separation inequality as an explicit hypothesis.
+\begin{itemize}
+\item \code{Budget.ordered\_pairs}, \code{cut\_bound} and
+\code{class\_bound} prove the pair count, the two bounds on
+$k(r-k)$ in expectation, and the estimate for one set of
+distinct rows. The reply is any Boolean function of the
+receiver's input.
+\item \code{layers}, \code{message} and \code{merge} give the
+integer-weight argument, including splitting a row across
+several messages. The last theorem sums over any finite
+alphabet, assuming equal total mass per row.
+\item \code{pure}, \code{translate} and \code{four\_signs}
+verify the minor cancellation, (6) with unchanged terms
+omitted, and the four-sign sum.
+\item \code{small\_sizes} and \code{large\_sizes} check the
+scalar inequalities used for (7), not the input distribution.
+\end{itemize}
+The Fourier estimate (4), its application to the given
+distribution, (2), the subgroups, large-width assertions
+and the asymptotic comparison are written arguments. Neither
+a Python run nor the companion paper is a Lean axiom here.
+
+\paragraph{Independent finite checks.}
+Run \code{python frontier.py}. It tests the four-shift identity
+and majority rule at modulus eight, compares row correlations
+in a diagonal norm model with the analytic bound, and computes
+small message examples by exact integer counts. The
+diagonal model illustrates the estimate but cannot test it
+for all extensions. See \code{frontier.json} for the recorded
+output and the local README for replay commands.
+
+In the example with two corners, fix one sixteen-row coset.
+After removing a common sign, the columns are indexed by the four
+free diagonal parities of Bob's input and have equal weights.
+The script compares all $\binom{16}9=11440$ and
+$\binom{16}{11}=4368$ groups. The largest $\E|S|$ values are
+$11/4$ and $3$ respectively, both below the cutoffs on page 8.
+With just two message labels \emph{within this one coset}, all
+$2^{15}$ splits up to relabelling give a minimum error of $11/32$.
+Thus mixing whole blocks as on page 7 can beat optimizing the
+same two-label subproblem inside every block. This calculation
+does not eliminate other cosets or other extensions.
+
+\paragraph{Credit.}
+felayerlatos with OpenAI Codex (mathematical exploration,
+drafting, implementation and verification). Independent research
+draft; not peer reviewed. No claim of priority.
+\end{document}

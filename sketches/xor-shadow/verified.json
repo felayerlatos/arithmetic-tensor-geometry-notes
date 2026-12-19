@@ -1,0 +1,52 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "Shadow": {
+      "sha256": "df163812e118e0b75ba300c82ae3a5aa081192e64d912215e9a2b35f835b4e76",
+      "bytes": 13309
+    }
+  },
+  "steps": [
+    {
+      "name": "Shadow",
+      "exit": 0,
+      "seconds": 19.438,
+      "messages": []
+    },
+    {
+      "name": "Audit",
+      "exit": 0,
+      "seconds": 14.573,
+      "messages": [
+        "'Shadow.weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.odd_heads' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.all_even4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.restricted_no' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.spare_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.sign_check' depends on axioms: [propext]",
+        "'Shadow.short_fits' depends on axioms: [propext, Quot.sound]",
+        "'Shadow.to_want' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.want_gram' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.uniform_root' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.lift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.spare_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.exact_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.exact_on' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shadow.two_bits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_five' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "replay Shadow",
+      "exit": 0,
+      "seconds": 19.851,
+      "messages": [
+        "replaying Shadow"
+      ]
+    }
+  ],
+  "ok": true
+}

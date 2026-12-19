@@ -1,0 +1,38 @@
+{
+  "rows_10": [
+    0,
+    682,
+    102,
+    572,
+    150,
+    752,
+    90,
+    716,
+    510,
+    852
+  ],
+  "rows_12": [
+    0,
+    2730,
+    1638,
+    828,
+    150,
+    1520,
+    2394,
+    972,
+    1561,
+    127,
+    2773,
+    947
+  ],
+  "defect_monomials": [
+    0,
+    16
+  ],
+  "six_circuits": 448,
+  "ten_orbits": 553,
+  "eleven_orbits": 273,
+  "min_six_circuits": 8,
+  "triple_witnesses": 273,
+  "checked_root_bits": 80
+}

@@ -1,0 +1,55 @@
+{
+  "odd_unit_orbit_maxima": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+  ],
+  "orbit_denominator": 1024,
+  "sharp": "37/64",
+  "full_counts": [
+    37748736,
+    39845888,
+    39845888,
+    37748736
+  ],
+  "denominator_per_class": 67108864,
+  "normalized": [
+    36,
+    36,
+    32,
+    40,
+    36,
+    36,
+    40,
+    40,
+    36,
+    40,
+    40,
+    36,
+    36,
+    40,
+    32,
+    36
+  ],
+  "by_parity": [
+    36,
+    40,
+    40,
+    40
+  ],
+  "affine": "39/64",
+  "preliminary_bound": "19/32",
+  "example_hits": [
+    36864,
+    36864,
+    36864,
+    36864
+  ],
+  "example_denominator_per_class": 65536,
+  "example": "9/16"
+}

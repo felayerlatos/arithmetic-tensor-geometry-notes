@@ -1,0 +1,76 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "Shift": {
+      "sha256": "ddbbbbc7efa814ea759fb6a1ac524782b2f3e73103191e08219e8741e024e591",
+      "bytes": 22844
+    }
+  },
+  "steps": [
+    {
+      "name": "Shift",
+      "exit": 0,
+      "seconds": 16.948,
+      "messages": []
+    },
+    {
+      "name": "Audit",
+      "exit": 0,
+      "seconds": 14.275,
+      "messages": [
+        "'Shift.shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.empty_cols' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.failure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.leading' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.empty_delta' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.insert_delta' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.recover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.invert' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.lift_selection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.onto' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.matching_legs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.grid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.translate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.sub' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.insert_diff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.next' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.invariant_top' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.additive_slot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.increase' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.plus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.times' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.cap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.symbol' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.chain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.polynomial_chain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.four_steps' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.affine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Shift.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_cap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_grid' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "replay Shift",
+      "exit": 0,
+      "seconds": 16.377,
+      "messages": [
+        "replaying Shift"
+      ]
+    }
+  ],
+  "ok": true
+}

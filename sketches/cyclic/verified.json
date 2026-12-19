@@ -1,0 +1,71 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "Carry": {
+      "sha256": "7f959a82bfb1cdc8f836413f5dca40f9cef9f6fa283ecf86f0a40dfba299682e",
+      "bytes": 23748
+    }
+  },
+  "steps": [
+    {
+      "name": "Carry",
+      "exit": 0,
+      "seconds": 16.273,
+      "messages": []
+    },
+    {
+      "name": "Audit",
+      "exit": 0,
+      "seconds": 14.765,
+      "messages": [
+        "'Carry.leg' depends on axioms: [propext, Quot.sound]",
+        "'Carry.digits' depends on axioms: [propext, Quot.sound]",
+        "'Carry.wrap_bound' depends on axioms: [propext, Quot.sound]",
+        "'Carry.single_wrap' depends on axioms: [propext, Quot.sound]",
+        "'Carry.range_y' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.no_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.low_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.upper_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.two_channels' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.off' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.off_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.freq_add' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.freq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.extend' depends on axioms: [propext, Quot.sound]",
+        "'Carry.word_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.separated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.decoder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.relative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.switches' depends on axioms: [propext]",
+        "'Carry.half_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.half_reach' depends on axioms: [propext, Quot.sound]",
+        "'Carry.half_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.slope' depends on axioms: [propext, Quot.sound]",
+        "'Carry.box_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.wide_axis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.seven' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Carry.two_differences' depends on axioms: [propext]",
+        "'Carry.remove_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_nine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_half' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_box_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "replay Carry",
+      "exit": 0,
+      "seconds": 16.829,
+      "messages": [
+        "replaying Carry"
+      ]
+    }
+  ],
+  "ok": true
+}

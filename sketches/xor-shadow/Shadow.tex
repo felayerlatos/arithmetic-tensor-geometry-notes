@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sos}{\operatorname{Sq}}
+\newcommand{\bfm}{\operatorname{Pr}}
+\newcommand{\tr}{^{\mathrm T}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\lgm}{\log_2}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Composition \quad / \quad Lifting an XOR prescription}
+\fancyhead[R]{\small Research draft \quad 18 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\Nm}{Q}
+\newcommand{\Sp}{\operatorname{sp}}
+\newcommand{\wtf}{\operatorname{wt}}
+\newcommand{\one}{\mathrm{1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Five spare squares for a prescribed XOR parity}\\[7pt]
+{\large A three-bit obstruction and a finite classification on sixteen labels}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 18 December 2026}
+\end{center}
+
+\begin{abstract}
+Prescribe sixteen output parities in a bilinear sum-of-squares formula
+by binary convolution on four-bit labels. Allow arbitrary integer lifts
+of all coefficients and any extra bilinear forms. On the first twelve
+labels per side, no extra square is needed modulo four, but precisely
+five are needed modulo every power of two starting with eight. The
+same lower bound applies to arbitrary label sets of sizes at least ten
+and eleven. We also give a finite, certificate-based classification for
+all pairs of subsets at modulus eight, distinguishing zero, exactly
+four, and at least five extra squares. The prescription is essential:
+this is not a lower bound for unrestricted formulas.
+\end{abstract}
+
+\section{The question}
+
+Identify $V=\FF^4$ with $\{0,\ldots,15\}$ by binary expansion, and
+write $\oplus$ for addition in $V$. For nonempty $A,B\subseteq V$
+let $x,y$ have coordinates in $A,B$ and put
+\[
+ Q(x)=\sum_i x_i^2,\qquad f_g(x,y)=
+       \sum_{i\in A,j\in B,\ i\oplus j=g}x_i y_j .
+\]
+Define $\Sp_d(A,B)$ as the least $k\ge0$ for which integral bilinear
+forms $C_g,T_l$ satisfy
+\[
+ C_g\equiv f_g\pmod2,\qquad
+ \sum_{g\in V} C_g^2+\sum_{l=1}^k T_l^2\equiv Q(x)Q(y)\pmod d .       \tag{1}
+\]
+Set the value to infinity if necessary. There is \emph{no} prescription
+on $T_l$, and no sparsity or sign convention on $C_g$. Congruences
+can be taken coefficientwise or on all inputs: evaluate a quadratic
+block on single basis vectors and sums of two, then subtract. Iterate
+across the blocks. This observation does not divide by two.
+
+\clearpage
+Write $[m]=\{0,\ldots,m-1\}$.
+\begin{thm}\label{five}
+For $10\le m\le12$, $11\le n\le12$ and $a\ge3$,
+\[
+     \Sp_4([m],[n])=0,\qquad \Sp_{2^a}([m],[n])=5 .
+\]
+For every multiple of eight the lower bound five holds, even for
+arbitrary $A,B$ with $|A|\ge10$, $|B|\ge11$, in either order.
+\end{thm}
+
+\paragraph{Relation to a signed formula.}
+Zhang and Zhu \cite{zz}, Section 3, give an explicit signed identity
+with seventeen positive squares and one negative square for $(12,12)$.
+Their field separation motivates the construction here. Our upper
+bound uses the same type of split defect and an explicit signing
+obtained from binary rectangle equations. A signed formula over a
+field says nothing by itself about the minimal number of extra
+\emph{positive} squares in (1). We do not infer any real or complex
+lower bound from a modular test.
+
+\section{A four-input obstruction}
+
+First take the indicated initial segments. Use zero-one vectors with
+the following supports, padding by zeros as needed:
+\[
+\begin{array}{c|l}
+ x & 1,2,4,6,8,9\\
+ u & 1,2,5,6\\
+ v & 4,6,8,10\\
+ w & 0,2,4,6
+\end{array}
+\]
+Each of $f(x,u),f(x,v),f(x,w)$ has every coordinate odd.
+This is a short XOR check: take the symmetric difference of the
+translates of the six-set by each indicated four-set.
+The same holds at $u+v+w$ by bilinearity, with the sum taken over
+the integers. Sixteen odd squares sum to zero modulo eight.
+
+Suppose at most four extra squares suffice. Pad by zero forms to
+exactly four. The first three right sides $6\cdot4$ vanish modulo eight.
+A sum of four squares divisible by eight has all four entries even:
+their number of odd entries is zero or four modulo four, and four
+odd squares give four modulo eight. Thus the four tail entries are
+even at each of the first three points. The squared norm is additive
+modulo eight on even vectors. At the fourth point the full left side
+is therefore zero, but $Q(u+v+w)=22$ and $6\cdot22=4\bmod8$.
+
+\clearpage
+\section{An upper bound that lifts indefinitely}
+Take both sides of size twelve. Sign every term $x_i y_j$ in its
+original output by $(-1)^{b_{ij}}$, where bit $j$ of the following
+row mask is $b_{ij}$, least significant bit first:
+\[
+ 0,\ 2730,\ 1638,\ 828,\ 150,\ 1520,\ 2394,\ 972,\
+ 1561,\ 127,\ 2773,\ 947 .
+\]
+Write these sixteen outputs as $C_g$ and put
+$U=\sum_{4\le i<8}x_i y_i$, $W=\sum_{8\le i<12}x_i y_i$.
+Then over the integers
+\[
+             \sum_g C_g^2=Q(x)Q(y)-4UW .                     \tag{2}
+\]
+Here is a way to generate and check the list. A cross monomial
+$x_i x_k y_j y_l$ with $i<k,\ j<l$ can occur only if
+$i\oplus k=j\oplus l$. Its coefficient is twice the sum of the
+two diagonal sign products. Require their signs to be opposite,
+except for $i=j\in[4,8)$ and $k=l\in[8,12)$, where both are negative.
+These are linear constraints on the sign bits. Diagonal squares already
+have the required coefficient, and there are no other terms.
+Equation (2) proves the modulus-four assertion.
+
+For the five additional outputs use
+\[
+                 U+W,\ U-W,\ U-W,\ 2(U-W),\ t(U-W).
+\]
+After adding their squares to (2) the defect is exactly
+$(t^2+7)(U-W)^2$. Choose $t=1$ modulo the first three bits.
+If $t^2+7=2^a h$ with $t$ odd and $a\ge3$, replace $t$ by
+$t+2^{a-1}h$. The new square plus seven is divisible by $2^{a+1}$,
+since $1+t$ is even and $2a-2\ge a+1$. Restriction by zero padding
+gives all the upper bounds in Theorem~\ref{five}.
+
+\paragraph{Sharpness in the smaller side.}
+With both sides $[10]$, row masks
+\[0,682,102,572,150,752,90,716,510,852\]
+cancel every rectangle.
+There is an exact integral identity with the sixteen prescribed heads
+and no tail. Thus the second width in the arbitrary-label lower bound
+cannot simply be lowered from eleven to ten.
+
+\clearpage
+\section{Arbitrary labels: an argument without a search}
+We give a direct proof of the remaining lower bound in
+Theorem~\ref{five}. By restriction take $|A|=10$, $|B|=11$.
+
+\paragraph{The six-set.}
+Among the $120$ triples of $A$ at least eight have the same XOR.
+Two distinct triples in this family meet in at most one point.
+If every pair intersects and there is a common point, there are at
+most four triples. Otherwise each point lies in at most three triples,
+by intersecting a triple missing it. Fixing a triple now bounds the
+family by $1+3\cdot2=7$. Thus two disjoint triples have equal XOR.
+Their union $X$ has size six and XOR zero.
+
+Any such six-set has no nonempty proper even subset of XOR zero:
+size two is impossible and size four would leave size two. Thus any
+five form an affine basis, and the last point is forced.
+A common invertible linear change of labels and independent translations
+of the two sets only relabel the outputs. We may therefore take $X$ to
+have indicator
+\[
+ q(z)=z_1z_3+z_2z_4,\qquad
+ z\longleftrightarrow z_1+2z_2+4z_3+8z_4 .
+\]
+Indeed its support is $\{5,7,10,11,13,14\}$.
+Set $x=\one_X$. Write $\langle-,-\rangle$ for the binary dot product.
+The binary words $y$ supported on $B$ with all sixteen outputs odd
+are exactly those satisfying
+\[
+ \sum y_z=0,\qquad \sum y_z z=0,\qquad \sum y_z q(z)=1.       \tag{3}
+\]
+This follows by expanding $\sum_z y_z q(g+z)$ as a function of $g$;
+the polar of $q$ is nonsingular.
+
+\paragraph{The six tests.}
+Let $H$ be the binary span of $1$, the four coordinate functions
+and $q$ on $V$. Its restriction $H_B$ has dimension six. Indeed every
+nonconstant affine function has weight eight, and $q$ plus an affine
+function is a translate of $q$ or its complement. Hence every nonzero
+word has weight at least six. Also $H$ is self-orthogonal:
+products of the generators have even weight (use $q^2=q$ as a
+binary function). The solution space to (3) is an affine five-space
+with direction $K=H_B^\perp$.
+
+\clearpage
+\paragraph{Finding the three test words.}
+On even words put $e(y)=\wtf(y)/2\bmod2$. Its polar is the binary
+dot product. We seek three solutions of (3) with $e=0$ whose binary
+sum has $e=1$. This is enough: on their integer sum the norm modulo
+four equals the weight of the binary sum modulo four. The four-input
+obstruction in Section 2 then applies unchanged, since the individual
+weights are multiples of four.
+
+Write $D=V\setminus B$ and let $M$ be the six-by-sixteen test matrix.
+If $M_D$ has column rank five, then
+$M_B M_B\tr=M_D M_D\tr$ has rank five as well: $M_D\tr$ is
+surjective and $M_D$ injective. Hence $H_B\cap H_B^\perp$ has
+dimension one, so the dot product on $K$ has rank four.
+In this case the zero set of $e$ on (3) is nonempty and is not
+closed under triple sum. Indeed the nonzero polar rules out a constant
+function. If the zero set were closed, choosing a zero as origin would
+make the set a subspace. The function would be invariant under
+translation by every zero, since it is zero on this subspace and one
+outside. Thus the zeros would lie in the radical, of dimension one.
+But the indicator of being nonzero on a quotient of dimension at
+least three is not quadratic: on a three-dimensional section its
+third difference is the sum of seven ones. This is a contradiction.
+
+If the column rank is smaller, a nonempty even subset of $D$ sums
+to zero in all six tests. It must be an affine plane and the last
+test says its direction is isotropic for the polar form of $q$.
+Translate it to the origin. In a symplectic basis take it as the
+first coordinate pair and the remaining point as the third basis
+vector. To see this, choose the first plane vector pairing to one
+with that point and the second in its orthogonal; complete in the
+orthogonal complement of the resulting hyperbolic pair.
+The change to $q$ is at most affine and does not change (3).
+Now $D=\{0,1,2,3,4\}$ and the supports
+\[
+ \{5,6,12,15\},\quad\{5,7,8,10\},\quad\{5,7,12,14\}
+\]
+satisfy (3). Each has weight four; their symmetric difference has
+weight six. This proves Theorem~\ref{five}.
+
+\clearpage
+\section{Classification up to four spare squares}
+Encode a subset of $V$ by the hexadecimal mask $\sum_{i\in A}2^i$.
+Write $(A,B)\preceq(A',B')$ for containment up to an invertible
+\emph{common} binary linear change of labels, independent translations
+and possible interchange of sides. Feasibility is downward closed.
+Use the following template families:
+\[
+\begin{array}{c|l}
+ S & (\mathrm{1ff},\mathrm{ffff}),\,(\mathrm{33f},\mathrm{ffff}),
+       \,(\mathrm{3ff},\mathrm{3ff})\\
+ F & (\mathrm{35f},\mathrm{53f}),\,(\mathrm{35f},\mathrm{56f})\\
+ E & (\mathrm{356},\mathrm{563}),\,(\mathrm{356},\mathrm{537})\\
+ P & (\mathrm{356},\mathrm{577}),\,(\mathrm{356},\mathrm{153f}),
+       \,(\mathrm{357},\mathrm{576}),\,(\mathrm{357},\mathrm{5f3}),\\
+   & (\mathrm{357},\mathrm{675}),\,(\mathrm{357},\mathrm{67a}),
+       \,(\mathrm{357},\mathrm{16d8})
+\end{array}
+\]
+Let $\downarrow$ denote downward closure and $\uparrow$ upward closure.
+
+\begin{thm}[Finite, computer-assisted]\label{class}
+The following alternatives exhaust all ordered pairs of nonempty sets:
+\[
+\begin{array}{lll}
+ \Sp_8=0   &\text{on }\downarrow S&2\,634\,642\,072\\
+ \Sp_8=4   &\text{on }(\downarrow F)\setminus(\downarrow S)&15\,407\,616\\
+ \Sp_8\ge5 &\text{on }\uparrow P&1\,644\,786\,537 .
+\end{array}
+\]
+The first family admits integral signings. Lower bounds persist for
+every multiple of eight. The middle family's upper bound is asserted
+here only modulo eight. The last family is not claimed to have
+constant optimum.
+\end{thm}
+
+\subsection*{Why one, two or three never help}
+Write $z_{ij}=x_i y_j$. The unsigned heads give $Q(x)Q(y)+4R$,
+where $R$ sums $x_i x_k y_j y_l$ over collision rectangles
+$i<k,\ j<l,\ i\oplus k=j\oplus l$.
+Changing a head to $f_g+2d_g$ changes its square by a multiple of four.
+Thus at most three tails must be even on every input. In the coefficient
+of a collision rectangle, the two diagonal inner products must sum
+to zero modulo four. Each is its two head signs multiplied, modulo four:
+indeed the two cells have the same head label, and every other entry
+in each is even. Thus the two sign products must be opposite. This
+forces exactly the signing equations of Section 3 without exceptions.
+Conversely such signs work over the integers.
+
+\clearpage
+\subsection*{What four tails can do}
+With four tails their parities must be identical on every input:
+their number of odd entries is zero modulo four. Write them as
+$v+2w_l$ with a common bilinear $v$, and put $w=\sum_l w_l$.
+After subtracting the target, dividing by four and reducing modulo
+two, (1) becomes the binary polynomial identity
+\[
+ R=\sum_g (f_g d_g+d_g^2) + v^2+vw+w^2 .                    \tag{4}
+\]
+Conversely lift the coefficients arbitrarily and use $v+2w,v,v,v$.
+So this is an equivalence, not just a test on binary input values.
+The two possibilities in $F$ have explicit coefficient masks in
+\code{classify.py}; the checker expands their integer squares directly.
+
+\paragraph{A linear obstruction.}
+At every binary pair $(x,y)$ such that $f_g(x,y)=1$ for all $g$ and
+$8\mid\wtf(x)\wtf(y)$, the head squares already sum to zero modulo
+eight. The tail contribution in (4) must vanish. As
+$v^2+vw+w^2$ is anisotropic over $\FF$, both $v,w$ vanish there.
+Call $U$ the space of binary bilinear forms cut out by these linear
+tests. Relax the last three terms in (4) to the full span of
+$ab$ with $a,b\in U$. For the head contributions use the span of
+$f_g z_{ij}+z_{ij}^2$ over all cells and heads; squaring is binary
+linear. Compute in the space of \emph{formal} bidegree $(2,2)$
+polynomials, indexing monomials by sorted row and column pairs.
+For six of the seven obstructions the dimension increases on adjoining
+$R$, ruling out even this relaxation:
+\[
+\begin{array}{c|rrr}
+(A,B)\text{ masks} &\dim U & \text{span} & \text{with } R\\\hline
+\mathrm{356:577}&36&680&681\\
+\mathrm{357:576}&35&688&689\\
+\mathrm{357:5f3}&37&837&838\\
+\mathrm{357:675}&31&652&653\\
+\mathrm{357:67a}&35&685&686\\
+\mathrm{357:16d8}&37&700&701
+\end{array}
+\]
+No assumption is made that a signing describes the four-tail case.
+In particular, solving just the signing equations would not justify
+these six lower bounds.
+
+\clearpage
+\paragraph{A rank-four obstruction for the remaining pair.}
+For $\mathrm{356:153f}$ take $x$ to be the indicator of the entire
+six-set. Use the four second inputs with masks
+$\mathrm{33},\mathrm{505},\mathrm{1111},\mathrm{111e}$.
+Each has zero binary convolution with $x$. Thus every head is even,
+so after division by four the head sum of squares modulo two has
+zero polar on their span. Concretely the cross contribution of even
+vectors is divisible by eight. The tail contribution after division
+has polar $v\otimes w+w\otimes v$, of rank at most two in the second
+input. But the target has polar the ordinary dot product modulo two:
+the cross coefficient is $2\cdot6/4=3$ times the dot product.
+The Gram matrix of the four words is a direct sum of two binary
+hyperbolic pairs. This contradiction proves the last exclusion.
+
+\paragraph{Finite coverage certificate.}
+The script checks the integer signings on $S$ and inconsistency
+of the binary signing system on $E$. Together with (4) and the tests
+above, it remains to check two complementary pairs of sets:
+\[
+ (\downarrow S,\uparrow E),\qquad
+ (\downarrow S\ \cup\ \downarrow F,\uparrow P).
+\]
+There are $4335$ translation classes of nonempty masks. The checker
+builds, for each class, the sets of all smaller and larger classes by
+single label deletion and addition. For each template it closes the
+pair under the twelve simultaneous elementary binary transvections
+and includes the swapped pair. These generate the required linear
+changes. The resulting unions of rectangles of classes are checked
+for both disjointness and coverage, row by row as bit sets. Weight
+each class by its actual orbit size to get the displayed counts,
+summing to $65535^2$. No search heuristic enters the certificate.
+
+\section{Reproduction and scope}
+\code{Shadow.lean} proves the initial-segment theorem including both
+directions for every indicated power of two. The uniform arbitrary-label
+argument and the finite classification are respectively a paper proof
+and a separate computer-assisted proof, not formalized there.
+\code{xor\_sets.py} regenerates the signs and independently checks
+the arbitrary-label witnesses up to translation and circuit normalization.
+\code{classify.py} verifies Theorem~\ref{class}. Research, writing and
+verification by felayerlatos with OpenAI Codex (\code{gpt-6.3-astra},
+persistent). This is a draft, not a claim of priority or peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{zz} C. Zhang and H. Zhu,
+\href{https://arxiv.org/abs/2605.00590v2}{\emph{The Hurwitz sum-of-squares
+problem depends on the base field}}, arXiv:2605.00590v2, Section 3 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

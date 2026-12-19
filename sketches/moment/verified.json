@@ -1,0 +1,127 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "Moment": {
+      "sha256": "dde434ee332f6d93c90de3ee29c480440d288d48f28972ed9bb978e0f3dfa648",
+      "bytes": 30227
+    },
+    "Window": {
+      "sha256": "a011f9631c5ab07b1a2ad409367ef0843f5d72916e1e8e967de008a22c921869",
+      "bytes": 40972
+    }
+  },
+  "steps": [
+    {
+      "name": "Moment",
+      "exit": 0,
+      "seconds": 16.815,
+      "messages": []
+    },
+    {
+      "name": "Window",
+      "exit": 0,
+      "seconds": 18.688,
+      "messages": []
+    },
+    {
+      "name": "Audit",
+      "exit": 0,
+      "seconds": 14.875,
+      "messages": [
+        "'Digit.newton' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.coefficient_law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.free_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.parts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.extract' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.eight_bits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.two_variables' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.pair_cut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.pair_law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.pair_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.jet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.extract_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.seven_bits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.bilinear_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Digit.wires' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.sample_term' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.exact_sample' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.detect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.eval_plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.jet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.evaluate_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.coefficient_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.common_form' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.axis_sq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.axis_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.bilinear_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.other_axis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.before_scale' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.halve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.projection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.inner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.divide' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.price_input' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.points' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.tangent_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.odd_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.packet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.lines' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.coordinate_norm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.selector' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.combine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.thin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.copies' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.power_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.smallest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.cancel_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.odd_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.origin_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.thick_base' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.modulus27' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.five_digits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Window.exact_loss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_ring' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_loss' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "replay Moment",
+      "exit": 0,
+      "seconds": 16.767,
+      "messages": [
+        "replaying Moment"
+      ]
+    },
+    {
+      "name": "replay Window",
+      "exit": 0,
+      "seconds": 16.431,
+      "messages": [
+        "replaying Window"
+      ]
+    }
+  ],
+  "ok": true
+}

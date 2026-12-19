@@ -1,0 +1,49 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "Budget": {
+      "sha256": "292de6a4726b811ed0ea3bc21bad8a6cf4ca6c024c46197777d615c0bf34ccc6",
+      "bytes": 9264
+    }
+  },
+  "steps": [
+    {
+      "name": "Budget",
+      "exit": 0,
+      "seconds": 15.454,
+      "messages": []
+    },
+    {
+      "name": "Audit",
+      "exit": 0,
+      "seconds": 14.344,
+      "messages": [
+        "'Budget.err_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Budget.count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Budget.ordered_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Budget.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Budget.class_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Budget.layers' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Budget.message' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Budget.translate' depends on axioms: [propext, Quot.sound]",
+        "'Budget.pure' depends on axioms: [propext]",
+        "'Budget.four_signs' depends on axioms: [propext]",
+        "'Budget.merge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Budget.small_sizes' depends on axioms: [propext]",
+        "'Budget.large_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_merge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_corner' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "name": "replay Budget",
+      "exit": 0,
+      "seconds": 17.352,
+      "messages": [
+        "replaying Budget"
+      ]
+    }
+  ],
+  "ok": true
+}

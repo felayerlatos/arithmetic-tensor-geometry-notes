@@ -1,0 +1,229 @@
+[
+  {
+    "prime": 2,
+    "digits": 3,
+    "n": 5,
+    "k": 2,
+    "valuations": [
+      0,
+      0
+    ],
+    "coordinates": 25,
+    "rows": 10,
+    "norm_factor": 7,
+    "gram": 4,
+    "target": 4,
+    "full_recovery": true,
+    "polynomial": 4,
+    "extra": 1,
+    "degree": 22
+  },
+  {
+    "prime": 2,
+    "digits": 3,
+    "n": 3,
+    "k": 3,
+    "valuations": [
+      0,
+      1,
+      0
+    ],
+    "coordinates": 27,
+    "rows": 9,
+    "norm_factor": 0,
+    "gram": 0,
+    "target": 4,
+    "full_recovery": true,
+    "polynomial": 4,
+    "extra": 1,
+    "degree": 14
+  },
+  {
+    "prime": 2,
+    "digits": 4,
+    "n": 4,
+    "k": 3,
+    "valuations": [
+      0,
+      0,
+      0
+    ],
+    "coordinates": 64,
+    "rows": 12,
+    "norm_factor": 5,
+    "gram": 2,
+    "target": 2,
+    "full_recovery": true,
+    "polynomial": 2,
+    "extra": 4,
+    "degree": 34
+  },
+  {
+    "prime": 2,
+    "digits": 4,
+    "n": 4,
+    "k": 2,
+    "valuations": [
+      1,
+      0
+    ],
+    "coordinates": 16,
+    "rows": 8,
+    "norm_factor": 0,
+    "gram": 0,
+    "target": 12,
+    "full_recovery": true,
+    "polynomial": 12,
+    "extra": 4,
+    "degree": 34
+  },
+  {
+    "prime": 2,
+    "digits": 4,
+    "n": 3,
+    "k": 2,
+    "valuations": [
+      2,
+      2
+    ],
+    "coordinates": 9,
+    "rows": 6,
+    "norm_factor": 0,
+    "gram": 0,
+    "target": 0,
+    "full_recovery": true,
+    "polynomial": 0,
+    "extra": 4,
+    "degree": 26
+  },
+  {
+    "prime": 2,
+    "digits": 7,
+    "n": 4,
+    "k": 3,
+    "valuations": [
+      1,
+      0,
+      1
+    ],
+    "coordinates": 64,
+    "rows": 12,
+    "norm_factor": 0,
+    "gram": 0,
+    "target": 0,
+    "full_recovery": true
+  },
+  {
+    "prime": 3,
+    "digits": 1,
+    "n": 3,
+    "k": 3,
+    "valuations": [
+      0,
+      0,
+      0
+    ],
+    "coordinates": 27,
+    "rows": 9,
+    "norm_factor": 2,
+    "gram": 2,
+    "target": 2,
+    "full_recovery": true,
+    "polynomial": 2,
+    "extra": 0,
+    "degree": 14
+  },
+  {
+    "prime": 3,
+    "digits": 2,
+    "n": 3,
+    "k": 2,
+    "valuations": [
+      0,
+      0
+    ],
+    "coordinates": 9,
+    "rows": 6,
+    "norm_factor": 2,
+    "gram": 1,
+    "target": 7,
+    "full_recovery": true,
+    "polynomial": 7,
+    "extra": 0,
+    "degree": 20
+  },
+  {
+    "prime": 3,
+    "digits": 2,
+    "n": 3,
+    "k": 2,
+    "valuations": [
+      1,
+      0
+    ],
+    "coordinates": 9,
+    "rows": 6,
+    "norm_factor": 0,
+    "gram": 0,
+    "target": 0,
+    "full_recovery": true,
+    "polynomial": 0,
+    "extra": 0,
+    "degree": 20
+  },
+  {
+    "prime": 5,
+    "digits": 2,
+    "n": 2,
+    "k": 4,
+    "valuations": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "coordinates": 16,
+    "rows": 8,
+    "norm_factor": 22,
+    "gram": 13,
+    "target": 22,
+    "full_recovery": true,
+    "polynomial": 22,
+    "extra": 0,
+    "degree": 42
+  },
+  {
+    "prime": 7,
+    "digits": 5,
+    "n": 2,
+    "k": 3,
+    "valuations": [
+      0,
+      1,
+      0
+    ],
+    "coordinates": 8,
+    "rows": 6,
+    "norm_factor": 3577,
+    "gram": 0,
+    "target": 3577,
+    "full_recovery": true
+  },
+  {
+    "prime": 5,
+    "digits": 7,
+    "n": 2,
+    "k": 3,
+    "valuations": [
+      0,
+      0,
+      0
+    ],
+    "coordinates": 8,
+    "rows": 6,
+    "norm_factor": 65709,
+    "gram": 17624,
+    "target": 20659,
+    "full_recovery": true
+  }
+]

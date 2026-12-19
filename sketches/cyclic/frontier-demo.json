@@ -1,0 +1,32 @@
+{
+  "measurements": 68,
+  "entries": 289,
+  "cases": [
+    {
+      "case": "unit",
+      "norm_mod_32": 23,
+      "decoded_mod_16": 7
+    },
+    {
+      "case": "primitive_even_norm",
+      "norm_mod_32": 12,
+      "decoded_mod_16": 12
+    },
+    {
+      "case": "one_digit",
+      "norm_mod_32": 12,
+      "decoded_mod_16": 12
+    },
+    {
+      "case": "hidden",
+      "norm_mod_32": 16,
+      "decoded_mod_16": 0
+    },
+    {
+      "case": "zero",
+      "norm_mod_32": 0,
+      "decoded_mod_16": 0
+    }
+  ],
+  "weight_two_obstruction_mod_32": "0x16431"
+}

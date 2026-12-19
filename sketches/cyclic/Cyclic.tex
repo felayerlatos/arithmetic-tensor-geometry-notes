@@ -1,0 +1,881 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sos}{\operatorname{Sq}}
+\newcommand{\bfm}{\operatorname{Pr}}
+\newcommand{\tr}{^{\mathrm T}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\lgm}{\log_2}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Sketches \quad / \quad Cyclic packets}
+\fancyhead[R]{\small Research draft \quad 18 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\FF}{\mathbb F_2}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\nm}{\operatorname{Nm}}
+\newcommand{\cy}{\mathcal C}
+\newcommand{\st}{\mathcal S}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Half the shifts}\\[6pt]
+{\large Cyclic packets for polynomial sketches}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 18 December 2026}
+\end{center}
+\begin{abstract}
+We ask for the sum of squares of a pure array over the integers
+modulo $2^t$. The measurements are linear on the array and come in
+whole channels: products of Frobenius conjugates and additional
+one-axis projections. The decoder is an arbitrary polynomial.
+For matrices of side $n$, consecutive shifts cost $n,2n,3n,4n$
+scalar readings respectively at the first four bits for large $n$, but
+$n^2/2+O(n)$ from the fifth bit on. For $k$ fixed factors the
+corresponding high-precision fraction is $2^{1-k}$. We give a
+quadratic construction by switching conjugates in a trace identity.
+The lower bound uses the binary mass of two surviving exponents,
+not a bound on the degree of the original decoder. Even without
+consecutiveness this measurement model cannot attain the exponent
+of unrestricted designed rows.
+\end{abstract}
+
+\section{Why the decoder matters}
+On a matrix $z=xy^\mathrm{T}$ we want
+\[
+                Q(z)=\sum_{i,j} z_{ij}^2=Q(x)Q(y).
+\]
+Neither $x$ nor $y$ is supplied. The encoder must be linear on
+\emph{all} matrices. A single polynomial of its readings must be
+correct on the promised inputs, including the even ones; nothing
+is required elsewhere. There are no bounds on degree or number of monomials.
+
+Two cyclic products suffice to recover the whole matrix if we can
+read a valuation and divide. With the row and column sums added
+the same data give a polynomial for $Q$ through four bits. We show
+that not even one more bit can be obtained by \emph{any} polynomial
+of those readings, for $n\ge9$. The obstruction persists with
+many more channels. A second question is therefore equally natural:
+how many cyclic products would actually be enough?
+
+\clearpage
+\section{Model and results}
+Fix $k\ge2$, let $R=\Z/2^t$, $S/R$ the unramified extension of
+degree $n$ and $\sigma$ its Frobenius. Use any fixed basis on each
+axis to identify $x_i\in R^n$ with $\alpha_i\in S$. The input
+is $z=\bigotimes_{i=1}^k x_i$. We again want $Q(z)=\prod_i Q(x_i)$.
+Let $G=\Z/n$. Choose a set $\cy\subseteq G^{k-1}$ and measure the
+$n$ coordinates of each
+\[
+           A_d=\alpha_k\prod_{i<k}\sigma^{d_i}(\alpha_i),
+                                  \qquad d\in\cy .
+\]
+A second type of packet is a whole projection:
+$l(x_i)\bigotimes_{j\ne i}x_j$ for any linear form $l$ on axis
+$i$. Take $s_i$ of these on that axis and put $s=\sum_i s_i$.
+Both are linear measurements of the array since their formulas
+are multilinear in its factors. We charge
+\[
+                     m=n|\cy|+n^{k-1}s .                     \tag{1}
+\]
+All bases, forms and higher digits are design choices. Linear
+postprocessing is free but cannot discount the packet cost (1).
+
+Write $M_k$ for the minimum and $B_k$ for the minimum when $\cy$
+is a product of consecutive cyclic intervals (or empty).
+The quantities depend on $n,t$. The latter is called the box model.
+In the following $n$ grows, $k$ is fixed.
+
+\begin{thm}\label{high}
+For $t\ge k+3$ and $b=\lfloor n/2\rfloor-k-2>0$,
+\[
+ n b^{k-1}\le B_k\le n(\lfloor n/2\rfloor+1)^{k-1}
+                               +4k n^{k-1}.
+\]
+Thus $B_k=2^{1-k}n^k+O_k(n^{k-1})$.
+Even for arbitrary sets of shifts,
+$M_k=\Omega_k(n^{k-1+1/k})$. With bounded $s$ it takes
+$\Omega_k(n^k)$ readings in that model too.
+\end{thm}
+
+The upper bound uses a quadratic decoder at \emph{every}
+precision. The exponent for designed rows without the packet
+restriction is at most $\sqrt{k}$ by integral crossing
+\cite{dyadic,euclidean}; $\sqrt{k}< k-1+1/k$ for $k\ge2$.
+This separates the architectures, not the underlying tasks.
+
+\clearpage
+\begin{thm}\label{low}
+For sufficiently large $n$, at lower precisions the costs are as
+follows:
+\[
+\begin{array}{c|c|c}
+ & M_k & B_k\\\hline
+ k=2,\ 1\le t\le4 & tn & tn\\
+ k\ge3,\ t=1,2 & kn & 2^{k-1}n\\
+ k\ge3,\ 3\le t\le k+2 &
+    (t-2)n^{k-1}+O_k(n)&(t-2)n^{k-1}+O_k(n)
+\end{array}
+\]
+In the last line the leading term is a lower bound; the additive
+upper errors are at most $kn$ and $2^{k-1}n$ respectively.
+\end{thm}
+
+\begin{thm}\label{finite}
+For two axes, from five bits on, a consecutive packet of $c$
+channels and $s$ projections requires
+\[
+                       c+s\ \ge\ n/2-2\qquad(n\ge5).
+\]
+With just the coordinate sums as the two side forms, the stronger
+bound $c+2\ge n/2$ holds. In particular $d=0,1$ together with
+the row and column sums work through four bits but fail from five
+bits on for all $n\ge9$.
+\end{thm}
+
+\paragraph{Organization.}
+We first build the half-box construction. Then we restrict the
+input to the kernels of the side forms, keeping track of the
+extra shifts that this restriction creates. Each required
+weight-two exponent must survive a bounded number of binary
+carries. Counting endpoint positions handles arbitrary sets of
+shifts. Controlling their numerical mass gives the sharp leading
+constant for boxes. Finally we prove the low-precision claims
+and give finite examples and verification boundaries.
+
+\paragraph{Scope.}
+These are counts of \emph{whole packets}, with no free margins,
+not lower bounds for arbitrary subsets of scalar rows or for
+arbitrary factorizations of a fixed answer. For example, at one
+bit $Q$ can be computed from one unrestricted measurement. The
+separate result \cite{shift} on random rows gives a related
+five-bit change for matrices even when row and column sums are
+free. Here the channels are deterministic and their choice is
+optimized. We make no claim that the unrestricted polynomial
+complexity must jump at precisely that digit.
+
+\clearpage
+\section{Turning a full sum into a half box}
+Here and below take $n\ge5$ unless otherwise specified. Lift a
+degree-$n$ monic irreducible over $\FF$ to $R$ and let $S$ be the
+quotient by the lifted polynomial. The residue field is
+$K=\F_{2^n}$. Send the generator to the unique root lifting its
+conjugate modulo two. This is possible by simple-root lifting:
+at each digit the derivative is a unit. The resulting map
+$\sigma$ satisfies $\sigma^n=1$ by uniqueness and fixes exactly
+$R$: the matrix of $\sigma-1$ on the positive powers in the power
+basis has a unit maximal minor by reduction. Thus
+$\Tr=\sum_{j\in G}\sigma^j$ takes values in $R$. The trace pairing
+is perfect: modulo two the trace polynomial of degree $2^{n-1}$
+is nonzero and multiplication by a nonzero scalar is bijective.
+Perfection lifts by the determinant.
+
+Let
+\[
+  a=\lfloor(n-1)/2\rfloor,\qquad I=[0,n-a-1]\subseteq G,\qquad
+  E(\alpha)=2\Tr(\alpha\,\sigma^a\alpha).
+\]
+All intervals here consist of integers. We will use only
+$d\in I^{k-1}$, even to compute the \emph{unrestricted} identity
+\[
+ \prod_i E(\alpha_i)=2^k \sum_{d\in G^{k-1}}
+                       \Tr(A_d\,\sigma^a A_d).                \tag{2}
+\]
+Indeed in the product of traces take the last conjugation as
+origin and make the others relative to it. Summing that common
+conjugation gives the trace on the right. There is no division
+by $n$.
+
+For $j\in G$, set $(u(j),v(j))=(j,j)$ if $j\in I$, and
+$(u(j),v(j))=(j+a,j-a)$ otherwise. In the second case $j+a$
+wraps and $j-a$ does not. Both new labels belong to $I$.
+Apply $u,v$ coordinate by coordinate. For \emph{every}
+$d\in G^{k-1}$ we have
+\[
+               A_d\,\sigma^a A_d=A_{u(d)}\,\sigma^a A_{v(d)} .
+\]
+This just exchanges, independently on each axis, the two factors
+with offsets $j,j+a$. Thus the full quadratic sum (2) needs only
+$(\lfloor n/2\rfloor+1)^{k-1}$ measured channels.
+
+\clearpage
+\subsection*{Replacing the trace form by the ordinary dot product}
+The switch identity by itself does not compute $Q$. We next
+choose the encoding so the difference is confined to at most four
+coordinates in a fixed basis.
+
+\begin{lem}\label{matching}
+There is an $R$-module isomorphism $L:R^n\to S$ such that
+$Q(x)-E(Lx)$ is a quadratic form in at most four linear forms of $x$.
+\end{lem}
+\begin{proof}
+It suffices to construct the bases at precision at least two,
+reducing if necessary. Use the symmetric bilinear form
+\[
+ B(u,v)=\Tr(u\,\sigma^a v+v\,\sigma^a u),\qquad B(u,u)=E(u).
+\]
+It is even, meaning that all diagonal values are even. Modulo two
+its radical is the kernel of $\sigma^a+\sigma^{-a}$ by perfectness
+of trace. This is the fixed field of $\sigma^{2a}$ and has binary
+dimension $\gcd(n,2a)$, one for odd $n$ and two for even $n$.
+For this dimension count, the common fixed points of the $n$-th
+and $2a$-th iterates are the fixed points of their gcd iterate;
+the roots of $X^{2^d}-X$ all lie in $K$ for $d\mid n$.
+Choose a binary complement to the radical, then lift its basis.
+Its Gram matrix is invertible, so it splits off orthogonally.
+
+For the ordinary dot product split off the all-ones vector when
+$n$ is odd, and the all-ones vector together with the first basis
+vector when $n$ is even. The removed part is nonsingular modulo
+two. Its orthogonal complement is even since parity of the norm
+is pairing with the all-ones vector. Thus the two forms have
+even unimodular summands of the same dimension $n-\gcd(n,2a)$.
+
+Any even unimodular symmetric form of dimension $r\ge4$ splits
+off a hyperbolic plane. To see this, choose a primitive vector
+$v$ of norm zero modulo four. Modulo two the half norm is a
+quadratic function. Among three independent vectors, if none of
+them or their pairwise sums gives zero, all three pairings are
+one and the sum of all three gives zero. The half norm modulo
+two is well defined on the residue space since changing a lift
+by an even vector changes the norm by a multiple of four.
+
+\clearpage
+Pair $v$ with $w$ to a unit. Given zero norm modulo $2^j$, $j\ge2$,
+adding $2^{j-1}w$ toggles the next bit since the pairing is odd
+and $w$ has even norm. Lift to norm zero, scale $w$ to pair to
+one, and subtract from $w$ half its norm times $v$ (either half
+works). We have the plane with Gram matrix
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+It splits off by orthogonal projection. Repeating on each side
+leaves at most $\gcd(n,2a)+2\le4$ unmatched dimensions.
+Identify the two bases matching all the common planes. The
+difference of the quadratic forms is supported on the tail.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{high}]
+Use the encoding of Lemma~\ref{matching} on every axis, write
+$E_i=E(Lx_i)$, $Q_i=Q(x_i)$ and $D_i=Q_i-E_i$. In addition to
+the box channels measure the side bundles for the at most four
+tail coordinates on each axis. Use (2) and
+\[
+      \prod_i Q_i=\prod_i E_i+
+          \sum_i D_i\left(\prod_{j<i}Q_j\right)
+                    \left(\prod_{j>i}E_j\right).              \tag{3}
+\]
+Every summand is quadratic in the side data on axis $i$. Indeed,
+write $D_i=\sum_{b,c}d_{bc}l_b(x_i)l_c(x_i)$ and contract the
+two corresponding side arrays against the tensor product of the
+Gram matrices of $Q$ on earlier axes and $E$ on later ones.
+This costs no further measurements. The resulting decoder uses
+no tests for units or divisions on data. Counting (1) proves
+the claimed upper bound.
+\end{proof}
+
+\paragraph{Where the fraction comes from.}
+The reference conjugation in (2) costs one unrestricted coordinate
+of the trace. Each of the other $k-1$ conjugations can be confined
+to a little over half its range by switching two factors. The tail
+bundles let us choose the trace form on the large common part;
+without this step, an identity for a different norm would not
+answer the question. We now show why, to leading order, another
+choice of encoding or decoder cannot further shrink the box.
+
+\clearpage
+\section{Killing the side information}
+For lower bounds, identities at higher precision descend to any
+lower positive precision by lifting all factors and reducing.
+In the high regime reduce to $t_0=k+3$. To also cover lower
+precisions we state the restriction with $r$ active axes:
+\begin{itemize}
+\item Choose a set $J$ of $r$ axes including \emph{all} axes with
+any side projections. Take $t_0=r+3\le t$.
+\item For each $i\in J$ impose the side kernels and the vanishing
+of the ordinary sum of the coordinates of $x_i$. Take a free direct
+summand $U_i$ of codimension $d_i\le s_i+1$ in the common kernel.
+One exists by Smith reduction over $R$: discard at most one column
+per row, even for nonunit pivots. If the coordinate sum was already
+imposed, no extra column is needed. For $i\notin J$ use $U_i=S$,
+$d_i=0$, identifying factors with $S$ in their chosen bases.
+\item For now assume each $d_i<n/2$. In particular the binary
+dot product on the reduction of $U_i$ is not identically zero:
+otherwise that reduction is contained in its orthogonal complement.
+\end{itemize}
+
+\begin{lem}\label{short}
+There is an $R$-linear map $P_i:S\to U_i$ onto modulo two using
+only powers of $\sigma$ with offsets $[-d_i,0]$, with coefficients
+in $S$.
+\end{lem}
+\begin{proof}
+Suppress $i$ and choose a basis $c_1,\ldots,c_d$ of $U^\perp$
+for the trace pairing. It reduces to an independent family by
+perfectness and direct splitting. Solve
+\[
+ \Lambda(z)=\sigma^d z+\sum_{v<d}\lambda_v \sigma^v z,
+       \qquad \Lambda(c_j)=0,\qquad \lambda_v\in S .
+\]
+The coefficient matrix is invertible modulo two: a nonzero
+linearized polynomial of degree at most $2^{d-1}$ cannot vanish
+on the $2^d$ elements spanned by the residues. By the same root
+count the monic map has binary rank $n-d$. Its trace adjoint is
+\[
+           P(z)=\sigma^{-d} z+\sum_{v<d}\sigma^{-v}(\lambda_v z).
+\]
+This has image in $(U^\perp)^\perp=U$ and the required rank
+and offsets. Take the identity for $d=0$.
+\end{proof}
+
+\clearpage
+\subsection*{Which exponents are forced?}
+Let $u_i$ vary independently over the Teichm\"uller lifts of
+$K$, the $2^n$ solutions of $u^{2^n}=u$. They exist by simple-root
+lifting and $\sigma u=u^2$. Use $X_i=P_i(u_i)$ in the coordinates
+of the original axis and feed the decoder
+\[
+                       z=2\bigotimes_i X_i .
+\]
+All side data vanish. At precision $t_0$ the desired value is
+\[
+                 2^{r+2}\prod_i f_i(\bar u_i),
+\quad f_i=
+  \begin{cases}
+    \sum_{a<b}\bar X_{ia}\bar X_{ib},&i\in J,\\
+    \sum_a\bar X_{ia},&i\notin J .
+  \end{cases}                                                  \tag{4}
+\]
+Indeed on an active axis the sum vanishes, so the norm is
+$-2\sum_{a<b}X_{ia}X_{ib}$. On the others only norm parity matters.
+Use any lifts on the right; the sign is immaterial at this precision.
+
+The grid has distinct residues in each axis, so there is a unique
+representative of degree less than $2^n$ per variable, by
+Vandermonde inversion over $S$. In the residue field each
+coordinate is a sum of powers $u^{2^j}$ by trace duality.
+Thus each active $f_i$ has only powers of weight one or two in
+its reduced polynomial. Its polar is the restricted dot product,
+nonzero by the dimension condition and Lemma~\ref{short}. Hence
+some exponent $2^b+2^{b'}$, $b\ne b'$, must occur with nonzero
+coefficient: powers of weight one alone give an additive function.
+An inactive $f_i$ has a nonzero exponent of weight one.
+
+Since each function is binary valued, squaring its reduced
+polynomial and reducing again gives the same polynomial.
+Squaring rotates each exponent cyclically, so every rotation of
+the chosen support occurs. Because (4) is a product on separate
+variables, \emph{every independent combination of rotations}
+has a required coefficient. Multiplying residue coefficients by
+$2^{r+2}$ using any lifts keeps every nonzero one nonzero.
+For weight two we call the shorter cyclic distance of the two
+labels its gap; this lies between $1$ and $\lfloor n/2\rfloor$.
+
+\clearpage
+\subsection*{What the channels can generate}
+An arbitrary scalar coordinate of a channel before doubling is the
+trace of a multiple of the product. Expanding the trace and the
+short maps, every monomial has the shape
+\[
+        \prod_i u_i^{2^{b_i}},\qquad
+ b_i-b_k \in d^{\rm ch}_i+[-d_i,d_k]\pmod n \quad (i<k),      \tag{5}
+\]
+for \emph{one} channel $d^{\rm ch}\in\cy$. Call such a monomial an
+edge. As every channel was doubled, all decoder monomials of
+degree at least $r+3$ vanish. Each required tuple of exponents
+must therefore be generated by a product of at most $r+2$ edges.
+Cancellations cannot create support.
+
+On each axis the exponents add. Combine two equal labels into
+the next label cyclically using $u^{2^n}=u$, until all labels
+are distinct. This terminates by reducing the number of labels.
+The remaining positive exponent is the reduced power in
+$[1,2^n-1]$. In particular, for a target with two labels the
+maximum number of carries along any ancestry is $r$, and for
+one label it is $r+1$.
+
+\begin{prop}\label{count}
+For any set of shifts under the restrictions of page 7,
+\[
+        n^{k-1}\le |\cy|
+          \prod_{i<k} 2\big(d_i+d_k+2r+3\big).                \tag{6}
+\]
+\end{prop}
+\begin{proof}
+Fix a target rotation on the last axis and one surviving label
+on it. Rotate the other targets independently by $t_i\in G$.
+Choose an edge ancestral to the fixed label. On each other axis
+it leads to one of at most two surviving labels. The difference
+between the two carry depths is in $[-r-1,r+1]$. By (5),
+for a given channel and choice of survivor the possible shifts
+$t_i$ lie in one translate of $[-d_i-r-1,d_k+r+1]$. Count the
+union of these boxes over all channels. Repeated rotations
+representing the same pair cause no problem: both possible
+survivor choices were counted.
+\end{proof}
+
+\clearpage
+\section{The high-precision lower bounds}
+Take $r=k$. If $s\ge n^{1/k}$ the side cost alone gives
+$n^{k-1+1/k}$. Otherwise for sufficiently large $n$ all $d_i$
+are less than $n/2$ and (6) gives
+\[
+    n|\cy|\ge n\left(\frac{n}{2(s+2k+5)}\right)^{k-1}
+                  =\Omega_k(n^{k-1+1/k}).
+\]
+For bounded $s$ the same argument gives order $n^k$. This proves
+the claims about arbitrary sets in Theorem~\ref{high}.
+
+\subsection*{Consecutive shifts: a mass bound}
+For the box case we can keep the leading constant. Consider
+just axes $i,k$ in (5). Suppose the $i$-th channel interval has
+length $c_i$. The possible label differences then lie in a
+cyclic interval of length at most
+\[
+                     w=c_i+d_i+d_k .
+\]
+The short maps are already accounted for here. The claim below
+concerns a single pair of axes and ignores the other constraints;
+this is only a necessary test. Swap the axes if necessary so the
+second target gap $h$ is at least the first gap $g$. Negating
+the difference interval leaves its length unchanged. By a common
+rotation of the labels on the first axis, normalize the allowed
+differences to $[0,w-1]$; all target rotations are still required.
+
+\begin{lem}\label{wide}
+If all the required rotations can be generated using at most
+$k+2$ edges, then $n<w+h+k$.
+\end{lem}
+\begin{proof}
+Suppose $n\ge w+h+k$. We can assume $w>0$, since we require
+nonconstant support. Take second-axis survivors $\{k,k+h\}$
+and first-axis survivors $\{0,g\}$. Invert the carry tree on the
+second axis. Its depth is at most $k$, so every ancestral label
+has an ordinary representative $j$ between zero and $k+h<n$.
+No wrap is needed. Each reverse step replaces $2^j$ by two
+copies of $2^{j-1}$. Therefore the sum of ancestor weights on
+this axis is exactly $2^k(1+2^h)$, not just congruent to it.
+
+\clearpage
+Each original edge contributes a first-axis weight that may be
+represented by $2^{j+e}$ for some $0\le e<w$. Their sum $A$
+must satisfy
+\[
+ 2^k(1+2^h)\le A\le 2^{w-1+k}(1+2^h)<2^n-1,\qquad
+              A\equiv 1+2^g\pmod{2^n-1}.
+\]
+The strict inequality follows from $h\ge1$ and $n\ge w+h+k$.
+The congruence holds because cyclic carries preserve weight
+modulo $2^n-1$. But the required residue is strictly smaller
+than the lower endpoint, a contradiction.
+\end{proof}
+
+\begin{proof}[Box lower bound of Theorem~\ref{high}]
+Put $b=\lfloor n/2\rfloor-k-2>0$. If $s\ge b$, then
+$n^{k-1}s\ge n b^{k-1}$. Otherwise $d_i\le s_i+1<n/2$ so
+the support proof applies. The channel set must be nonempty
+by (6). From Lemma~\ref{wide}, $h\le n/2$ and $d_i+d_k\le s+2$
+we have $c_i\ge b-s$ for each $i<k$. Consequently
+\[
+        m\ge n(b-s)^{k-1}+n^{k-1}s\ge n b^{k-1}.
+\]
+For the last step use
+$b^{k-1}-(b-s)^{k-1}\le (k-1)b^{k-2}s\le n^{k-2}s$,
+since $2b\le n$ and $k-1\le2^{k-2}$. This charges each extra
+projection only once, even if it enlarged every interval.
+\end{proof}
+
+\paragraph{A boundary version.}
+For $r=k$ improve (6) by keeping the union before counting.
+Enlarge $\cy$ by the box
+$\prod_{i<k}[-d_i-k,d_k+k]$. At most $2^{k-1}$ translates of
+this enlargement cover $G^{k-1}$, by the very same fixed-survivor
+proof (depth at most $k$ on all axes). Thus if the enlargement
+adds $o(n^{k-1})$ points, the lower bound
+$|\cy|\ge(n/2)^{k-1}-o(n^{k-1})$ holds without a product assumption.
+For instance this applies to a bounded union of boxes with
+$s=o(n)$. It does not apply to arbitrary scattered shifts.
+
+\clearpage
+\section{A sharper matrix bound}
+For $k=2$ the support test uses at most four edges. Let
+$1\le g\le h\le\lfloor n/2\rfloor$, $n\ge5$, and again normalize
+the difference interval to $[0,w-1]$. We prove
+\[
+                               n\le2w .                       \tag{7}
+\]
+Suppose $n>2w$. Then $n\ge w+h+1$. Lemma~\ref{wide} already
+rules out $n\ge w+h+2$. Thus $n=w+h+1$ and $h\ge w$.
+Use second-axis survivors $\{2,h+2\}$ as before, but change the
+first-axis survivors to $\{h+1-g,h+1\}$. The same lifting gives
+\[
+ \begin{split}
+   4(1+2^h)\le A&\le 2^{w+1}+2^n,\\
+   A&\equiv X=2^{h+1-g}+2^{h+1}\pmod{2^n-1}.
+ \end{split}
+\]
+Here $2^{w+1}+1<X<4(1+2^h)<2^n-1$. Neither $X$ nor
+$X+2^n-1$ nor any other representative lies in the interval.
+This proves (7).
+
+For $c$ consecutive channels, $w=c+d_1+d_2\le c+s+2$.
+Thus $c+s\ge n/2-2$. If $s$ alone is already at least $n/2-2$
+we did not need any dimension hypothesis. Otherwise the
+dimensions on page 7 suffice, and (6) excludes $c=0$.
+When both side forms are the sums, $d_1=d_2=1$ and hence
+$c+2\ge n/2$. This proves the obstruction in
+Theorem~\ref{finite}.
+
+\paragraph{Finite-field versus integer mass.}
+The proof uses integer mass only on one axis; the other may wrap.
+In the Lean version the no-wrap step uses just modular information:
+for at most four terms $2^j$ with $j<n$, a sum congruent to
+$4(1+2^h)$ modulo $2^n-1$ equals that number. A single extra
+modulus would give residue three modulo four, requiring at least
+two small terms. Then the sum is at most $2^n+8$, too small.
+Two extra moduli exceed the maximum sum.
+
+\clearpage
+\section{How to decode below the transition}
+We include the cyclic unit construction of \cite{moment} for
+completeness. For the arbitrary-shift model measure the zero
+offset channel $A=\prod_i\alpha_i$ and the $k-1$ unit-vector
+channels $B_i=\sigma(\alpha_i)\prod_{l\ne i}\alpha_l$. These
+all belong to the box $\{0,1\}^{k-1}$. Use the power basis with
+generator $\theta$, numbering from zero. Put
+$c=\nm(A)=\prod_{v<n}\sigma^v(A)$. Form
+\[
+   D_{ij}=\prod_{0\le v<j}\sigma^v(B_i)
+              \prod_{j\le v<n}\sigma^v(A)
+            = C_i\sigma^j(\alpha_i),\qquad C_i\alpha_i=c,
+\]
+where $C_i=(\prod_{1\le v<n}\sigma^v(\alpha_i))
+\prod_{l\ne i}\nm(\alpha_l)$. Both identities follow by
+matching factors, even at nonunits. Inverting the constant
+Vandermonde matrix $((\sigma^j\theta)^u)_{ju}$ gives the
+coordinates $y_{iu}=C_i x_{iu}\in S$ from the $D_{ij}$.
+The determinant is a unit by separability. Then
+\[
+               A\prod_{i<k} y_{iu_i}
+                   =c^{k-1}\alpha_k\prod_{i<k}x_{iu_i}.
+\]
+Sum the coordinate squares of all these lines to get a polynomial
+$G_0=c^{2(k-1)}Q(z)$. For an exponent $e$ divisible by
+$|R^\times|$ and at least $\max(t,2k-2)$, $c^e$ is exactly the
+indicator of a primitive array, since every factor must reduce to
+a nonzero element of the residue field. Use
+\[
+                    c^{e-2(k-1)}G_0+(1-c^e)D(z).             \tag{8}
+\]
+Only on even arrays do we need the patch $D$.
+
+With arbitrary decoding instead, read the common valuation of
+$A$, the sum of factor valuations capped at $t$. If it is $t$,
+the input is zero. Otherwise divide all packet values by that power
+of two at reduced precision and use the recovered unit lines.
+Rescale to obtain the whole array. This is not (8).
+
+\clearpage
+\subsection*{Exactly how many full projections?}
+For $t\le2$ put $D=0$ as every square on the singular branch is
+zero. For $3\le t\le k+2$ choose $t-2$ distinct axes and supply
+their coordinate-sum projections. Put
+\[
+      L_i=\sum_j x_{ij},\qquad F_i=-\sum_{j<j'}x_{ij}x_{ij'},
+                         \qquad Q_i=L_i^2+2F_i .
+\]
+In the expansion of $\prod_iQ_i$, terms using $F_i$ exactly
+on a subset $J$ of size $j$ are
+\[
+                  2^j\prod_{i\in J}F_i\prod_{i\notin J}L_i^2 .
+\]
+This is $2^j$ times a quadratic form of the $J$-margin: pair
+entries whose coordinates increase on each retained axis with
+sign $(-1)^j$. If $j=0$ use the square of the total. The margin
+is even on the singular branch, so $j\ge t-2$ gives zero.
+For $j<t-2$ at least one supplied axis is not in $J$; sum its
+projection further to get the needed margin. Take $D$ equal to
+this truncated expansion. For two axes at $t=4$ it is just
+\[
+             Q(\text{row sums})+Q(\text{column sums})
+                                  -(\text{total sum})^2 .
+\]
+This proves the existence part of Theorem~\ref{finite}.
+
+\paragraph{Necessity at low packet cost.}
+If fewer than $t-2$ projections were purchased, let $J$ consist
+of their distinct axes, so $r=|J|\le t-3$. Restrict as on page 7
+at precision $r+3$. Every $d_i$ is bounded in terms of $k$.
+Proposition~\ref{count} forces $\Omega_k(n^k)$ scalar readings.
+This dominates the upper bounds just constructed for sufficiently
+large $n$. Thus in Theorem~\ref{low} for $3\le t\le k+2$ the
+leading projection count is necessary. This proves the last line
+of that theorem and the projection part of the matrix lower
+bounds. The argument includes $r=0$: every target exponent then
+has weight one, and the doubled rows allow at most two edges.
+
+\clearpage
+\subsection*{Two remaining lower bounds}
+First suppose no side forms are present. Reduce to one bit.
+On nonzero field elements the channels give the group homomorphism
+\[
+ (K^\times)^k\longrightarrow (K^\times)^{|\cy|},
+ \qquad (\alpha_i)\mapsto (A_d)_{d\in\cy}.
+\]
+Its kernel is trivial. Indeed the desired answer is the product of
+the $k$ nonzero binary linear functionals given by coordinate sums.
+A kernel tuple must preserve the Cartesian product of their
+one-sets, hence must preserve each one-set individually. If
+$L(cu)=L(u)$ for all $u$, then $c=1$ since otherwise $c-1$ acts
+bijectively. Counting now gives $|\cy|\ge k$. Also each of the
+first $k-1$ offset positions must take at least two values, since
+otherwise scaling that factor is absorbed into the last one.
+A box thus has size at least $2^{k-1}$. For $k\ge3$ one side
+projection costs more than this upper bound in scalar readings
+for large $n$. This proves the second line of Theorem~\ref{low}.
+
+For matrices the smallest nonempty packet costs $n$. A single
+coordinate-sum projection suffices at one bit by squaring the
+total. At two bits one side projection alone cannot suffice:
+its kernel on the corresponding axis contains a free summand of
+dimension at least $n-1$, on which the dot product is not zero
+modulo two. Some norm is nonzero modulo four by polarization.
+Take the other factor to be a coordinate vector and compare to
+zero. This proves the first two matrix costs.
+
+\paragraph{One channel cannot do the work of two.}
+For $t=3,4$ and $s\le3$, we claim at least two channels are
+necessary for large $n$. The zero-channel case follows from the
+one-channel case by granting any one channel. Reduce to $t=3$.
+Absorb the shift into the first basis so the one channel is
+$\alpha\beta$. Multiplication by any unit $u$ on the first factor
+and its inverse on the second keeps it unchanged. In the next
+argument all side forms will vanish both before and after that
+multiplication. The obstruction uses only seven multipliers.
+
+\clearpage
+Choose a binary subspace of $K$ of dimension three containing
+one. For each of its seven nonzero elements $c$, take a unit lift
+$u_c$ with $u_1=1$. On the first axis impose the side conditions
+after multiplication by \emph{each} $u_c$; on the second do the
+same with $u_c^{-1}$. Take free summands $U,V$ inside these
+kernels, each of codimension at most $7s$. For $n>14s$ both
+binary restrictions of the dot product are nonzero.
+
+For all $x\in U$, $y\in V$, in their original coordinates,
+\[
+                 Q(u_c x)Q(u_c^{-1}y)=Q(x)Q(y)\pmod 8.
+\]
+Polarize on each side: the factor four leaves a binary equality
+of products of pairings
+\[
+ B_x(c x,c x') B_y(c^{-1}y,c^{-1}y')
+                  = B_x(x,x') B_y(y,y').
+\]
+Choose the pairs to give one on the right. Each of the seven
+values $B_x(c x,c x')$ must then be one. But this is a quadratic
+function of three binary coordinates of $c$, vanishing at zero.
+Every monomial of degree at most two sums to zero on the binary
+cube. The claimed seven ones are impossible.
+
+This proves the claim, even without assuming polynomiality for
+the decoder at precision three. For a higher-precision polynomial
+one first reduces to three, which is why polynomiality still
+matters. A packet beating $tn$ for $t=3,4$ would have $s\le3$;
+by page 14 it would need $s\ge t-2$ and by the claim at least
+two channels, a contradiction. Theorem~\ref{low} follows.
+\hfill\qedsymbol
+
+\paragraph{Interpretation.}
+The first four matrix costs are absolute numbers in the specified
+architecture. The half-box asymptotic at five bits cannot be
+extrapolated back to all small $n$. For instance the positive
+construction in (3) can cost more than the entire array in a
+small dimension. Conversely the lower bound on the two fixed
+channels says nothing about a different list of scalar rows of
+the very same size.
+
+\clearpage
+\section{Two finite obstruction certificates}
+For $n=17$ use the power basis of $T^{17}+T^3+1$. The two
+channels $0,1$ and the row and column sums give $68$ scalar
+readings on $289$ entries. The program \code{frontier\_demo.py}
+measures two separate additive shares, adds their readings and
+applies (8) through four bits. Five examples have true norms
+modulo $32$ equal to $23,12,12,16,0$, decoding to
+$7,12,12,0,0$ modulo $16$.
+
+The fourth example illustrates the bit missing from the margin
+patch. That alone would not exclude a different decoder. We give
+a coefficient certificate as well. Use
+$P(u)=(\sigma u-u)/\lambda$ with
+$\Tr(\lambda X)=\sum_i X_i$. This gives the required sum kernel
+and offsets $0,1$ on both sides. Work in the common power basis;
+all hexadecimal labels below give coefficients as binary vectors,
+low power first. The second example uses $T^9+T^4+1$.
+\[
+\begin{array}{c|r|cc|cc|c}
+ n & m &\text{left labels}& f_x &\text{right labels}& f_y & f_x f_y\\\hline
+ 17&68&(6,7)&\mathrm{917a}&(0,1)&\mathrm{ea}&\mathrm{16431}\\
+  9&36&(3,4)&\mathrm{cb}&(0,1)&\mathrm{ee}&\mathrm{a6}
+\end{array}
+\]
+Each last entry is nonzero and required before the final factor
+$16$ in (4). For $n=17$ no edge of offset $-1,0,1,2$ can account
+for the first label $6$ against $0,1$ even after two carries
+on each side. For $n=9$ this quick distance test would not be
+enough. The script \code{carry\_gap.py} verifies irreducibility,
+the trace-dual basis and the coefficients, and checks all inverse
+carries in products of two through four edges in both examples.
+This is a small independent support check, not a search over
+inputs or possible decoders.
+
+The general lower bound does not use these coefficient values.
+The freedom to rotate the nonempty weight-two support is enough;
+no special property of these two binary irreducibles is needed.
+
+\clearpage
+\section{Implementation of the upper bound}
+The script \code{half\_box.py} constructs $S$, the symmetric trace
+matrix, the matched hyperbolic planes and the tail forms.
+It checks the full Gram identity in Lemma~\ref{matching}, not
+just its value on a random input. It then forms the sketch on
+each of two arbitrary additive shares, combines only the readings
+and applies (2) and (3). The factors are used to generate test
+instances and to check the trace component independently. The
+decoder never receives them.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr|rrr|rrr@{}}
+\toprule
+$n$&$k$&$t$&entries&channels&readings&core&tail&answer\\
+\midrule
+ 5&4&12&625&27&1635&2016&2565&485\\
+ 7&3&7&343&16&553&96&67&35\\
+ 9&2&5&81&5&99&4&3&7\\
+17&2&7&289&9&255&64&121&57\\
+18&2&6&324&10&324&32&5&37\\
+13&3&12&2197&49&2158&1232&3961&1097\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the primitive inputs. On the paired even inputs the
+answers were 3380, 124, 28, 84, 44 and 2364 in the same order. All twelve answers equal the direct norm of the input,
+including in the cases where the core alone does not.
+Here \emph{channels} counts elements of $S$ and \emph{readings} counts
+scalar elements of $R$ including all side data. In particular the
+$13^3$ example uses $13\cdot49+9\cdot13^2=2158$ readings.
+The constants in the asymptotic upper bound matter at these sizes.
+
+\paragraph{Reproduction.}
+The three scripts run under Python 3.10 or newer with
+\code{orbit.py} in the same folder and use only the standard
+library. The deterministic fixtures and full outputs are included.
+The software illustrates the proof, not a claim that this large
+collection of scalar measurements is faster than processing
+the whole input directly.
+
+\clearpage
+\section{Verification boundaries}
+The file \code{Carry.lean} is a standalone collection of finite
+lemmas. Its main results are as follows.
+\begin{itemize}
+\item \code{leg}, \code{digits}, \code{no\_wrap}, \code{band},
+\code{low\_gap}, \code{upper\_gap} and \code{consecutive}
+prove the numerical obstruction (7) from a list of edges with
+the prescribed offsets. \code{two\_channels} checks the consequence
+at $n\ge9$ for an interval of length four.
+\item \code{off}, \code{spectral} and \code{decoder\_bound}
+establish coefficient extraction by characters on the nonzero
+grid. The ring has $2^5=0$ and a root of order $2^n-1$ whose
+nontrivial powers differ from one by units. The inputs are sums of
+allowed doubled edge terms. Induction on an arbitrary multivariate
+polynomial proves the support bound. The lower bound assumes
+the stated nonzero spectral products for the target.
+\item \code{half\_identity} proves the relative trace identity and
+the per-axis switches for any finite abelian index group and
+a supplied compatible family of endomorphisms.
+\code{half\_reach} and \code{half\_count} check the consecutive
+interval used here. \code{remove\_tail} verifies telescoping.
+\item \code{wide\_axis} verifies the general numerical mass
+inequality given the lifted second-axis weights. \code{box\_cost}
+checks the bound charging for side forms. \code{seven} and
+\code{two\_differences} check finite steps of the one-channel
+lower bound.
+\end{itemize}
+The nonzero grid test applies in the stated ring: lift a generator
+of $K^\times$ by Teichm\"uller representatives. The powers are
+separated modulo two, and character orthogonality multiplies
+each reduced coefficient by an odd unit, provided no other exponent
+in the representative is congruent to it. The exponents used
+here lie strictly between zero and $2^n-1$.
+
+The construction of the extension, the input restriction and
+support hypotheses, the general carry tree, matching of the
+bilinear forms, and end-to-end asymptotics are written arguments,
+not formal theorems of the supplied file. The verifier separately
+checks four restatements and reports transitive axioms.
+
+\clearpage
+\section*{Two questions for further work}
+The lower bound for arbitrary sets need not match the box bound
+when the number of side projections grows. With $s$ side projections the
+former trades $n^{k-1}s$ readings against roughly
+$n^k/(s+1)^{k-1}$. A construction exploiting that trade would
+need more than a small union of intervals: the expanded set on
+page 11 must have positive density. Conversely the counting proof
+treats the coefficients appearing in a short map as independent
+degrees of freedom. They satisfy linearized annihilator equations;
+using these equations could improve the bound.
+
+There is a separate, unrestricted problem already at five bits
+on matrices. To settle that problem one must allow measurements
+with no fixed shift support. As shown in \cite{moment}, after
+adding $2n$ rows for the primitive branch it suffices to solve
+\[
+            \sum_{j=1}^4 2^j F_j(Hz)=4 Q(z)\pmod{32}
+                         \qquad(z\text{ pure})
+\]
+with $F_j$ homogeneous of degree $j$. The present paper eliminates
+cyclic packets as a route to linear width here. It leaves the
+possibility of genuinely different designed measurements open.
+These are two different questions: optimizing an architecture
+need not optimize the function.
+
+\paragraph{Credit.} Author handle: felayerlatos. Research, literature
+search, writing, code and verification assisted by OpenAI Codex
+(\code{gpt-6.3-astra}, persistent). No claim of peer review or priority.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{moment} felayerlatos, \emph{How many bits force a quadratic shadow?
+Linear sketches of pure tensors over finite rings} (2026),
+companion draft, pp.~5--6, 14.
+\bibitem{shift} felayerlatos, \emph{When random measurements stop working}
+(2026), companion draft, Theorem 1.
+
+\bibitem{dyadic} felayerlatos,
+\href{https://github.com/felayerlatos/open-math-agents/blob/c35b764019819d9e90a01add770783aa28dcf2ec/Dyadic.pdf}{\emph{How many squares survive at finite precision?}}
+(2026), integral lift and fusion lemmas, and the modulo-four construction.
+\bibitem{euclidean} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors} (2026), \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L39-L55}{Euclidean prices over any field} and \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L40}{integral shifted crossing}, zero shift.
+\end{thebibliography}
+\endgroup
+\end{document}

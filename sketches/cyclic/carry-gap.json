@@ -1,0 +1,82 @@
+[
+  {
+    "n": 17,
+    "modulus": "0x20009",
+    "rows": 68,
+    "dimension": 289,
+    "channel_shifts": [
+      0,
+      1
+    ],
+    "trace_of_sum": "0x1fff9",
+    "edges": [
+      0,
+      1,
+      2,
+      16
+    ],
+    "after_carries": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      14,
+      15,
+      16
+    ],
+    "x_indices": [
+      6,
+      7
+    ],
+    "y_indices": [
+      0,
+      1
+    ],
+    "x_coeff": "0x917a",
+    "y_coeff": "0xea",
+    "target_after_dividing_by_16": "0x16431",
+    "reachable_degrees_through_four": [],
+    "fails_mod_32": true
+  },
+  {
+    "n": 9,
+    "modulus": "0x211",
+    "rows": 36,
+    "dimension": 81,
+    "channel_shifts": [
+      0,
+      1
+    ],
+    "trace_of_sum": "0x1ee",
+    "edges": [
+      0,
+      1,
+      2,
+      8
+    ],
+    "after_carries": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "x_indices": [
+      3,
+      4
+    ],
+    "y_indices": [
+      0,
+      1
+    ],
+    "x_coeff": "0xcb",
+    "y_coeff": "0xee",
+    "target_after_dividing_by_16": "0xa6",
+    "reachable_degrees_through_four": [],
+    "fails_mod_32": true
+  }
+]

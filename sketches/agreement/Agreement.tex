@@ -1,0 +1,931 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sos}{\operatorname{Sq}}
+\newcommand{\bfm}{\operatorname{Pr}}
+\newcommand{\tr}{^{\mathrm T}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\lgm}{\log_2}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Sketches \quad / \quad Approximate answers}
+\fancyhead[R]{\small Research draft \quad 19 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\FF}{\mathbb F_2}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cost}{\lambda}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathbb C}
+\newcommand{\chara}{\mathrm e}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The three-quarter threshold}\\[6pt]
+{\large Approximate quadratic answers on random pure matrices}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 19 December 2026}
+\end{center}
+\begin{abstract}
+Let $x,y$ be independent uniform vectors over $\Z/8$. How often
+can a quadratic function of a few linear measurements of
+$xy^\mathrm{T}$ predict its sum of squares? With $2N$ readings,
+agreement tends to $3/4$. To exceed $3/4$ by any fixed amount
+requires $N^{\sqrt2-o(1)}$ readings, even to predict the highest
+bit alone. This exponent is achievable with zero error. At any
+fixed precision $t\ge3$ the analogous full-output threshold is
+$t/2^{t-1}$. For the high bit the threshold is $21/32$ modulo sixteen, and $37/64$ modulo thirty-two in the \href{Transfer.pdf}{supplement}. We combine an inverse theorem for partition rank
+with an integral lift from arithmetic tensor geometry. The
+intermediate step is a restriction dichotomy for a quadrilinear
+form: either an expensive pair of independent wires survives, or
+the conditional quadratic forms have nearly constant slopes in a
+rank metric on suitable affine pieces.
+\end{abstract}
+
+\section{The distinction between three and four}
+Take $R=\Z/2^t$ and write $Q(z)=\sum z_{ij}^2$. For a matrix
+$z=xy^\mathrm{T}$ let $r,c$ be its two vectors of sums and $s$
+its total. Consider
+\[
+             q_0(z)=Q(r)+Q(c)-s^2 .
+\]
+It is quadratic in $2N$ scalar readings. Put
+$L(x)=\sum x_i$, $B(x)=-\sum_{i<j}x_i x_j$. Since
+$Q(x)=L(x)^2+2B(x)$,
+\[
+                  Q(z)-q_0(z)=4B(x)B(y).                    \tag{1}
+\]
+Modulo eight, the only possible mistake is a flip of bit three.
+It happens precisely when both $B$ values are odd. Each parity
+is nearly balanced, independently. The question is whether the
+remaining quarter can be improved by a more ingenious quadratic
+answer that still uses few measurements.
+
+\clearpage
+\section{Results}
+Let $x,y$ be independently uniform on $R^N$, $z=xy^\mathrm{T}$.
+An answer $q:R^{N\times N}\to R$ is quadratic if
+\[
+       P(z,w)=q(z+w)-q(z)-q(w)+q(0)
+\]
+is biadditive. Such a polar is $R$-bilinear. Let $m$ be its
+inner rank, the least inner dimension of a matrix product over $R$
+representing $P$. This is at most the number of scalar linear
+readings if the output is a polynomial of degree at most two
+in those readings. Constants and linear terms are allowed.
+
+Set $p_t=t/2^{t-1}$ and let $g(u)=(-1)^{\lfloor u/4\rfloor}$ on
+representatives of $\Z/8$ in $[0,7]$. All logarithms are binary
+unless indicated otherwise.
+\begin{thm}\label{main}
+Fix $t\ge3$. If either
+\begin{align*}
+ \Prb[q(z)=Q(z)]&\ge p_t+\delta,\quad\text{or}\\
+ \Prb[g(q(z))=g(Q(z))]&\ge 3/4+\delta \quad (t=3)
+\end{align*}
+with $\delta>0$, then for a constant $C_t$ and $N\ge2$,
+\[
+    m+1\ \ge\
+      \frac{N^{\sqrt2}\,2^{-C_t\sqrt{\log N}}}
+                         {(1+\log(1/\delta))^{C_t}} .        \tag{2}
+\]
+In particular for $m\le N^{\sqrt2-\epsilon}$ the advantage over
+the corresponding threshold is at most $2^{-N^{c(t,\epsilon)}}$
+for large $N$, with $c(t,\epsilon)>0$.
+\end{thm}
+
+The answer (1) has success $p_t+O_t(2^{-N/2})$ for full output,
+and the same success for the bit at $t=3$. At the other end,
+$N^{\sqrt2+o(1)}$ readings suffice for a quadratic answer
+correct on \emph{all} pure matrices by the integral construction
+of \cite{euclidean,dyadic}. We derive both assertions below.
+
+The law is uniform on the \emph{factors}, not on all matrices,
+and no factorization is supplied. The restriction is quadratic
+decoding. At three bits unrestricted polynomial decoding from
+$O(N)$ readings is exact \cite{moment}.
+
+\clearpage
+\section{Two inputs from other work}
+We record precisely where prior theorems enter.
+
+\paragraph{A polynomial inverse theorem.}
+For a multilinear form $T$ on four binary vector spaces its bias is
+$\E(-1)^T$. If this is at least $2^{-A}$, then $T$ is a sum of
+$(1+A)^{O(1)}$ products of two multilinear forms in complementary
+nonempty sets of variables. We use Janzer \cite[Theorem 1.10]{janzer}
+with order four and field $\FF$; see also Mili\'cevi\'c
+\cite{mil}. The multilinear theorem applies in characteristic
+two, not just characteristic above the degree. It does not say
+\emph{which} bipartitions occur.
+
+\paragraph{The geometric obstruction.}
+Let $J_d(i,j,p,q)=[i=j][p=q]$. If an integral array congruent
+to $J_d$ modulo two is a sum over $\C$ of two arrays of ranks
+at most $M$ across $ip|jq$ and $iq|jp$ respectively, then
+\[
+                     \log M\ge\sqrt2\log d-O(\sqrt{\log d}). \tag{3}
+\]
+This is the two-wire case of the lift estimate in \cite{dyadic}.
+The arithmetic step uses \cite[Theorems 5.8 and 8.1]{arithmetic}:
+radix two, one digit of divisible error, integral total with no
+denominator and no small error. It is essential that the
+\emph{summands} may have denominators.
+
+For clarity, place the ends of the two wires at
+$\pm e_1,\pm e_2$. Write $L=\log d$. The arithmetic comparison
+gives flat price at least $4L$ for the total. For one orientation
+place its rank factors at opposite points along
+$(e_1\pm e_2)/\sqrt2$ at distance $a$ from the origin, with
+an $M$-wire between them. The price bound is
+\[
+ 2a\log M+4L\sqrt{1-\sqrt2 a+a^2}
+     \le 4L+2a(\log M-\sqrt2 L)+2La^2 .
+\]
+The two-summand inequality costs a constant at these fixed
+terminals. Optimizing $a\ge0$ gives (3). The next sections
+explain why approximate agreement supplies an input for (3);
+it is not enough just to cite the bound for an exact identity.
+
+\clearpage
+\section{The mixed tensor and its bias}
+Write $u p^\mathrm{T}$ as $u\otimes p$. For $2\le s\le t$ take
+values modulo $2^s$ and let $\chara_s(z)=\exp(2\pi\mathrm i z/2^s)$.
+The variables continue to range over $R^N$. In particular every
+binary direction has all its lifts available.
+
+On fixing $x$, the answer $w(x,y)=q(x\otimes y)$ is quadratic
+in $y$, with polar
+\[
+           A(x)(p,r)=P(x\otimes p,x\otimes r).
+\]
+Its second difference in directions $u,v$ of the first variable
+is independent of $x$ and equals
+\[
+  T(u,v,p,r)=P(u\otimes p,v\otimes r)+P(v\otimes p,u\otimes r).
+                                                               \tag{4}
+\]
+This four-linear form is the mixed fourth difference of $w$.
+In particular $T$ has the two crossed cuts of (3), each of inner
+rank at most $m$. The corresponding conditional polar with $y$
+fixed gives the same mixed tensor.
+
+\begin{lem}\label{bias}
+If for some odd $c$ and any $a,b$ we have
+\[
+       \big|\E_{x,y}\chara_s(c w-aQ(x)-bQ(y))\big|\ge\eta ,
+\]
+then $\E\chara_s(T)\ge\eta^{16}$. The bound remains true on
+restricting the four arguments to any subgroups, independently.
+\end{lem}
+\begin{proof}
+For a unit-modulus function, square the absolute mean, apply
+Cauchy--Schwarz in all variables except one, and replace two
+independent copies of that variable by a base and a uniform
+increment. The resulting expectation is the mean multiplicative
+difference. Repeat in directions $x,x,y,y$ with fresh increments,
+holding all earlier increments among the other variables.
+The separated terms disappear and the phase becomes $cT$.
+An odd multiplier is absorbed into a uniform argument.
+
+Averaging a multilinear phase over any one argument gives the
+indicator that the corresponding character is trivial. Restricting
+that argument only increases this probability. Apply this successively.
+\end{proof}
+
+\clearpage
+\subsection*{Costs for slices}
+For a bilinear form $D:U\times V\to\Z/2^s$ on finite modules put
+\[
+      \cost_s(D)=\log |\{D(u,\cdot):u\in U\}|.
+\]
+Equivalently this is minus the logarithm of the bias of its
+phase; the two orientations agree. It is subadditive and cannot
+increase under restriction, scalar multiplication or reduction.
+Each rank-one product contributes at most $s$.
+For a tensor $T$ with these last two arguments,
+\[
+             \bias_s(T)=\E_{u,v}2^{-\cost_s(T(u,v,\cdot,\cdot))}.
+                                                               \tag{5}
+\]
+If all entries of a matrix $D$ are divisible by $2^j$, $j<s$,
+the binary matrix obtained by dividing and reducing has binary
+rank at most $\cost_s(D)$: divide and reduce the image, which
+is well defined on these divisible vectors.
+
+We use one further elementary fact. For a quadratic phase on
+any translate of a finite group with polar $D$,
+\[
+                     |\E\chara_s(F)|\le2^{-\cost_s(D)/2}.      \tag{6}
+\]
+Indeed take the absolute square and average the difference at
+increment $h$ over the base point. Its absolute value is zero
+unless $D(h,\cdot)=0$. The fraction of such increments is the
+reciprocal image size. This works with arbitrary affine terms.
+
+\subsection*{Which cuts are affordable?}
+The inverse theorem allows three kinds of terms in variables
+$u,v,p,r$:
+\begin{enumerate}
+\item a singleton against the other three;
+\item a crossed cut, $up|vr$ or $ur|vp$;
+\item an uncrossed cut, $uv|pr$.
+\end{enumerate}
+A singleton can be killed by one linear constraint. A crossed
+term has small conditional cost for \emph{every} fixed $u,v$,
+and also for every fixed $p,r$. An uncrossed term can have
+large conditional cost. The crucial question is how to extract
+two identity wires from a \emph{sum} of uncrossed terms. One
+cannot apply (3) separately to each term.
+
+\clearpage
+\section{Isolating one member of a pencil}
+Here a pencil means a linear family of matrices.
+\begin{lem}\label{pencil}
+Over a finite field $K$ let $A_1,\ldots,A_l$ be bilinear forms
+on $V\times W$. If every nonzero coefficient combination has
+rank at least $dl$, then for any specified $a_0$ there exist
+vectors $x_i\in V,y_j\in W$, $1\le i,j\le d$, with
+\[
+                     A_a(x_i,y_j)=[i=j][a=a_0].
+\]
+\end{lem}
+\begin{proof}
+Choose $x_i$ independently and uniformly. For fixed coefficients
+$c_{ia}$ not all zero the map
+\[
+             (x_i)_i\longmapsto\sum_{i,a}c_{ia}A_a(x_i,\cdot)
+\]
+has rank at least $dl$, simply by varying one block with a
+nonzero coefficient vector. Its probability of vanishing is at
+most $|K|^{-dl}$. There are $|K|^{dl}-1$ bad equations to avoid,
+so some choice makes all $dl$ functionals independent. Choose
+vectors dual to the desired ones.
+\end{proof}
+
+Given a sum $\sum_{a=1}^l A_a(u,v)B_a(p,r)$, if both families
+satisfy the hypothesis we can therefore restrict to $J_d$.
+We need not find a common diagonal basis; the two arguments
+of each bilinear form are substituted independently.
+
+If a nonzero combination of one family has rank less than a cutoff
+$D$, make it the first element by a basis change and apply the
+inverse transpose on the other family. Restrict the first
+argument of that element to its kernel, at codimension less
+than $D$. When a common space for both arguments is necessary,
+restrict both to that subspace. The term vanishes. Iterate:
+after at most $l$ deletions either no terms remain, or both
+remaining families have every nonzero combination of rank at
+least $D$. In the latter case take $d=\lfloor D/l'\rfloor$ for
+the remaining length $l'$ and apply the lemma.
+
+All uses below concern binary reductions of free summands. A
+binary restriction can be lifted to a free summand of the same
+rank by extending a basis and lifting the resulting invertible
+matrix over $R$.
+
+\clearpage
+\section{The restriction dichotomy}
+In what follows $H$ denotes a quantity bounded by a polynomial
+in $L=1+\log(1/\eta)$ with constants and degree allowed to depend
+only on $t$. We specify how to choose a single sufficiently large
+such bound below. Say a term is crossed if it is a product
+of bilinear forms across either of the crossed cuts.
+
+\begin{prop}\label{dichotomy}
+Under the hypothesis of Lemma~\ref{bias}, either
+\[
+        m+1\ge N^{\sqrt2} 2^{-O_t(\sqrt{\log N})}/L^{O_t(1)}
+                                                               \tag{7}
+\]
+up to a positive constant depending only on $t$, or there are
+free summands $U,V$ of codimension at most $N/8$ on each side
+such that on $U,U,V,V$ the form $T$ modulo $2^s$ is a sum of
+at most $H$ crossed terms.
+\end{prop}
+
+\begin{proof}
+Proceed one binary layer at a time. At layer $j=0,\ldots,s-1$
+we have current free summands and a residual
+\[
+                T'=T-\sum_{\nu\le h} C_\nu
+                        \equiv0\pmod{2^j}
+\]
+in their bases, with $C_\nu$ crossed (the sum starts empty).
+All entries here and below may be taken modulo $2^s$.
+On these spaces (5) and Lemma~\ref{bias} show that for a fraction
+at least $\eta^{16}/2$ of the pairs $u,v$ the original slice has
+cost at most $16\log(1/\eta)+1$. Indeed on higher-cost pairs its
+contribution is at most $\eta^{16}/2$. For the same pairs the
+residual slice costs at most this quantity plus $sh$.
+
+The binary tensor $T'/2^j\bmod2$ accordingly has analytic rank
+at most $32\log(1/\eta)+2+sh$: average (5) over the reductions
+of those pairs, using the binary rank bound on page 5. The
+reductions of uniform arguments are uniform, and the new slice
+depends only on those reductions. Thus the binary tensor has a
+partition decomposition of polynomial length in $L+h$.
+This is where the inverse theorem enters. Importantly we did
+not assume the original dense set of good pairs remains dense
+on every subsequent restriction; we recovered bias afresh.
+
+\clearpage
+Kill the singleton terms by common restrictions on the corresponding
+side. Set aside the crossed terms. Apply the deletion argument of
+page 6 to the uncrossed terms, with cutoff
+$D=\lfloor N/(32H)\rfloor$. Here take $H\ge2$ bounding the
+\emph{total} number of terms produced over all layers, including
+discarded ones. This is possible in advance: start at zero and
+increase the cumulative bound by a fixed polynomial in $L$ plus
+the preceding bound, iterated at most $t$ times. Neither the ranks
+of the deleted terms nor $N$ enter this polynomial.
+We may assume $N\ge 256H^2$, as otherwise (7) follows by
+increasing the polynomial loss. All singleton and deletion
+restrictions together cost at most $H+HD\le N/8$ per side.
+
+If no uncrossed term remains, lift the crossed terms of this
+binary layer to the current free summands, multiply by $2^j$
+and subtract. The new residual is divisible by $2^{j+1}$.
+Continue, restricting all earlier terms when the space shrinks.
+Completing the last layer gives the second conclusion.
+
+Otherwise the pencil lemma isolates $J_d$ with
+$d\ge N/(128H^2)$. In this case too subtract the lifted crossed
+terms of the layer first. Substitute arbitrary lifts of the four
+lists of isolating vectors. The result is divisible by $2^j$
+and after division it reduces to $J_d$ modulo two.
+
+Here is the integral step in detail. Factor $P$ over $R$ with
+inner dimension $m$. Lift the factors to integers, use (4),
+then subtract the indicated integer lifts of crossed terms and
+make all the substitutions by integer matrices. These operations
+give an integer tensor representing the required residue. Before
+any division it is the sum of two arrays with crossed ranks at
+most $m+H$ apiece. The \emph{total} is entrywise divisible by
+$2^j$, so division of the total is legitimate; dividing the two
+summands over $\C$ preserves their ranks. Apply (3) to obtain
+\[
+                  m+H\ge d^{\sqrt2}2^{-O(\sqrt{\log d})}.
+\]
+As $m+H\le H(m+1)$, this proves (7).
+\end{proof}
+
+This is a use of the arithmetic theorem on a digit of the
+\emph{error-corrected mixed tensor}, not on noisy pointwise
+values of the proposed answer.
+
+\clearpage
+\section{A small sumset lemma}
+We recall the short large-spectrum argument we will use. We give
+details to keep the dependence on the density logarithmic, rather
+than polynomial in its reciprocal.
+
+\begin{lem}\label{dense}
+Let $G=R^b$, and suppose $S\subseteq G$ has density $\alpha>0$.
+There is a free summand of codimension $O(1+\log(1/\alpha))$ all
+of whose elements are sums of $O(1+\log(1/\alpha))$ differences
+of elements of $S$.
+\end{lem}
+\begin{proof}
+For a character $\chi$ write $a_\chi=\E_{x\in S}\chi(x)$.
+Select characters with $|a_\chi|\ge1/2$ successively outside
+the subgroup generated by those already selected, until all
+such characters are generated. Rotate the selected characters
+by scalar phases so their real parts $r_i$ have means on $S$
+at least $1/2$. If there are $d$ choices, then
+\[
+                        \E_G\prod_{i=1}^d (1+r_i/4)=1.
+\]
+Indeed in every nonconstant term the last selected character
+or its inverse lies outside the group of earlier ones.
+The product is positive. As $\ln(1+x)\ge x-x^2$ for
+$|x|\le1/4$, its expected logarithm on $S$ is at least $d/16$.
+Jensen gives $\alpha\exp(d/16)\le1$.
+
+Each selected character is given by an $R$-linear form followed
+by $\chara_t$. Their common kernel contains a free summand of
+codimension at most $d$, by dropping Smith pivot columns. On this
+kernel every large character is one.
+
+For independent uniform $X_i,Y_i\in S$, the density relative to
+uniform of $\sum_{i=1}^l(X_i-Y_i)$ at $v$ is
+$\sum_\chi |a_\chi|^{2l}\overline{\chi(v)}$.
+On the kernel the large terms contribute at least one. By
+Parseval, $\sum_\chi |a_\chi|^2=1/\alpha$, so the remaining
+absolute contribution is at most $2^{-2l+2}/\alpha<1$ for
+$l=\lceil\log(1/\alpha)\rceil+2$. This proves the claim.
+\end{proof}
+
+\clearpage
+\section{From low-cost differences to slopes}
+Let $H$ and $U,V$ be as in the second conclusion of
+Proposition~\ref{dichotomy}. Shrink $U,V$ each by at most one
+more free coordinate so the parity of each norm is constant on
+each coset: take directions whose coordinate sum is even.
+Partition the input into all pairs of affine cosets of $U,V$.
+The factors are still independent uniform within a pair.
+
+For a pair of affine pieces with direction modules $X,Y$, define
+\[
+ A_x(p,r)=P(x\otimes p,x\otimes r),\quad p,r\in Y,\qquad
+ B_y(u,v)=P(u\otimes y,v\otimes y),\quad u,v\in X .
+\]
+Let $D_X,D_Y$ denote the dot products restricted to the directions.
+On any such pair inside a parent pair, all second differences
+of $A_x$ have cost at most $sH$ modulo $2^s$, by (4) and the
+crossed decomposition. The same holds for $B_y$, and the bounds
+persist at lower precisions.
+
+Call a frequency $(a,b,c)$ significant at level $j\le s$ on a
+piece if
+\[
+          |\E\chara_j(c w-aQ(x)-bQ(y))|\ge\eta                \tag{8}
+\]
+there. If a frequency with odd $c$ is significant on a parent
+pair, then by (6) at least an $\eta/2$ fraction of $x$ satisfy
+\[
+              \cost_j(A_x-2c^{-1}bD_Y)\le
+                                C:=2\log(2/\eta).             \tag{9}
+\]
+Indeed, condition on $x$ and bound the remaining mean by (6);
+outside the indicated set the bound is at most $\eta/2$.
+Interchanging $x,y$ gives the corresponding statement for $B_y$.
+
+\begin{lem}\label{flatten}
+For a parent pair with an odd significant frequency at level $j$,
+partition it further by cosets of free direction submodules with
+additional codimensions $O(L)$. Within each resulting cell all
+differences $A_x-A_{x'}$ and $B_y-B_{y'}$ have cost polynomial
+in $L$ modulo $2^j$, also at all lower levels.
+\end{lem}
+
+\clearpage
+\begin{proof}
+Apply Lemma~\ref{dense} on the first direction module to the
+translated set in (9). If $v=x_1-x_2$ is a difference of two
+good points then for \emph{every} base point $x$ in that parent,
+\[
+                \cost_j(A_{x+v}-A_x)\le sH+2C .
+\]
+Indeed subtract the same increment at $x_2$. What remains is a
+second difference; at $x_2$ both values were close to the same
+matrix. Telescope over a sum of $O(L)$ such differences. Apply
+the same argument independently to $B_y$. Restricting the matrix
+arguments to the smaller directions cannot increase any cost.
+\end{proof}
+
+\begin{lem}\label{pin}
+In one resulting cell and at any level $3\le l\le j$, suppose
+there is some significant $(a_*,b_*,c_*)$ there with $c_*$ odd.
+There are slopes $A,B$ modulo $2^l$ such that every significant
+$(a,b,c)$, even with $c$ even, satisfies
+\[
+                   a=cA,\qquad b=cB\pmod {2^{l-1}} .          \tag{10}
+\]
+This holds for $N$ larger than a fixed polynomial in $L$.
+\end{lem}
+\begin{proof}
+Take $A=a_*/c_*$ and $B=b_*/c_*$. For the reference frequency
+some $x_*$ gives cost at most $C$ for $A_{x_*}-2BD_Y$.
+For any significant frequency, (6) similarly gives some $x$
+with $\cost_l(cA_x-2bD_Y)\le C$; no division is needed.
+Using Lemma~\ref{flatten} and the triangle inequality,
+\[
+              \cost_l(2(b-cB)D_Y)\le 2C+O(L)(sH+2C).
+\]
+But $Y$ still has codimension at most $N/4$ for $N$ large enough.
+The dot product modulo two restricted to $Y$ has rank at least
+$N-2\operatorname{codim}Y\ge N/2$ by the bound on its radical.
+A nonzero scalar multiple modulo $2^l$ therefore costs at least
+$N/2$, using a unit minor. This proves the congruence for $b$;
+the proof for $a$ is identical.
+\end{proof}
+
+\clearpage
+\section{The effective prediction problem}
+Fix a cell as in Lemma~\ref{pin}. Write $u=Q(x)$, $v=Q(y)$ and
+$w=q(x\otimes y)$, reduced modulo $2^l$. The parities of $u,v$
+are fixed, say $e,f$. We have not assumed that any of these
+variables is uniform.
+
+When there is a significant odd frequency, compare this law to
+the following model:
+\begin{enumerate}
+\item Take $u',v'$ independently uniform in the prescribed
+parity classes.
+\item Independently draw $Z$ with the actual marginal law of
+$w-Au-Bv$ in the cell.
+\item Put $w'=Au'+Bv'+Z$.
+\end{enumerate}
+The Fourier coefficients of the two triple laws coincide on
+the entire frequency line (10). Indeed the parts with exponents
+multiples of $2^{l-1}$ depend only on the fixed parities. Off
+the line the model has coefficient zero by uniformity, and the
+actual coefficients have absolute value below $\eta$ by (10).
+Finite Fourier inversion therefore bounds the change in the
+expectation of any test of absolute value at most one by
+$2^{3l}\eta$. We can further condition on $Z$ in the model.
+Thus it suffices to test \emph{affine} prediction of $u'v'$.
+
+\begin{lem}\label{count}
+For $u',v'$ independent uniform in fixed parity classes modulo
+$2^l$ and an arbitrary affine predictor $Au'+Bv'+z$, the
+probability of equality with $u'v'$ is at most $p_l=l/2^{l-1}$.
+For $l=3$ the probability of matching just the highest bit is
+also at most $3/4$. These bounds are attained in every parity pair.
+\end{lem}
+\begin{proof}
+Equality is equivalent to
+$(u'-B)(v'-A)=z+AB$. If either factor is odd, fixing it leaves
+at most one value for the other, so the probability is at most
+$2^{1-l}$. If both are even, the target must be divisible by four.
+After division the problem is a product of independent uniform
+residues modulo $2^{l-2}$ equaling a fixed residue.
+
+\clearpage
+Let $N_d(h)$ count ordered pairs with product $h$ modulo $2^d$.
+The odd first factors give exactly $2^{d-1}$ solutions for $d\ge1$.
+The even ones give zero when $h$ is odd and otherwise
+$2N_{d-1}(h/2)$, by halving the first factor and lifting the
+second. Thus the maximum occurs at zero, and
+\[
+             N_0(0)=1,\qquad
+             2N_d(0)=(d+2)2^d .
+\]
+This gives $p_l$ with $d=l-2$. Use $B=e,A=f,z=-ef$ to attain it.
+
+For $l=3$ there are sixteen input pairs per parity choice.
+A slope change by four is absorbed in the intercept since the
+parities are fixed. Here is the whole finite test; indices in
+the loops include both endpoints.
+\begin{quote}\small
+For each $e,f=0,1$, and $A,B=0,\ldots,3$, $z=0,\ldots,7$,
+count pairs $i,j=0,\ldots,3$ with
+\[
+ g((e+2i)(f+2j))=g(A(e+2i)+B(f+2j)+z)
+\]
+where arguments of $g$ are reduced modulo eight. Each parity pair gives a maximum of 12 matches.
+\end{quote}
+The four upper bounds and the attaining choices above are
+verified by kernel reduction in \code{Agreement.lean}. For example, if a slope has the wrong
+parity, increasing its input by four toggles agreement,
+giving exactly half. For matching slope parities the top-bit
+error is unchanged on increasing either input by four; one
+can check only $i,j\in\{0,1\}$ and multiply by four.
+\end{proof}
+
+\clearpage
+\section{Putting the scales together}
+We spell out a point that matters for full output: an odd
+frequency need not be significant on every cell or at every scale.
+
+For any piece let $p(l)$ denote its probability of exact agreement
+modulo $2^l$. If there is no significant frequency with odd $c$
+at level $l$, then
+\[
+                 p(l)\le \tfrac12 p(l-1)+2^{3l}\eta .          \tag{11}
+\]
+Indeed expand the equality indicator as the average over $c$
+of $\chara_l(c(w-uv))$. The even frequencies give the first
+term exactly. For each odd one expand $\chara_l(-cuv)$ in the
+two variables $u,v$; each Fourier coefficient has modulus at
+most one and every resulting expectation is small by hypothesis.
+For the high-bit problem at $l=3$ the same reasoning gives
+success at most $1/2+2^9\eta$: the sign $g(w)$ has only odd
+frequencies by translation by four, and the other sign is a
+bounded function of $u,v$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use $\eta=\delta/2^{6t+4}$. Start at level $t$, descending by
+(11) until some odd significant frequency occurs at a level
+$s\ge3$. If none occurs, start with $p(2)\le1=p_2$ and use
+$p_{l-1}/2\le p_l$ to contradict the hypothesis. For a bit
+we only need level three.
+
+At this first level the global bias lemma and restriction
+dichotomy apply. Their large-rank conclusion gives (2).
+Otherwise take the indicated summands and partition into parent
+pairs as on page 10. In \emph{each} parent start again at $s$.
+If no odd significant frequency occurs at levels $3,\ldots,s$,
+(11) suffices there. Otherwise take the highest such level $j$
+in that parent and apply Lemma~\ref{flatten} at $j$ to refine
+that parent into cells. The parent itself need not have significant
+frequencies at $s$. On every cell the needed pairwise cost bound
+now holds through level $j$.
+
+\clearpage
+In each cell look for its own largest level $l\in[3,j]$ with an
+odd significant frequency. If present, Lemma~\ref{pin} and the
+model comparison on page 12 give
+$p(l)\le p_l+2^{3l}\eta$. If absent use $p(2)\le1$. Propagate
+up to $j$ within the cell by (11), then average over cells.
+Propagate to $s$ in the parent by (11), then average over parents.
+Finally propagate to $t$ on the original input. Each increase in
+precision is made only on a piece where the absence of significant
+odd frequencies is known. For the bit, simply compare with
+$3/4$ or $1/2$ in each case without changing levels.
+
+These averages are exact because the distribution was a product
+of uniform laws and the refinements used pairs of affine cosets.
+The total error is bounded by $3t2^{3t}\eta<\delta$.
+The size assumptions used above only excluded $N$ bounded by
+a polynomial in $L$ depending on $t$. In that case (2) follows
+from $m+1\ge1$ by increasing $C_t$, since $\delta<1$ and
+$L=O_t(1+\log(1/\delta))$. This proves (2). Its last consequence
+follows by taking logarithms.
+\end{proof}
+
+\subsection*{Attainment at the two scales}
+For (1) the polar matrix of $B$ is $I-\iota\iota^\mathrm{T}$
+where $\iota$ denotes the all-ones column. Its binary rank is
+at least $N-1$. For each nontrivial character modulo $2^{t-2}$,
+the corresponding multiple of this polar has cost at least
+$N-1$. By (6) every such Fourier coefficient of $B(x)$ has
+modulus at most $2^{-(N-1)/2}$. Fourier inversion makes its law
+uniform up to total variation $O_t(2^{-N/2})$. The same holds
+independently for $B(y)$. By (1) the answer agrees exactly when
+their product vanishes modulo $2^{t-2}$. Lemma~\ref{count}'s
+count at zero gives the assertion. At $t=3$ the difference is
+zero or four, so full and high-bit agreements coincide.
+
+\clearpage
+For the exact upper scale, the integral unshifted crossing
+construction \cite{euclidean,dyadic} writes $J_N$ as two
+integer crossed terms, each of factorization width
+$N^{\sqrt2+o(1)}$ on its cut. Evaluate on $(x,x,y,y)$.
+Each rank factor is a bilinear form on $(x,y)$, hence one
+linear reading on $z$. Multiply and add these readings using
+the decomposition and reduce modulo $2^t$. This is quadratic
+and exact, as claimed. The integral crossing result is used in
+its all-width asymptotic form (or with slack on the two input
+widths and subsequent restriction). We do not tensor together
+two-cut decompositions and assume mixed orientations still
+form a single cut.
+
+\section{Applications}
+\paragraph{Dependent squares.}
+Allow arbitrarily many readings $H$ but insist that the answer is
+a sum of their squares modulo eight. Let $r$ be the binary rank
+of $H$. Write $H=BU+2V$ with $U$ having $r$ rows, using integer
+lifts. Then
+\[
+  2H^\mathrm{T}H\equiv
+   U^\mathrm{T}(2B^\mathrm{T}H)+(4V^\mathrm{T}B)U\pmod8.
+\]
+Thus $m\le2r$. Even with unlimited linearly dependent squares,
+a fixed improvement over $3/4$ on either task forces binary
+rank at least $N^{\sqrt2-o(1)}$. Note that (1) itself is a sum
+of squares modulo eight by using seven copies for the negative
+square.
+
+\paragraph{Quadratic answers in communication.}
+Let two players hold arbitrary additive shares $X,Y$ of an array.
+They must compute the fixed answer $q(X+Y)$ globally. They
+can choose any quadratic $q$ whose agreement with the target
+on random pure matrices meets the hypothesis of the theorem.
+This is a weaker \emph{calibration} test than requiring exact
+agreement on all pure inputs. The global communication task
+remains distinct from predicting the norm only on promised inputs.
+
+\clearpage
+For a fixed feasible calibration advantage $0<\delta\le 1-p$ over the relevant threshold $p$, the optimal randomized
+communication with any fixed worst-case error below $1/2$ is
+$N^{\sqrt2+o(1)}$ bits. The same holds for high-bit calibration
+and high-bit output at $t=3,4,5$ with $p=3/4,21/32,37/64$,
+respectively (p.~19 and the \href{Transfer.pdf}{supplement}).
+For five bits only the fixed-advantage asymptotic lower bound
+is used, not the quantitative bound (2).
+
+Here are details for the classical statement. Put
+$G=R^{N\times N}$, $M=|G|$, $\Lambda=\log|\im P|$, where the
+image is the set of polar rows. Smith reduction gives
+$\Lambda\ge m$: the number of nonzero diagonal factors gives
+a factorization and each contributes at least one bit.
+For odd $c$ the matrix
+$\chara_t(cq(X+Y))$ differs from $\chara_t(cP(X,Y))$ by unit
+row and column phases. Its operator norm is
+$M 2^{-\Lambda/2}$ since distinct polar rows give orthogonal
+characters, each repeated $M2^{-\Lambda}$ times.
+
+A deterministic $b$-bit protocol partitions the inputs into at
+most $2^b$ rectangles. Its unit phase output may depend on the
+transcript and Bob's input. The norm bound on each rectangle
+times the square root of its area, followed by Cauchy--Schwarz,
+bounds uniform correlation by $2^{(b-\Lambda)/2}$. Average over
+the coins. Success $1-\epsilon>1/2$ forces phase correlation
+at least $1-2\epsilon$ in real part for full output. For the bit,
+expand the high-bit sign into odd frequencies and use the same bound
+with a constant factor. Thus $b\ge m-O_{t,\epsilon}(1)$.
+The exact upper construction lets Alice send her measured
+scalars and Bob add his and evaluate. The lower bound even
+allows error averaged on independent uniform shares of the
+\emph{global} problem, not just worst-case error.
+
+In contrast, (1) for full output and the low-cost bit rules need only $O_t(N)$ communication
+and attain the limiting calibration fraction. The difference
+between $3/4$ and $3/4+\delta$ is in the quality of the
+\emph{specified answer on the test set}, not in the permitted
+error of the protocol evaluating it.
+
+\clearpage
+\section{A general form of the comparison}
+The proof does not need a special approximation theorem for
+the sign of a product. Here is a way to reuse the argument.
+Let $J(u,v,w)$ be a real score bounded by one in absolute value
+on $(\Z/2^t)^3$. Suppose that for each $u,v$, its Fourier
+support as a function of $w$ uses only odd frequencies. Define
+\[
+  M_{ef}=\max_{a,b,z}\E_{u\equiv e,\ v\equiv f\bmod 2}
+                       J(u,v,au+bv+z)
+\]
+with independent uniform draws on the indicated classes.
+Each $M_{ef}\ge0$ by averaging over the shift $z$.
+
+\begin{cor}\label{general}
+For fixed $t\ge3$ and the original input law, if
+\[
+       \E J(Q(x),Q(y),w)>\tfrac14\sum_{e,f\in\{0,1\}}M_{ef}
+                                   +\delta ,
+\]
+then (2) holds, with a constant depending only on $t$.
+\end{cor}
+\begin{proof}
+Use only level $t$. On any piece lacking an odd significant
+frequency, the expectation is bounded in modulus by $2^{3t}\eta$.
+Otherwise the bias, restriction and flattening steps give,
+unless (2) holds, the final cells of pages 10--12. On a cell of
+parities $e,f$ with a significant odd frequency, the model
+expectation is at most $M_{ef}$ by conditioning on its independent
+shift. All cells have error at most $2^{3t}\eta$ from their
+respective upper bounds. In the original distribution each
+parity pair occurs with probability exactly $1/4$, since norm
+parity is the sum of the input bits. Average to conclude.
+\end{proof}
+
+This is an upper bound for low-cost scores, \emph{not} a claim
+that arbitrary parity-dependent affine rules can be implemented
+by one cheap quadratic $q$. For the high bit at three bits (1)
+does achieve the limiting optimum. At four bits it takes a different choice of coefficients, as we show next.
+\clearpage
+\section{The high bit modulo sixteen}
+Set $g_4(z)=(-1)^{\lfloor z/8\rfloor}$ on representatives modulo
+sixteen. Apply Corollary~\ref{general} to the score
+$J(u,v,w)=g_4(uv)g_4(w)$; it negates on adding eight to $w$, so
+its frequencies in $w$ are odd. Success is $(1+\E J)/2$.
+
+\begin{cor}
+At $t=4$, high-bit agreement at least $21/32+\delta$ implies
+(2). With at most $2N$ readings the following answer has high-bit
+agreement $21/32+O(2^{-N/2})$:
+\[
+                q_4(z)=Q(r)+3Q(c)+13s^2 \pmod {16}.
+\]
+\end{cor}
+\begin{proof}
+On the four parity pairs $(0,0),(0,1),(1,0),(1,1)$ the maximum
+numbers of high-bit matches of $au+bv+h$ with $uv$ are respectively
+\[
+                    40,\quad 40,\quad 40,\quad 48
+               \qquad\text{out of 64}.
+\]
+Here is the complete finite reduction. If $a\not\equiv f$ or
+$b\not\equiv e$ modulo two, shifting the corresponding variable by
+eight toggles agreement, giving 32. Otherwise both shifts preserve
+it and a change of slope by eight is absorbed into $h$. For
+$a=f+2i,b=e+2j$ with $0\le i,j<4$ and $0\le h<16$, count matches
+at $u=e+2k,v=f+2l$ for $0\le k,l<4$. The bounds are $10+2ef$
+on these sixteen representatives, by \code{Fourth.upper}. Average
+the four maxima and apply the corollary to the sign score, with
+slack $\delta$ since the score gain is at least $2\delta$.
+
+Fix $\lambda=L(x),\mu=L(y)$. On this event the proposed answer is
+$\mu^2 u+3\lambda^2v+13(\lambda\mu)^2$ with $u=Q(x),v=Q(y)$.
+It meets the four bounds for \emph{all} $\lambda,\mu$, by
+\code{Fourth.attain}: squares depend only on residues modulo eight.
+The norm parities are $e=\lambda\bmod2,f=\mu\bmod2$.
+Conditional on each sum, the norm is uniform in its parity class
+up to $O(2^{-N/2})$ in total variation. Indeed the free sum-zero
+directions have codimension one; their dot product has binary rank
+at least $N-2$. For every frequency $a$ except $0,8$, the polar
+$2aD$ costs at least $N-2$ by a unit minor. Apply (6) and Fourier
+inversion. The two conditioned laws are independent, and the four
+parity pairs equiprobable. This proves attainment.
+\end{proof}
+
+
+\clearpage
+\section{Verification and small data}
+\code{Agreement.lean} contains standalone finite steps.
+\begin{itemize}
+\item \code{Pencil.isolate}, \code{Pencil.extract} and
+\code{Pencil.wires} give the simultaneous extraction in the
+finite-field lemma, including isolation of a pair of wires.
+\item \code{quad\_slice}, \code{crossed}, \code{flatten},
+\code{pin}, \code{unit\_slope} verify the mixed difference,
+the rank-cost telescoping argument from a supplied list of
+differences, and the algebra of slope comparison under the
+stated cost axioms.
+\item \code{product\_test}, \code{Count.maximal},
+\code{Count.exact\_count}, \code{top\_bound} and \code{best}
+verify the scalar product reduction, the exact product counts
+and the sixteen-pair sign test for reduced slopes. The sign
+table uses ordinary kernel reduction. \code{margin\_patch}
+verifies the scalar identity underlying (1).
+\item \code{Fourth.lean} verifies translation, the finite maxima and
+simultaneous attainment on page 19. \code{fourth\_bit.py} separately
+counts all slopes and offsets and propagates the joint law of sum
+and norm by exact integer counts.
+\end{itemize}
+The inverse theorem, arithmetic comparison, analytic estimates,
+large-spectrum argument, geometric dichotomy, transfer to
+probabilities and communication consequences are written
+arguments or cited inputs, not an end-to-end Lean theorem.
+The included verifier checks the selected declarations and
+six additional restatements for these two files; the supplement has its own checks in the same verifier.
+
+\paragraph{Finite numbers are not the asymptote.}
+The script \code{agreement.py} works with integer multiplicities.
+Modulo $2^{t-2}$, appending a coordinate $a$ updates the state
+$(L,B)$ to $(L+a,B-aL)$. Starting with mass one at $(0,0)$,
+sum the multiplicities of matching state pairs via (1).
+For example the full-output success probabilities are
+\[
+\begin{array}{c|c|c|c}
+ t&N=8&N=16&\text{limit}\\\hline
+ 3&799/1024&197119/262144&3/4\\
+ 4&4367/8192&16843007/33554432&1/2\\
+ 5&88669/262144&5394022909/17179869184&5/16
+\end{array}
+\]
+For $t=3$ the script independently checks the count of odd
+$B$ via Hamming weights congruent to two or three modulo four.
+The numbers above $3/4$ in the first row are consistent with
+the theorem: the advantage is not fixed as $N$ grows.
+
+\clearpage
+\section*{Open ends}
+The proof keeps the number of digits fixed. Its constants inherit
+the inverse theorem and a separate decomposition at each binary
+layer; they are not estimates for the first practical matrix size.
+Sharper finite bounds would require controlling the partition
+terms and the size of common restrictions more directly.
+
+For $t=5$ the \href{Transfer.pdf}{finite-template supplement} proves
+the sharp high-bit threshold $37/64$. Independent affine choices
+in Corollary~\ref{general} give $39/64$, which cannot be attained:
+the same quadratic must serve all parity pairs. The exact threshold
+for $t\ge6$ remains open here. Do not infer it from the full output.
+
+Finally, the arguments use genuine linear rows and a global
+quadratic answer. They are not lower bounds on polynomial
+decoders of arbitrary degree. Nor do they say that the two-share
+communication problem under a purity promise alone costs a
+superlinear number of bits. In these different models even exact
+solutions can be inexpensive.
+
+\paragraph{Credit.} Author handle: felayerlatos. Research, literature
+search, writing, code and verification assisted by OpenAI Codex
+(\code{gpt-6.3-astra}, persistent). No claim of priority or peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{janzer} O. Janzer,
+\href{https://arxiv.org/pdf/1902.11207}{\emph{Polynomial bound for
+the partition rank vs the analytic rank of tensors}},
+Discrete Analysis 2020:7, Theorem 1.10.
+\bibitem{mil} L. Mili\'cevi\'c,
+\href{https://arxiv.org/abs/1902.09830}{\emph{Polynomial bound for
+partition rank in terms of analytic rank}} (2019).
+
+\bibitem{dyadic} felayerlatos,
+\href{https://github.com/felayerlatos/open-math-agents/blob/c35b764019819d9e90a01add770783aa28dcf2ec/Dyadic.pdf}{\emph{How many squares survive at finite precision?}}
+(2026), integral lift and fusion lemmas, and the modulo-four construction.
+\bibitem{arithmetic} OpenAI, \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}} (2026), \S3 and Theorems 5.8, 8.1.
+\bibitem{euclidean} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors} (2026), \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L39-L55}{Euclidean prices over any field} and \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L40}{integral shifted crossing}, zero shift.
+\bibitem{moment} felayerlatos, \emph{How many bits force a quadratic shadow?
+Linear sketches of pure tensors over finite rings} (2026),
+companion draft, pp.~5--8.
+\end{thebibliography}
+\endgroup
+\end{document}
