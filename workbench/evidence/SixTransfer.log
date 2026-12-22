@@ -1,0 +1,3 @@
+Six.exact_rate : Six.count Six.test * 128 = 69 * 64 ^ 6 ∧ Six.count Six.test * 32 > 17 * 64 ^ 6
+RouteContract : Six.count Six.test * 128 = 69 * 64 ^ 6 ∧ Six.count Six.test * 32 > 17 * 64 ^ 6
+'RouteContract' depends on axioms: [propext, Classical.choice, Quot.sound]

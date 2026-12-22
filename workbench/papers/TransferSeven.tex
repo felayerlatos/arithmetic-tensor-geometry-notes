@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{13524B}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Seven bits \quad / \quad Approximate computation}
+\fancyhead[R]{\small Research draft \quad 22 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}\setlength{\emergencystretch}{1.5em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\R}{\mathbb Z/128\mathbb Z}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Seven bits: two coordinates suffice}\\[6pt]
+{\large A sharp bound from the first primitive quadratic block}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad AI-assisted research draft}
+\end{center}
+\begin{abstract}
+We solve the seven-bit high-bit game (S1) of \cite{T} in every
+dimension. Its success probability is $33/64$ in dimension one
+and $1061/2048$ in all dimensions at least two.
+Averaging over units constrains the intercept but leaves a
+gap of $3/2048$ if a square law may be translated arbitrarily.
+It suffices to retain one additional unary or binary block of a
+homogeneous quadratic form. The resulting upper bound coincides
+with an explicit two-coordinate strategy. The proof uses short
+exact finite tables, checked by two implementations.
+\end{abstract}
+
+\section{The game and result}
+Let $R=\R$ and $\tau(z)=\lfloor (z\bmod128)/64\rfloor$.
+Choose $\alpha,\beta$ independently and uniformly in $R^d$ and
+$a,b$ independently and uniformly in $R$, also independent of the vectors.
+Write $x=\alpha_1$, $y=\beta_1$, $z=\alpha\beta^\top$, and
+\[
+ u=x^2+2a,\quad v=y^2+2b,\quad
+ w=h(z)+aC(\beta)+bD(\alpha).
+\]
+Here $h$ is any polynomial of total degree at most two in the
+entries of $z$, including linear and constant terms; $C,D$ are
+homogeneous quadratic forms, allowing all mixed terms. Let
+$P_d$ be the maximum of $\prob(\tau(uv)=\tau(w))$.
+\begin{thm}\label{main}
+For every $d\ge1$,
+\[
+ P_1=\frac{33}{64}=\frac{1056}{2048},\qquad
+ P_d=\frac{1061}{2048}\quad(d\ge2).
+\]
+\end{thm}
+Thus the gain of the second coordinate is exactly $5/2048$.
+In the sign convention of \cite{T}, the limiting score is
+$2P_2-1=37/1024$, not $1061/2048$.
+The finite result is independent of the transfer theorem.
+
+\paragraph{How to read the proof.}
+First average over units \emph{before} relaxing the intercept.
+Then constrain the two independent laws of slopes, not just
+the score of each pair of slopes. The only numerical ingredients
+are finite equalities in Sections 2--5, with replication in Section 6.
+\clearpage
+\section{Matching and the orbit table}
+For a fixed pair of vectors call a side matched if
+\[
+ C(\beta)\equiv 2y^2\pmod4,\qquad
+ D(\alpha)\equiv 2x^2\pmod4,
+\]
+respectively. If the first coefficient is odd, changing $a$ by 64
+toggles only the predicted bit. If even but unmatched, changing
+$a$ by 32 changes the truth by $64v$ and the prediction by
+$32C(\beta)$, which differ by 64 modulo 128. Either way the
+success rate is $1/2$. The other side is symmetric.
+
+On matched inputs write $A=C(\beta)/2$, $B=D(\alpha)/2$ modulo
+64. Choose any integer lifts. Then $w=Au+Bv+k$ for
+$k=h(z)-Ax^2-By^2$. Given the vectors, $u,v$ are independent
+uniform in the parity classes of $B,A$, respectively. Adding 64
+to either variable preserves success. Set
+\[
+ S(A,B,k)=\sum_{i,j=0}^{31}
+ [\tau(uv)=\tau(Au+Bv+k)],\quad
+ u=(B\bmod2)+2i,\quad v=(A\bmod2)+2j.
+\]
+Here $[\cdot]$ is an indicator. Conditional success is $S/1024$.
+For $A,B$ both even set $W(A,B)=\max_{0\le k<128}S(A,B,k)$.
+
+Suppose $A$ odd. Scale the entire vector $\alpha$ by
+$l=1+4j$, $0\le j<32$. This preserves the input distribution
+and matching on both sides. The new second slope has lift $l^2B$,
+and its new intercept is
+\[
+            h(lz)-l^2(Ax^2+By^2)=K+4Lj+16Hj^2.
+\]
+This holds with the \emph{same} $K,L,H$ for that entire orbit.
+Changing variables $(u,v)\mapsto(Au,A^{-1}v)$ preserves the two
+uniform parity classes and the product. Put $c=AB\bmod64$.
+Replacing $AB$ by $c$ in $l^2AB$ changes the answer by a
+constant multiple of 64 since $l,v$ are odd; absorb it into $K$.
+The bound for the orbit, scaled by 1024, is therefore
+\[
+ T(c)=\frac1{32}\max_{\substack{0\le K<128,\ 0\le L<32\\0\le H<8}}
+ \sum_{j=0}^{31} S(1,c(1+4j)^2,K+4Lj+16Hj^2).
+\]
+Do not discard bit 6 of the second slope inside $S$. The table is
+\[
+ T(24)=T(40)=544,\quad T(8)=T(56)=512,\quad
+ T(c)=528\ \text{otherwise}.
+\]
+When either slope is odd set $W(A,B)=T(AB\bmod64)$, exchanging
+sides if needed. This is not a pointwise bound. Averaging over the
+corresponding unit action on each parity stratum proves, for any strategy,
+\[
+ \prob(\mathrm{success})\le \tfrac12+
+ \E\big[ [\mathrm{both\ matched}]\,(W(A,B)-512)\big]/1024.       \tag{1}
+\]
+The integrand is defined to be zero on unmatched inputs.
+\clearpage
+\section{When matching is not an identity}
+Use the symmetric score matrix
+\[
+                       M=2(W-528).
+\]
+By the finite table its entries are $0,32,-32$. Thus on matched
+inputs the integrand in (1), now in units of $1/2048$, is $32+M$.
+
+A side is \emph{compatible} if matched at every vector. If not,
+it fails with probability at least $1/4$. Indeed subtract twice
+the first coordinate squared from the raw slope and reduce modulo
+four. If there is an odd coefficient, the Boolean reduction is
+nonzero: squares give distinct linear monomials and mixed terms
+distinct quadratic ones. Otherwise divide by two first and use
+the same argument. A nonzero multilinear polynomial of degree at
+most two is nonzero on at least a quarter of the cube: fix all
+variables outside a highest-degree monomial. In dimension one
+the mismatch probability is $1/2$ for any incompatible side.
+
+If both sides are incompatible, their matching events are
+independent. By (1) success in units of $1/2048$ is at most
+$1024+(3/4)^2\cdot64=1060$.
+For just one incompatible side we need a slight refinement.
+
+\paragraph{One compatible side.}
+By testing the coordinate vectors and their pairwise sums, its
+half slope, say $A$, has the form
+\[
+ A=p y^2+2L(\beta')y+R_0(\beta')\pmod{64},\quad p\ \text{odd},
+\]
+where $\beta'$ omits the first coordinate, $L$ is linear and
+$R_0$ homogeneous quadratic. Complete the square. The new variable
+$X=y+p^{-1}L(\beta')$ is uniform independently of $\beta'$ and
+\[
+        A=pX^2+F(\beta'),\qquad F=R_0-p^{-1}L^2.             \tag{2}
+\]
+Every odd unit is a representative $p\in\{1,3,5,7\}$ times
+a unit square modulo 64: the eight units $1\bmod8$ are precisely
+the odd squares, verified by listing the odd residues. Thus it
+suffices to use those four $p$ in all laws below. A finite check gives
+\[
+ \max_{p,\,s,B\bmod64}\ \frac1{64}
+       \sum_{X=0}^{63} M(pX^2+s,B)=16.                        \tag{3}
+\]
+Fix the other vector, and then $\beta'$. The compatible side
+is always matched. Consequently if the other side is incompatible,
+(1) gives at most $1024+(3/4)(32+16)=1060$ in the same units.
+In dimension one replace $3/4$ by $1/2$ in both arguments;
+the bounds are then 1040 and 1048, both below 1056.
+
+\paragraph{Why another constraint is necessary.}
+With two compatible sides, allowing an arbitrary shift in both
+square laws gives a maximum of $8$ for the mean of $M$ (e.g.\
+$p=q=1$ and shifts 6 and 24). This is an upper bound of
+$1064/2048$, not a strategy. A homogeneous $F$ cannot simply be
+replaced by whichever nonzero constant optimizes the table.
+\clearpage
+\section{The first primitive block}
+We now use the fact that $F$ in (2) is homogeneous, without
+requiring its coefficients to be even. We describe a superset of
+the possible laws, sufficient for a sharp bound.
+\begin{lem}\label{primitive}
+The law of a compatible half slope is a mixture of laws
+\[
+        pX^2+2^v B_0(Y,Z)+s\pmod{64},                          \tag{4}
+\]
+where $X,Y,Z$ are independent uniform residues modulo 64,
+$p\in\{1,3,5,7\}$, and $s$ is a multiple of $2^v$ modulo 64.
+For $v=0,1,2,3$ the six choices of $B_0$ are
+\[
+  Y^2,\quad 3Y^2,\quad 5Y^2,\quad 7Y^2,\quad
+  YZ,\quad Y^2+YZ+Z^2 .
+\]
+For $v=4$ the only choice is zero.
+\end{lem}
+\begin{proof}
+If every coefficient of $F$ is divisible by 16, condition on
+$\beta'$ and take $v=4$, including the case of no remaining
+variables. Otherwise take the least valuation $v<4$ of a
+coefficient and work with $F/2^v$ modulo $n=64/2^v$.
+
+If all mixed coefficients are even, some square coefficient is
+odd. Hold all other variables fixed. The linear coefficient of
+this variable is even, so another completion of the square gives
+one of the four unary laws plus a constant. Multiplication by
+$2^v$ restores a shift divisible by $2^v$.
+
+If an odd mixed coefficient occurs, retain its two variables and
+hold the rest fixed. Scale one variable to obtain the quadratic
+part $Q(Y,Z)=aY^2+YZ+bZ^2$. Its polar matrix has determinant
+$4ab-1$, a unit; a translation removes both linear terms.
+The law of $Q$ depends only on whether $a,b$ are both odd.
+In fact, of the three nonzero parity pairs, either three or one
+give odd output according as both coefficients are odd or not.
+Within any one such parity pair, one partial derivative is odd,
+so the output is uniform on its parity class: lifting one
+binary digit at a time, the four lifts split equally between
+the two output digits. When both variables are even the value
+is four times the same form on two uniform variables modulo $n/2$,
+so induction gives the assertion (the modulus-one law is trivial).
+The two representatives are exactly the binary laws in the list.
+As before the remaining shift is divisible by $2^v$.
+
+All translations were performed conditionally on fixed coordinates,
+so $X$ remains independent and the retained one or two variables
+are uniform. Averaging over the fixed coordinates gives a mixture.
+\end{proof}
+
+This lemma works over any power of two, with the valuation cutoff
+chosen freely up to the exponent. Only the subsequent finite
+maxima are specific to seven bits.
+\clearpage
+\section{Sharp upper bound and witnesses}
+The two compatible slopes are independent. Thus the mean of $M$
+is a convex combination of its means over pairs from (4).
+Let $\mathcal L_v$ be the indexed list for a given $v$ and put
+$U_{ij}=\max_{\mu\in\mathcal L_i,\nu\in\mathcal L_j}
+\sum_{a,b}\mu(a)\nu(b)M(a,b)$. The exact table is
+\[
+\begin{array}{c|r|r|r|rrrrr}
+ &\multicolumn{3}{c|}{\text{laws of one slope}}&
+ \multicolumn{5}{c}{16U_{ij}}\\
+ v &\text{indexed}&\text{distinct}&\text{projected}&0&1&2&3&4\\
+ \midrule
+ 0&1536&640&76 &65&49&8&16&16\\
+ 1&768 &512&109&49&80&16&80&48\\
+ 2&384 &192&26 &8&16&8&20&16\\
+ 3&192 &128&30 &16&80&20&64&32\\
+ 4&16  &16 &4  &16&48&16&32&0
+\end{array}
+\]
+Projection means coalescing equal rows of $M$; symmetry permits
+the same on columns. It is optional. The maximum is $80/16=5$,
+so (1) gives $(1056+5)/2048$. In dimension one the residual
+$F$ is zero and the bottom right entry suffices.
+Together with Section 3 these are the required upper bounds.
+
+\paragraph{Lower bounds.}
+Take the following fixed polynomials, ignoring any unused coordinates:
+\[
+\begin{array}{c|lll}
+ d&h(z)& C(\beta)&D(\alpha)\\
+ \midrule
+ 1 &z_{11}^2&2y^2&6x^2\\
+ 2 &z_{11}^2-16z_{22}^2&2y^2+12\beta_2^2&2x^2+48\alpha_2^2 .
+\end{array}
+\]
+In both cases $w=Au+Bv-AB$, with the indicated half slopes.
+In particular $-6\cdot24\equiv-16\bmod128$. For either formula
+on two-coordinate inputs (padding the first), direct integer counts
+out of $128^6=4\,398\,046\,511\,104$ are respectively
+\[
+  2\,267\,742\,732\,288,\qquad
+  2\,278\,480\,150\,528.
+\]
+These give $1056/2048$ and $1061/2048$, proving
+Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Application of the existing transfer theorem.}
+For the high-bit sign score $J(u,v,w)=(-1)^{\tau(uv)+\tau(w)}$
+only odd frequencies in $w$ occur. Applying \cite[(S2)]{T},
+for fixed $0<\epsilon<\sqrt2-1$ the optimal limiting success at
+polar inner rank at most $N^{\sqrt2-\epsilon}$ is $1061/2048$.
+The same holds for that many linear readings followed by a
+quadratic answer. At most $4N$ readings attain it up to an
+$o(1)$ term. These asymptotic statements use the cited theorem;
+they are not facts about every finite matrix size.
+\clearpage
+\section{Reproducibility of the finite equalities}
+\small
+The following specification is also a short independent way
+to reconstruct the tables. Use residues starting at zero.
+
+\paragraph{Score table.}
+Each pair of grid points gives a cyclic run of 64 winning
+intercepts, starting at $64\tau(uv)-Au-Bv\bmod128$.
+Accumulate the starts and ends, then prefix sum to get $S$.
+For each $c=0,\ldots,63$ the orbit calculation takes
+$128\cdot32\cdot8$ triples and 32 terms per triple. If the new
+slope $b=c(1+4j)^2$ is reduced modulo 64, add
+$64\lfloor b/64\rfloor$ to the intercept because $v$ is odd.
+The even-even table has $32^2\cdot128$ offsets.
+As an additional check, $W$ has 256, 3456 and 384 entries
+equal to 512, 528 and 544, respectively.
+
+\paragraph{Laws and pairing.}
+For each index $(v,p,B_0,s)$ in Lemma~\ref{primitive}, enumerate
+$64^2$ pairs $(Y,Z)$ into a histogram $f$ of $2^vB_0(Y,Z)$.
+Create a 64-entry integer vector of mass $64^3$ by
+\[
+                  h(a)=\sum_{x=0}^{63}f(a-px^2-s).
+\]
+There are $4\cdot6(64+32+16+8)+4\cdot4=2896$ indices.
+Within each ordered class pair take the largest $h^\top M h'$
+and divide by $64^6$; this gives $U$. Equation (3) uses the
+four square histograms with 64 shifts against 64 singletons.
+The two-square relaxation uses all pairs of these 256
+histograms. This needs no floating point solver.
+
+\paragraph{Independent checks.}
+The accompanying scripts require Node.js and Python 3.11 or
+later, without third-party packages. From the scripts directory, use
+two fresh folders (each verifier creates its own check.json):
+\begin{verbatim}
+mkdir witnesses
+mkdir upper
+node transfer_case.cjs witnesses
+python -X utf8 transfer_case_check.py witnesses
+node transfer_seven.cjs upper
+python -X utf8 transfer_seven_check.py upper
+\end{verbatim}
+The first verifier counts the original noise variables by bit
+masks, not by the centered identity. The second reconstructs
+$S$ with row masks and averages all offsets in parallel using
+16-bit integer lanes ($32\cdot1024<65536$). It checks every
+index once, using primitive lifting for the binary laws, and
+maximizes on all 64 original residues without the projection.
+These are exact computer-assisted checks, not Lean proofs.
+
+\paragraph{Credit.}
+The supplied MathWorkbench handoff dated 22 December 2026
+contains both witnesses, the orbit idea and an earlier bound.
+The one-block reduction, the sharper treatment of unmatched
+inputs and the matching upper bound are the follow-up here.
+Written and implemented with OpenAI Codex; not peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{T} felayerlatos with OpenAI Codex,
+\href{https://github.com/felayerlatos/arithmetic-tensor-geometry-notes/blob/4f113fcda726331b623901684f4f54d1475d7199/sketches/agreement/Transfer.tex}{\emph{A finite template for cheap predictions}},
+research draft, 19 Dec 2026, (S1)--(S2).
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,15 @@
 # Arithmetic Tensor Geometry Notes
 
+## MathWorkbench · 22 December 2026
+
+[Source, evidence and replay](workbench/README.md) · [Download the offline kit](https://github.com/felayerlatos/arithmetic-tensor-geometry-notes/releases/tag/workbench-20261222) · [两处数列复核 / Indexing checks](workbench/guides/Review.md)
+
+- [Three bits less](workbench/papers/ThreeBits.pdf): saving three bits against the same quadratic extension gives sharp limiting average error 1/3 in the one-way model. Written proof, selected Lean lemmas.
+- [Seven bits: two coordinates suffice](workbench/papers/TransferSeven.pdf): the finite game (S1) reaches 1061/2048 in every dimension from two onward. Written reduction and two finite checks.
+- [Five diagonal probes, four unrestricted](workbench/papers/FiveProbes.pdf): exact query budgets for recognizing a cellular automaton orbit, even with unbounded waiting. [Lean proof](workbench/proofs/FiveProbes.lean) · [中文导读](workbench/guides/Rule673.md).
+
+这一批补上前一版的少发三位和七位有限博弈两个问题，另收录元胞自动机的最少观测问题。AI-assisted drafts; not peer reviewed. The earlier release below is unchanged.
+
 ## Quadratic answers at finite precision · 19 December 2026
 
 [English guide](sketches/README.md) · [中文导读](sketches/README.zh-CN.md) · [114-page PDF](https://github.com/felayerlatos/arithmetic-tensor-geometry-notes/releases/download/sketches-v1.0/Quadratic-Answers-v1.0.pdf) · [Source & verification ZIP](https://github.com/felayerlatos/arithmetic-tensor-geometry-notes/releases/download/sketches-v1.0/Quadratic-Answers-v1.0.zip) · [Release v1.0](https://github.com/felayerlatos/arithmetic-tensor-geometry-notes/releases/tag/sketches-v1.0)

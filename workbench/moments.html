@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Moment bounds · Math Workbench">二矩表 · 数学工作台</title>
+<link rel="stylesheet" href="desk.css">
+<style>
+main{max-width:1120px}.intro{max-width:62ch}.bar h1{font-size:32px}
+main>.panes{margin:24px 0;grid-template-columns:1.1fr 1fr}
+label{font-size:14px;font-weight:600}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inputs input{margin-top:5px;width:100%;font:17px var(--mono)}.numbers{display:grid;gap:13px}
+#tableText{font-size:15px;min-height:115px;margin-top:5px}#demo{gap:6px}
+#demo button{padding:5px 9px;font:14px var(--mono)}#demo [aria-pressed=true]{border-color:var(--teal);background:#dbf3e5;color:#104c42}
+#value{font-variant-numeric:tabular-nums}#dual{font-size:17px}#notice{border-top:1px solid #ffffff33;padding-top:12px;font-size:15px;line-height:1.75}
+#notice[data-alert=yes]{color:#ffd49f}.dark p,.dark output,.dark pre{overflow-wrap:anywhere}.dark a{color:#b3eecb}
+.twrap{overflow:auto;max-height:378px}
+table{border-spacing:5px;width:100%;font:14px/1.55 var(--mono);text-align:center;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--muted);background:var(--card)}thead th{position:sticky;top:0}
+td,th{padding:9px 12px;min-width:72px}td{background:#f1f4ef;border-radius:7px}
+td.hit{color:#fff;background:#146656}td.tight{background:#fff6e4;box-shadow:inset 0 0 0 1px #d2b578}
+td span{display:block;white-space:nowrap;font:13px/1.6 var(--mono);color:var(--muted)}
+td.hit span{color:#c0f6df}#support{display:flex;flex-wrap:wrap;gap:8px}
+#support code{background:#e1f4e8}#save:disabled{cursor:default;opacity:.45}
+details{margin-top:18px}summary{cursor:pointer;color:var(--teal);font-weight:600}
+#err{color:#8e3621}footer{display:flex;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){main>.panes{grid-template-columns:1fr}.panel{padding:16px}main>.panes{margin:15px 0}#dual{font-size:15px}nav{gap:12px}td,th{padding:7px}}
+</style></head><body>
+<header><nav><a class="brand" href="index.html"><span>∑</span>数学工作台</a>
+<a href="probes.html" data-en="Five probes">五格辨认</a><a href="moments.html" data-en="Grid">二矩表</a><a href="README.md" data-en="Replay">复核说明</a>
+<button type="button" id="languageToggle" hidden>English</button></nav></header>
+<main>
+<div class="kicker">EXACT BOUNDS　/　01</div>
+<div class="bar"><h1 data-en="Two moments, one joint distribution">二矩表：上界能同时取到吗？</h1>
+<button id="save" disabled>下载复核证书</button></div>
+<p class="sub" data-en="Specify two means and a score for each cell. Get an exact upper bound and one distribution attaining it. All arithmetic stays in this tab.">给出两个均值和每格得分，求期望的最大值。既给出逐格上界，也给出达到它的分布。计算不出浏览器。</p>
+<div class="panes">
+<section class="panel">
+<div class="bar"><h2 data-en="Model">模型</h2>
+<select id="type" aria-label="模型" data-en-title="Model">
+<option value="split" data-en="Sign cut · max(|A|, |B|)">符号切分 · max(|A|, |B|)</option>
+<option value="grid" data-en="Custom score table">自定义分数表</option>
+</select></div>
+<div id="split" class="numbers">
+<div class="inputs">
+<label><span data-en="Odd side · a">奇数组 a</span><input id="odd" type="number" min="1" max="127" step="2" value="7"></label>
+<label><span data-en="Even side · b">偶数组 b</span><input id="even" type="number" min="0" max="126" step="2" value="4"></label>
+</div>
+<small data-en="A and B sum a and b signs. Only their allowed magnitudes and E[A²]=a, E[B²]=b are imposed.">A、B 各是 a、b 个符号之和。只保留可取幅度和 E[A²]=a、E[B²]=b，不假设两边独立。</small>
+<div class="kicker" data-en="TRY ALL 9 CUTS">试一试 · 9 种切分</div>
+<div class="actions" id="demo"></div>
+</div>
+<div id="grid" class="numbers" hidden>
+<div class="inputs"><label>X<input value="0 1 3" id="x"></label><label>Y<input value="0 2" id="y"></label>
+<label>E[X]<input value="3/2" id="mx"></label><label>E[Y]<input value="1" id="my"></label></div>
+<label><span data-en="Score Z · X down, Y across">得分 Z · X 沿行，Y 沿列</span><textarea id="tableText" spellcheck="false" rows="3">0 5
+4 2
+2 3</textarea></label>
+<small data-en="Use strictly increasing integer coordinates, integers for scores (absolute values ≤ 10⁹) and fractions or integers for the means. Up to 64 × 64.">坐标为严格递增整数，分数表用整数，绝对值不超过 10⁹。均值可填分数，表格最大 64 × 64。</small>
+</div>
+<div class="actions"><button class="primary" id="solve" data-en="Find exact maximum">精确求解</button>
+<button id="reset" data-en="Example">恢复示例</button></div>
+<div id="err" role="alert" hidden></div>
+</section>
+<section class="panel dark" aria-live="polite">
+<div class="kicker" data-en="MAXIMUM EXPECTED SCORE">期望最大值</div>
+<output id="value"></output>
+<pre id="dual"></pre>
+<small id="bound"></small>
+<p id="notice"></p>
+</section>
+</div>
+<section class="panel" id="result" hidden>
+<div class="bar"><h2 data-en="Attaining distribution">一份达到上界的分布</h2><small id="count"></small></div>
+<div id="support"></div>
+<div class="twrap"><table>
+<thead id="head"></thead><tbody id="cells"></tbody>
+</table></div>
+<small data-en="Top: score. Green: positive probability p. Gold: unused tight cell. Else Δ is the slack below the plane. An upper bound alone does not show attainability.">上排是得分。绿色格记正概率 p，金色格表示取等但没有使用；其余格标出距离上界的差 Δ。只看上界不能判断是否可达。</small>
+</section>
+<details><summary data-en="Why two certificates?">为什么同一张表里要有两份证据？</summary>
+<p class="sub" data-en="1. An affine majorant bounds every distribution with the prescribed means. 2. Probabilities supported on its contact cells must sum to 1 and match both means. Check all cell IDs, not just the score histogram. To check the downloaded file, see README.md (check.py --grid).">① 每格都不超过同一平面，所以给定均值就能算出统一上界。② 正权格总概率为 1，两个均值都对，且每个正权格都取等，这才证明上界能达到。复核时查每个坐标，不能只对得分直方图。下载 JSON 后用 check.py --grid 核验，命令见 README.md。</p>
+</details>
+<footer><a href="papers/ThreeBits.pdf" data-en="Three bits less · PDF">少发三位 · 英文证明</a>
+<a href="README.md" data-en="Verification commands">复核命令</a>
+<a href="proofs/ThreeBits.lean" data-en="Local steps · Lean">局部步骤 · Lean</a></footer>
+</main>
+<script src="ui.js"></script>
+<script src="replay/envelope.js"></script>
+<script src="replay/envelope_page.js"></script>
+</body></html>

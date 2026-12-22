@@ -1,0 +1,500 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{13524B}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Five probes \quad / \quad Rule 673}
+\fancyhead[R]{\small Research draft \quad 22 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}\setlength{\emergencystretch}{1.5em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\test}{\mathcal T}
+\newcommand{\ca}[1]{C_{#1}}
+\newcommand{\op}[1]{\texttt{#1}}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Five diagonal probes, four unrestricted}\\[7pt]
+{\large Sharp randomized tests for a cellular automaton orbit}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad AI-assisted research draft}
+\end{center}
+\begin{abstract}
+Given an unknown ten-bit outer-totalistic rule, how many cells of its
+space-time diagram must we inspect to recognize the diagonal sequence of
+Rule 673? We obtain exact answers even with adaptive queries and unbounded
+waiting. Five diagonal cells suffice and are necessary; moving off the
+diagonal saves exactly one. With three unrestricted queries the optimal
+worst-case probability of detecting a wrong rule is $4/5$ without false
+alarms; the optimal two-sided accuracy is $5/6$. We give the full tradeoff,
+explicit tests, and Lean proofs. The starting point is a corrected
+identity for OEIS A290191, not the already observed index error. Under
+expected budgets, mixing separately optimal tests is strictly suboptimal.
+\end{abstract}
+
+\section{From a printed sequence to a testing problem}
+On $\Z^2$ put a single $1$ at the origin at time zero. A fixed rule
+$r\in\{0,\ldots,1023\}$ simultaneously updates every site. If the current
+bit is $c$ and the four edge neighbours have sum $s$, the next bit is
+\[
+ R_r(c,s)=\left\lfloor r/2^{c+2s}\right\rfloor\bmod 2.
+\]
+Write $\ca r(t,x,y)$ for the resulting orbit. The display window is
+not a boundary condition. In particular, a region of zeros can turn on
+in one step. A diagonal word runs from $(t,t)$ back to $(0,0)$ at time $t$.
+
+\begin{thm}\label{t:main}
+The following conditions on $r$ are equivalent: all displayed diagonal
+words agree with Rule 673; the entire orbit agrees with Rule 673;
+$r\in\F=\{673,681,689,697\}$. For these rules, the binary value of the
+word and the decimal integer formed from its digits are respectively
+\[
+ 2^{t+1}-1-(t\bmod 2),\qquad
+ \frac{10^{t+1}-1}{9}-(t\bmod 2).
+\]
+\end{thm}
+\noindent The distinction matters: the third word, $111$, has binary
+value $7$, not $111$. The offset-zero data in \cite{oeis} start
+$1,10,111,1110,\ldots$. Its printed $t-1$ exponent already fails at
+$t=2$. After longling12's disproof, chalu72 proved the correction in
+Lean \cite{lts}. We rederive it to study the inverse problem:
+which rules agree, and how many queries tell them apart?
+
+\newpage
+\section{Optimal observation budgets}
+The unknown rule is fixed, not drawn uniformly. The task is to accept
+exactly $\F$, not to distinguish four codes with the same orbit.
+A query reveals \emph{one bit}. Until Section~\ref{s:expected} we cap the number of queries
+on every input. Positions may be chosen after earlier answers.
+The diagonal model reads $(t,i,i)$ with $0\le i\le t$. The unrestricted
+model reads arbitrary $(t,x,y)\in\N\times\Z^2$. Time is free.
+
+Let $p_k$ be the largest guaranteed probability of rejecting an outsider
+when no member may ever be rejected. Let $s_k$ be the optimal minimum
+probability of the correct answer, allowing errors of both kinds.
+The guarantee is pointwise over rules. A randomized test is a probability
+mixture of decision trees.
+
+\begin{thm}\label{t:cost}
+These are the exact values; after the first $1$ every entry stays $1$.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Budget $k$ & 0 & 1 & 2 & 3 & 4 & 5\\\midrule
+Diagonal, $p_k$ & 0 & $1/5$ & $2/5$ & $3/5$ & $4/5$ & 1\\
+Any site, $p_k$ & 0 & $2/7$ & $4/7$ & $4/5$ & 1 & 1\\[2pt]
+Diagonal, $s_k$ & $1/2$ & $5/9$ & $5/8$ & $5/7$ & $5/6$ & 1\\
+Any site, $s_k$ & $1/2$ & $7/12$ & $7/10$ & $5/6$ & 1 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+Every value is attained by a lottery over fixed lists of at most $k$
+sites, with optional immediate rejection. The diagonal upper bounds on
+success hold even if the inspector is allowed $i>t$.
+\end{thm}
+
+\subsection*{What makes the sequence simple}
+For $t\ge1$, the origin has bit $1-(t\bmod2)$, its four neighbours
+are zero, and all other sites are one. Indeed the first update gives
+exactly this picture. Thereafter the origin toggles. Its neighbours
+see three or four ones and stay zero. Every other site is on and sees
+at least two ones, so it stays on. The four codes in $\F$ differ
+only at table indices 3 and 4, neither of which is needed in this
+argument. The diagonal avoids the four dark neighbours. Summing the
+digits times $b^i$ proves the two formulas, including $t=0$.
+
+\subsection*{Five cells give the converse}
+Write $ti$ for $(t,i,i)$ in the next display only. Compare against 673:
+\[
+ \begin{array}{c|ccccc}
+  \text{site}&22&40&41&50&51\\
+  \text{answer}&1&1&1&0&1\\
+  \text{rules left}&256&210&171&16&4
+ \end{array}
+\]
+The last four are $\F$. This finite check proves the converse in
+Theorem~\ref{t:main}; no time cutoff is used in its forward implication.
+For a check by hand or code, recurse on the displayed five sites using
+$R_r$ for each of the $1024$ integers. Rule 805 matches the target
+through the entire fourth displayed diagonal. Waiting for step 5 is
+therefore necessary if only displayed diagonals are read.
+
+\newpage
+\section{Lower bounds by positive transcripts}
+Fix the coins of a test and record its probes on 673. Every rule matching
+these answers follows that very path, by induction down the tree. Thus on
+a path accepting 673 a negative rule can be rejected only if at least
+one recorded site distinguishes it. This removes adaptivity from the
+lower bound without assuming a fixed schedule.
+
+\subsection*{Diagonal: disjoint witnesses}
+Consider the five outsiders
+\[
+ 645,\quad 929,\quad 773,\quad 553,\quad 505.
+\]
+At every $(t,i,i)$ at most one of them disagrees with 673.
+Section~\ref{s:cert} gives the finite proof of this infinite assertion.
+Consequently $k$ probes distinguish at most $k$ of the five. Under the
+uniform prior on them, detection is at most $k/5$, even after mixing.
+Conversely, arrange the five sites of the preceding page on a cycle
+and sample a block of $k\le5$ consecutive sites from a uniform start.
+Every outsider disagrees at least once, so it is caught with probability
+at least $k/5$.
+
+\subsection*{Any site: a triangle and two isolated outsiders}
+Use instead five outsiders, grouped as
+\[
+   A=\{1,289,641\}, \qquad B=\{645,675\}.
+\]
+For each single probe, the set of outsiders among these five that give
+a different answer is either a subset of $A$ of size at most two or a
+singleton in $B$. In particular no site distinguishes both a member of
+$B$ and any other listed rule. Here is a short proof.
+
+The first four easy comparisons below follow by direct substitution
+of the two displayed phases in the update law. We use
+$d=|x|+|y|$ and omit time zero, when all rules agree.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Rule & Disagreement with 673 at positive times\\\midrule
+1 & even time, $d\ge2$\\
+641 & $t\ge2$ and $|x|=|y|=1$\\
+645 & $d=1$, or the origin at even time\\
+675 & the origin at odd time\\\bottomrule
+\end{tabular}
+\end{center}
+For example Rule 1 alternates the original seed with the first updated
+picture. Rule 641 turns the four diagonal neighbours off from step
+two onwards. Rule 645 keeps only the centre dark, and Rule 675 keeps
+only the four axial neighbours dark. It remains to show that 289
+agrees at $d\le1$ and also at the four diagonal neighbours at even
+times. This is the only part requiring information about its orbit.
+
+\newpage
+\section{A protected patch without solving the whole orbit}
+Rule 289 has three active indices: $0,5,8$. An off cell turns on if
+its four neighbours are unanimous, and an on cell survives precisely
+when two neighbours are on.
+
+\paragraph{Two-step invariant.}
+Colour the square lattice by the parity of $x+y$. At every even time
+all odd sites are off. Initially this holds. If it holds at a time $t$,
+all even sites flip in the next step. An odd site with $j$ on neighbours
+then has $4-j$ on neighbours at $t+1$. If $j=0$ or $4$, it has switched
+on but cannot survive a unanimous neighbourhood. Otherwise it stayed
+off and cannot be born from a mixed neighbourhood. It is off at $t+2$.
+
+\paragraph{Shield.}
+At time 2 and then at every positive even time, the origin and the four
+diagonal neighbours are on while the four sites represented by $(2,0)$
+are off. The base case takes two updates. For the induction step, the
+even sites just named all flip. The odd sites represented by $(1,0)$
+and $(2,1)$ see both a lit and a dark neighbour, so stay off. This
+includes their rotations and reflections. At the following step the
+origin and diagonal neighbours have only dark neighbours and are
+reborn. The lit site at $(2,0)$ has three known dark neighbours and
+cannot survive, whatever the fourth does. The shield is restored.
+In particular 289 agrees with 673 at the positions needed on page 3.
+No periodicity of its whole orbit has been assumed.
+
+\paragraph{Two priors.}
+With weights $(1,1,1,2,2)$ on $(1,289,641,645,675)$, a site removes at most
+two units out of seven. Thus $p_1\le2/7$, $p_2\le4/7$; also three sites
+cannot distinguish all five rules. The uniform prior on the same five
+now sharpens the last bound to $p_3\le4/5$. This change of prior is
+essential to the stated argument: $6/7$ would be too high.
+
+\paragraph{Two-sided errors.}
+For either model let the negative prior just constructed have $b$
+equally weighted tickets (including repetitions), at most $a$ of which
+can be caught on any accepting path. Add $b-a$ copies of 673 to this
+\emph{input} prior. Every deterministic tree is correct on at most $b$
+of the $2b-a$ inputs: rejecting the target loses the new copies; accepting
+it wins at most $a$ negatives. Averaging proves $s_k\le b/(2b-a)$.
+For the reverse inequality, take the $b$ tests guaranteeing $a$ detections
+on each negative and add $b-a$ automatic rejections to this \emph{algorithm}
+lottery. Every rule now gets at least $b$ correct answers. Hence
+$s_k=1/(2-p_k)$, including $k=0$.
+
+\newpage
+\section{Attaining the unrestricted bounds}
+Each letter denotes a site $(t,x,y)$. The adjacent column gives the
+target answer.
+\begin{center}
+\begin{tabular}{@{}ccc@{\qquad}ccc@{\qquad}ccc@{}}
+\toprule
+ID&Site&Bit&ID&Site&Bit&ID&Site&Bit\\\midrule
+A & $(1,0,0)$ & 0 & G & $(10,3,4)$ & 1 & M & $(4,0,1)$ & 0 \\
+B & $(5,0,0)$ & 0 & H & $(3,0,0)$ & 0 & N & $(6,0,1)$ & 0 \\
+C & $(5,1,1)$ & 1 & I & $(4,0,3)$ & 1 & O & $(2,1,2)$ & 1 \\
+D & $(7,0,1)$ & 0 & J & $(6,1,1)$ & 1 & P & $(3,0,1)$ & 0 \\
+E & $(8,1,1)$ & 1 & K & $(4,1,1)$ & 1 & Q & $(2,1,1)$ & 1 \\
+F & $(10,0,1)$ & 0 & L & $(8,0,1)$ & 0 & R & $(2,0,1)$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For budget $k$, choose one comma-separated ticket uniformly from its
+row. Query each of its letters once. Reject on any mismatch, accept
+otherwise. The letters in a ticket can be sorted in time order without
+changing the answer. The last column counts tickets rejecting a
+worst-case outsider.
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+$k$ & Tickets & Minimum detections \\\midrule
+1 & $A,\;B,\;C,\;D,\;E,\;F,\;G$ & 2 of 7 \\
+2 & $HG,\;AI,\;DJ,\;FK,\;AC,\;LC,\;MA$ & 4 of 7 \\
+3 & $IBN,\;ICN,\;OJH,\;CBM,\;KAP$ & 4 of 5 \\
+4 & $BQRI$ & 1 of 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are finite claims, not conclusions drawn from a sampled set
+of rules. The following procedure reproduces the last column:
+\begin{quote}\small
+For $r=0,\ldots,1023$ except $r\in\F$, initialize the origin.
+After each update $t=1,\ldots,10$, store the queried bits. For each
+row of tickets count the words containing at least one letter whose
+stored bit disagrees with its target bit. Take the minimum over $r$.
+\end{quote}
+A square $[-20,20]^2$ shrunk by one layer per step is enough: every
+requested cell lies in $[-10,10]^2$ and depends on a radius-$10$ cone.
+The independent Python replay instead grows a quadrant with the
+correct changing exterior. The two agree at all $285$ symmetry
+representatives $0\le x\le y\le t$, $1\le t\le10$, for every rule.
+
+In Lean, each site is represented by one 1024-bit integer. Its bit $r$
+stands for the output of rule $r$. Bitwise addition of the four
+neighbour bits gives the exact count, then a parallel lookup selects the
+output bit. The proof checks the digit extraction law, the seed and all
+one-step transitions, including the exterior, before checking the
+tickets. How the tickets were found is irrelevant to their validity.
+
+\paragraph{An example.}
+At $(2,0,1)$ the target bit is zero. This observation eliminates
+645 but not 675. With the four queries $BQRI$, the survivor counts in
+order are $487,180,120,4$. The last four are the positive class.
+One cannot shorten to three by waiting: each site removes at most two
+units of the seven units of adversary weight. This completes the
+unrestricted part of Theorem~\ref{t:cost}.
+
+\newpage
+\section{Certifying every time with a finite check}\label{s:cert}
+Some rivals for the diagonal lower bound have more complicated orbits.
+Use a finite machine with state $q(t,x,y)$ on nonnegative inputs. Start
+at state zero. Pad the three binary strings to equal length and read
+their bits together, most significant first. Leading zero triples fix
+the root. A bit attached to the final state gives the proposed value
+at $(t,x,y)$, taking absolute values of spatial coordinates for the
+whole plane.
+
+\paragraph{What forces this to be the right machine?}
+At each triple keep six states for the current cell, the same cell
+one step later and the four neighbours. Add flags for zero time and
+each zero coordinate. Appending $(a,b,c)$ moves the centre to
+$(2t+a,2x+b,2y+c)$. For the new future read $(1-a,b,c)$ from the old
+centre if $a=0$ or the old future if $a=1$. For the west neighbour read
+$(a,1-b,c)$ from the centre if $b=1$ or $x=0$, otherwise from the west
+neighbour. The east rule uses the centre if $b=0$ or the east neighbour
+if $b=1$. The two remaining neighbours are analogous. These are just
+carries, borrows and reflection at the axes.
+
+Starting from $(0,0,0)$ close the frames under all eight letters. For
+every row check the seed whenever time is zero and check that the
+future colour equals $R_r$ applied to the current five colours. Every
+input reaches a row by induction after dividing its coordinates by two.
+The reflected candidate solves the update law on $\Z^2$, and induction
+on time gives uniqueness. The check therefore certifies an infinite
+picture without a recurrence guess about its entries.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Rule &673&645&929&773&553&505\\\midrule
+States &6&4&5&7&42&107\\
+Closed frames &18&12&20&31&489&1126\\
+Largest time used for discovery &10&6&6&28&508&887\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Finding a candidate is not proving it.}
+Group prefixes by their outputs after a short list of suffixes,
+initially just the empty suffix. Use the first representative of each
+group to propose transitions. If a frame fails, at least one of its
+six colours is wrong. Evaluate the input word by direct simulation.
+Replace its prefixes in order by their representatives. Where the
+output first changes, the remaining suffix separates a pair that the
+old model merged. Add it and try again. A budget limit means
+\emph{undecided}, not a nonexistence theorem. No learning assumption is
+used by the proof checker.
+
+\newpage
+\section{The diagonal certificate and formal boundary}
+On $(t,i,i)$ the six machines advance together. There are just 18
+reachable joint states. Start at row 0. Each column heading gives a
+pair of incoming bits of $(t,i)$, not an integer coordinate. The last
+column names the only rival, if any, disagreeing with 673.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrcr@{}}\toprule
+Row & 00 & 01 & 10 & 11 & Target bit & Different rule\\\midrule
+0 & 0 & 1 & 2 & 3 & 1 & -- \\
+1 & 1 & 1 & 3 & 3 & 0 & -- \\
+2 & 4 & 5 & 6 & 7 & 0 & -- \\
+3 & 8 & 8 & 3 & 3 & 1 & -- \\
+4 & 4 & 9 & 10 & 11 & 1 & 645 \\
+5 & 12 & 8 & 13 & 3 & 1 & -- \\
+6 & 4 & 9 & 10 & 11 & 0 & -- \\
+7 & 14 & 5 & 15 & 7 & 1 & 773 \\
+8 & 8 & 8 & 3 & 3 & 1 & 505 \\
+9 & 9 & 9 & 11 & 11 & 1 & 553 \\
+10 & 4 & 9 & 10 & 11 & 0 & 929 \\
+11 & 9 & 9 & 11 & 11 & 1 & 773 \\
+12 & 12 & 8 & 13 & 3 & 1 & 505 \\
+13 & 16 & 12 & 17 & 13 & 1 & 773 \\
+14 & 16 & 16 & 17 & 17 & 1 & -- \\
+15 & 14 & 14 & 15 & 15 & 1 & 773 \\
+16 & 16 & 16 & 17 & 17 & 1 & 505 \\
+17 & 16 & 16 & 17 & 17 & 1 & 773 \\
+\bottomrule\end{tabular}
+\end{center}
+Each row is checked against the six machines for its output and
+all four transitions. Induction on input length proves the
+disjointness assertion of page 3. For example, $(5,1)$ gives the bit
+pairs $10,00,11$, hence rows $0,2,4,11$: rule 773 is caught.
+
+\paragraph{What is formalized.}
+\op{A290191.lean} checks the correction and contrasts axis and diagonal.
+\op{FiveProbes.lean} proves Theorems~\ref{t:main} and \ref{t:cost},
+including real weights for arbitrary finite mixtures of adaptive decision
+trees. The binary words may be arbitrarily long. Even an arbitrary
+distribution of bounded-depth trees induces only finitely many distinct
+decision functions on the 1024 inputs: grouping by these functions
+reduces to finite mixtures. This last observation is not needed in the
+Lean statement. The kernel trusts neither the interface nor the
+discovery program.
+
+\begin{thebibliography}{2}\small
+\bibitem{oeis} R. Price, \href{https://oeis.org/A290191}{OEIS A290191},
+2017. See the \href{https://oeis.org/A290191/b290191.txt}{data} and
+\href{https://oeis.org/A290191/a290191.tmp.txt}{stage diagrams}.
+\bibitem{lts} Left to Solve,
+\href{https://lefttosolve.com/p/oeis-a290191}{A290191, statement review}.
+See the
+\href{https://github.com/lefttosolve2/open-math-agents/blob/61454c95846dc399b688487629bef2fad823eb49/statements/oeis-a290191.lean}{Boolean statement}
+and chalu72's \href{https://github.com/lefttosolve2/open-math-agents/issues/163096}{corrected Lean proof, issue 163096} (30 Nov 2026).
+\end{thebibliography}
+\newpage
+\section{Expected cost on every input}\label{s:expected}
+Now require $\mathbb E[\#\text{queries on }r]\le B$ for \emph{each}
+rule $r$. This is neither a depth cap nor an average over rules.
+A test may quit on the first mismatch. We use finite mixtures of finite
+trees, with arbitrary real weights. Write $P$ for the best one-sided
+detection rate and $S$ for the best two-sided accuracy.
+
+\begin{thm}\label{t:mean}
+For every real $B\ge0$, the sharp guarantees are
+\[
+\begin{array}{c|cc}
+ &\text{Diagonal}&\text{Unrestricted}\\\hline
+ P(B)&\min(1,B/5)&\min(1,2B/7,(B+1)/5)\\
+ S(B)&\min(1,1/2+B/10)&\min(1,1/2+B/7,(B+5)/9).
+\end{array}
+\]
+\end{thm}
+
+\paragraph{Upper bounds.}
+Let $L$ be the length of a deterministic transcript on 673. For a list
+of $m$ negative inputs with repetitions, suppose the transcript
+distinguishes at most $aL+b$ entries, $b\le m$. The number of correct
+decisions on the list \emph{plus} $m-b$ copies of 673 is at most $m+aL$.
+Indeed a rejection of 673 scores at most $m$; an acceptance uses the
+transcript bound. Average over trees. For a guaranteed rate $z$, put
+$u=1$ in the one-sided model, $u=z$ in the two-sided one. Then
+\[
+      mz+(m-b)u\ \le\ m+a\mathbb E L\ \le\ m+aB. \tag{1}
+\]
+Use $(m,a,b)=(5,1,0)$ on the diagonal and $(7,2,0)$ for unrestricted
+queries, as on pages 3--4. For a second unrestricted inequality,
+suppose the transcript distinguishes $h$ of the three triangle rules
+and $j$ of the two isolated rules. Then $h+2j\le2L$ and $h\le3$.
+Consequently $h+j\le L+1$ by integrality. This gives $(5,1,1)$.
+These inequalities are exactly the claimed upper bounds.
+
+\paragraph{A six-ticket construction.}
+At cost zero always accept for $P$, or flip a fair coin for $S$. At
+cost five (diagonal) or four (unrestricted) use the exact tests.
+For unrestricted queries there is one additional vertex in each model.
+Draw one row below uniformly. The entries are $(t,x,y)$; reject if
+any answer differs from 673.
+\[
+\begin{array}{c|lll@{\qquad}c|lll}
+1&(8,0,5)&(4,0,1)&&4&(4,1,1)&(10,0,1)&(7,0,0)\\
+2&(10,3,4)&(5,0,0)&&5&(5,1,1)&(1,0,0)&\\
+3&(8,1,1)&(7,0,1)&&6&(3,1,1)&(10,0,1)&(1,0,0)
+\end{array}
+\]
+Each of the 1020 outsiders fails at least four rows, checked with the
+same update table as on page 5. The total length is 14, giving
+$(B,P)=(7/3,2/3)$. Add two immediate rejections: every input is
+classified correctly at least six times out of eight, at cost at most
+$14/8$. This gives $(B,S)=(7/4,3/4)$. Mixing adjacent vertices proves
+Theorem~\ref{t:mean} for all $B$, without rounding.
+
+\newpage
+\section{Why mixing optimal tests can be suboptimal}
+Suppose we may choose a hard cap $k$ at random and then run \emph{any}
+optimal test for that cap from Theorem~\ref{t:cost}, not necessarily
+our construction. Charge the \emph{actual} mean number of observations,
+not the announced cap. The choice of test is independent of the input.
+Let $\widehat P,\widehat S$ denote the resulting optima at cost $B$,
+for unrestricted sites.
+
+\begin{thm}\label{t:menu}
+For all $B\ge0$,
+\[
+ \widehat P(B)=\min\{P(B),(8B+4)/35\},\qquad
+ \widehat S(B)=\min\{S(B),(8B+35)/66\}.
+\]
+The maximum losses are $2/105$ at $B=7/3$ and $1/132$ at $B=7/4$,
+respectively.
+\end{thm}
+
+\paragraph{A common hard input.}
+It is generally invalid to average separate worst-case scores: different
+tests might be weak on different inputs. Here rule \emph{1} belongs to
+both tight negative lists. For $k=0,1,2$ the seven entries give a bound
+of $2k$; for $k=3$ the five entries give a bound of four. On a test
+optimal at its cap the corresponding inequality of page 4 is tight.
+Each entry has positive weight, so each negative on the list, including
+rule 1, must have success probability exactly the guaranteed value $z$.
+For $k\ge4$ this also holds since $z=1$.
+
+Let $C$ be this test's expected cost on 673. Keep $C$ in (1) instead
+of replacing it by $B$. The resulting two inequalities imply
+\[
+           35z+31u\ \le\ 8C+35. \tag{2}
+\]
+Indeed, for $k\le2$ use four times $7z+7u\le 2C+7$ and
+$7z+3u\le7$ from the table. For $k\ge3$ use eight times
+$5z+4u\le C+5$ and subtract $5z+u\ge5$. Now average (2).
+The left side uses the same input 1 for every test. The average cost
+on 673 is at most $B$. This proves both new upper bounds \emph{even
+with early stopping}.
+
+\paragraph{Attainment and formal scope.}
+Mix the tests with caps $2,3,4$ from page 5 and the zero-cost tests.
+For $\widehat P$ their costs are $0,2,3,4$ on 673. For $\widehat S$
+they are $0,7/5,5/2,4$, because the added rejections cost zero.
+No other input costs more. Joining these vertices attains the bounds.
+The two losses are piecewise linear, maximal at the respective interior
+vertices of Theorem~\ref{t:mean}. In particular $68/105<70/105$ and
+$49/66<3/4$. The advantage is from designing short and long tickets
+\emph{together}, not from adaptivity.
+
+\smallskip
+\noindent\small
+\op{FiveProbes.lean}: \op{Expected.frontier} proves Theorem~\ref{t:mean};
+\op{Menu.hull} and \op{Menu.sharp} prove Theorem~\ref{t:menu},
+including both optimal losses. \op{Menu.complete} bundles the results.
+\op{BudgetHull.lean} is a separate check of the scaled one-sided
+interpolation at $7/3$, not a substitute for the common-input argument.
+\end{document}

@@ -1,0 +1,55 @@
+'Rule673.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryCost.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimax.rule673' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Expected.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Menu.complete : (((∀ (n : ℕ), Rule673.value 673 n 10 = Nat.ofDigits 10 (Nat.digits 2 (2 ^ (n + 1) - 1 - n % 2))) ∧
+      (∀ r < 1024, Probes.same r ↔ Rule673.family r) ∧
+        (Minimax.both QueryCost.diagonal 0 0 1 ∧ Minimax.both Anywhere.see 0 0 1) ∧
+          (Minimax.both QueryCost.diagonal 1 1 5 ∧
+              Minimax.both QueryCost.diagonal 2 2 5 ∧
+                Minimax.both QueryCost.diagonal 3 3 5 ∧
+                  Minimax.both QueryCost.diagonal 4 4 5 ∧ Minimax.both QueryCost.diagonal 5 5 5) ∧
+            (Minimax.both Anywhere.see 1 2 7 ∧
+                Minimax.both Anywhere.see 2 4 7 ∧ Minimax.both Anywhere.see 3 4 5 ∧ Minimax.both Anywhere.see 4 1 1) ∧
+              (∀ (q : QueryCost.Strategy (ℕ × ℕ)),
+                  QueryCost.solves QueryCost.diagonal q → 5 ≤ (QueryCost.run (QueryCost.diagonal 673) q).2.length) ∧
+                ∀ (q : QueryCost.Strategy Anywhere.Site),
+                  QueryCost.solves Anywhere.see q → 4 ≤ (QueryCost.run (Anywhere.see 673) q).2.length) ∧
+    ∀ (B p : ℝ),
+      (Expected.feasible QueryCost.diagonal true B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 5 * p ≤ B) ∧
+        (Expected.feasible QueryCost.diagonal false B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 10 * p ≤ B + 5) ∧
+          (Expected.feasible Anywhere.see true B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 7 * p ≤ 2 * B ∧ 5 * p ≤ B + 1) ∧
+            (Expected.feasible Anywhere.see false B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 14 * p ≤ 2 * B + 7 ∧ 9 * p ≤ B + 5)) ∧
+  (∀ (B p : ℝ),
+      (Menu.feasible true B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 7 * p ≤ 2 * B ∧ 5 * p ≤ B + 1 ∧ 35 * p ≤ 8 * B + 4) ∧
+        (Menu.feasible false B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 14 * p ≤ 2 * B + 7 ∧ 9 * p ≤ B + 5 ∧ 66 * p ≤ 8 * B + 35)) ∧
+    ∀ (g : ℝ),
+      ((∀ (B p : ℝ), Expected.feasible Anywhere.see true B p → Menu.feasible true B (p - g)) ↔ 2 / 105 ≤ g) ∧
+        ((∀ (B p : ℝ), Expected.feasible Anywhere.see false B p → Menu.feasible false B (p - g)) ↔ 1 / 132 ≤ g)
+RouteContract : (((∀ (n : ℕ), Rule673.value 673 n 10 = Nat.ofDigits 10 (Nat.digits 2 (2 ^ (n + 1) - 1 - n % 2))) ∧
+      (∀ r < 1024, Probes.same r ↔ Rule673.family r) ∧
+        (Minimax.both QueryCost.diagonal 0 0 1 ∧ Minimax.both Anywhere.see 0 0 1) ∧
+          (Minimax.both QueryCost.diagonal 1 1 5 ∧
+              Minimax.both QueryCost.diagonal 2 2 5 ∧
+                Minimax.both QueryCost.diagonal 3 3 5 ∧
+                  Minimax.both QueryCost.diagonal 4 4 5 ∧ Minimax.both QueryCost.diagonal 5 5 5) ∧
+            (Minimax.both Anywhere.see 1 2 7 ∧
+                Minimax.both Anywhere.see 2 4 7 ∧ Minimax.both Anywhere.see 3 4 5 ∧ Minimax.both Anywhere.see 4 1 1) ∧
+              (∀ (q : QueryCost.Strategy (ℕ × ℕ)),
+                  QueryCost.solves QueryCost.diagonal q → 5 ≤ (QueryCost.run (QueryCost.diagonal 673) q).2.length) ∧
+                ∀ (q : QueryCost.Strategy Anywhere.Site),
+                  QueryCost.solves Anywhere.see q → 4 ≤ (QueryCost.run (Anywhere.see 673) q).2.length) ∧
+    ∀ (B p : ℝ),
+      (Expected.feasible QueryCost.diagonal true B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 5 * p ≤ B) ∧
+        (Expected.feasible QueryCost.diagonal false B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 10 * p ≤ B + 5) ∧
+          (Expected.feasible Anywhere.see true B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 7 * p ≤ 2 * B ∧ 5 * p ≤ B + 1) ∧
+            (Expected.feasible Anywhere.see false B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 14 * p ≤ 2 * B + 7 ∧ 9 * p ≤ B + 5)) ∧
+  (∀ (B p : ℝ),
+      (Menu.feasible true B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 7 * p ≤ 2 * B ∧ 5 * p ≤ B + 1 ∧ 35 * p ≤ 8 * B + 4) ∧
+        (Menu.feasible false B p ↔ 0 ≤ B ∧ p ≤ 1 ∧ 14 * p ≤ 2 * B + 7 ∧ 9 * p ≤ B + 5 ∧ 66 * p ≤ 8 * B + 35)) ∧
+    ∀ (g : ℝ),
+      ((∀ (B p : ℝ), Expected.feasible Anywhere.see true B p → Menu.feasible true B (p - g)) ↔ 2 / 105 ≤ g) ∧
+        ((∀ (B p : ℝ), Expected.feasible Anywhere.see false B p → Menu.feasible false B (p - g)) ↔ 1 / 132 ≤ g)
+'RouteContract' depends on axioms: [propext, Classical.choice, Quot.sound]

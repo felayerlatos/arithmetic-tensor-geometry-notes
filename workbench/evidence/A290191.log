@@ -1,0 +1,10 @@
+'Public673.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Public673.discrepancy : ∀ (n : ℕ),
+  0 < n →
+    Public673.entry n = Public673.axisOut n + 10 ^ (n - 1) + n % 2 * (10 ^ n - 1) ∧
+      Public673.axisOut n < Public673.entry n
+RouteContract : ∀ (n : ℕ),
+  0 < n →
+    Public673.entry n = Public673.axisOut n + 10 ^ (n - 1) + n % 2 * (10 ^ n - 1) ∧
+      Public673.axisOut n < Public673.entry n
+'RouteContract' depends on axioms: [propext, Classical.choice, Quot.sound]

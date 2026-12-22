@@ -1,0 +1,29 @@
+ThreeBits.kernel : (∀ {n : ℕ} {a b : ℤ} {X Y : Fin n → ℤ},
+    ThreeBits.Cut a b X Y →
+      a + b = 9 ∨ a + b = 11 → b ≥ 2 → ThreeBits.Shape a b Y → 6 * ∑ i, |X i + Y i| ≤ (a + b + 8) * ↑n) ∧
+  (∀ {n : ℕ} (k : Fin n → Fin 5) (a b c d e f g : Fin n → Bool),
+      ∑ i, ThreeBits.center (k i) ^ 2 = 4 * ↑n →
+        -↑n ≤ ∑ i, ThreeBits.center (k i) * (ThreeBits.s (a i) * ThreeBits.s (b i) * ThreeBits.s (c i)) →
+          ∑ i, ThreeBits.eight (ThreeBits.center (k i)) (a i) (b i) (c i) (d i) (e i) (f i) (g i) ≤ 25 * ↑n) ∧
+    ∀ {n K : ℕ} (r : Fin K → ℤ) (S mistake : Fin K → Fin n → ℤ) (L δ : ℤ),
+      0 ≤ δ →
+        ∑ k, r k = L →
+          (∀ (k : Fin K), 0 ≤ r k) →
+            (∀ (k : Fin K), ThreeBits.Local (r k) δ (S k)) →
+              (∀ (k : Fin K) (i : Fin n), r k - |S k i| ≤ 2 * mistake k i) →
+                (5 * L - 8 * ↑K) * ↑n - 18 * L * δ ≤ 12 * ∑ k, ∑ i, mistake k i
+RouteContract : (∀ {n : ℕ} {a b : ℤ} {X Y : Fin n → ℤ},
+    ThreeBits.Cut a b X Y →
+      a + b = 9 ∨ a + b = 11 → b ≥ 2 → ThreeBits.Shape a b Y → 6 * ∑ i, |X i + Y i| ≤ (a + b + 8) * ↑n) ∧
+  (∀ {n : ℕ} (k : Fin n → Fin 5) (a b c d e f g : Fin n → Bool),
+      ∑ i, ThreeBits.center (k i) ^ 2 = 4 * ↑n →
+        -↑n ≤ ∑ i, ThreeBits.center (k i) * (ThreeBits.s (a i) * ThreeBits.s (b i) * ThreeBits.s (c i)) →
+          ∑ i, ThreeBits.eight (ThreeBits.center (k i)) (a i) (b i) (c i) (d i) (e i) (f i) (g i) ≤ 25 * ↑n) ∧
+    ∀ {n K : ℕ} (r : Fin K → ℤ) (S mistake : Fin K → Fin n → ℤ) (L δ : ℤ),
+      0 ≤ δ →
+        ∑ k, r k = L →
+          (∀ (k : Fin K), 0 ≤ r k) →
+            (∀ (k : Fin K), ThreeBits.Local (r k) δ (S k)) →
+              (∀ (k : Fin K) (i : Fin n), r k - |S k i| ≤ 2 * mistake k i) →
+                (5 * L - 8 * ↑K) * ↑n - 18 * L * δ ≤ 12 * ∑ k, ∑ i, mistake k i
+'RouteContract' depends on axioms: [propext, Classical.choice, Quot.sound]

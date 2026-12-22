@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{13524B}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Three bits less \quad / \quad Approximation and communication}
+\fancyhead[R]{\small Research draft \quad 22 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}\setlength{\emergencystretch}{1.5em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Three bits less}\\[6pt]
+{\large A sharp second segment for one-way quadratic answers}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad AI-assisted research draft}
+\end{center}
+
+\begin{abstract}
+We answer the question in \emph{One bit less} about saving three
+bits relative to the exact message length of the same quadratic
+extension. The best limiting average error is $1/3$. In fact
+the whole segment between saving two and four bits is sharp.
+A simultaneous smoothing step keeps the actual low bit. Exact
+sign flips settle nine rows and reduce eleven rows to a binary
+constant-weight code. A pair that agrees up to a linear sign
+allows conditioning; a pair in quadrature provides one more
+flip. These mechanisms rule out the spurious extremizer of a
+two-moment relaxation. No numerical optimization is a hypothesis.
+\end{abstract}
+
+\section{Statement}
+Put $m=2^t$, $t\ge3$, $R=\Z/m\Z$, $G=R^{N\times N}$,
+$Q(x)=\sum x_{ij}^2$, and $g(a)=(-1)^{\lfloor 2a/m\rfloor}$
+using standard representatives. An admissible $q:G\to R$ agrees
+with $Q$ on outer products and has biadditive polar
+$P(x,y)=q(x+y)-q(x)-q(y)$. Let $L$ count the distinct functions
+$y\mapsto q(x+y)$, and $B=\log_2 L$. With independent uniform
+$X,Y\in G$, Alice sends one of at most $K$ messages on $X$, and
+Bob, knowing $Y$, predicts $g(q(X+Y))$. Write $e_q(K)$ for the
+least average error, allowing coins; put $\beta=K/L$.
+\begin{thm}\label{t:main}
+For $N\ge24$, put $\eta=(2^{(N-22)/2}-1)^{-1}$. For every
+admissible extension and every $1\le K\le L$,
+\[
+                e_q(K)\ \ge\ (5-8\beta)/12-3\eta/2.
+\]
+For each $N,t$ there is a single admissible extension with
+$B$ at most $16tN$ above the minimum exact full-answer cost,
+such that for every $1/16\le\beta\le1/4$,
+\[
+                e_q(K)\ \le\ (5-8\beta)/12+4/(3L).
+\]
+\end{thm}
+Thus $K=L/8$ gives limiting optimal error $1/3$. This is a
+lower bound for all extensions and an upper bound for a family,
+not an assertion of equality for every extension. There is no
+claim at an absolute budget three bits below the global minimum.
+The exact top-bit and full-answer costs coincide for large $N$
+by the separation argument below. The construction is from
+\cite{B}; the new issue is the converse.
+\clearpage
+
+\section{From matrix rows to an exact finite model}
+Write $H=m/2$, $J=m/4$, and $p(y)=q(y)\bmod 2$. We have $q(0)=0$
+and $P(x,x)=2q(x)$: the additive function $q(-x)-q(x)$ vanishes
+on the coordinate vectors. In particular $q(ay)=a^2q(y)$ for
+integers $a$. The word \emph{row} below refers to an answer
+function, not a matrix row. For $r$ translates we can move the
+first to $0$ by shifting the uniform input.
+
+\begin{lem}[Simultaneous smoothing]\label{l:smooth}
+For $r\le11$ and shifts $x_i$, replace their output signs by
+\[
+ F_i= g(q(y+x_i)+u),\qquad y\ \text{uniform on }G,\quad
+ u\ \text{independent uniform on }2R .
+\]
+The change in expectation of any function of those signs bounded
+in absolute value by one is at most $\eta$.
+\end{lem}
+\begin{proof}
+Set $x_1=0$. Condition on all $P(y,x_i)$, $2\le i\le r$. On
+each coset of their joint kernel $W$, the test depends only on
+$q(y)$. In one matrix row $q=Q$ and $P=2I_N$ since every matrix
+there is an outer product. Smith reduction of the restricted
+$r-1$ forms gives a free summand of rank at least $N-r+1$
+inside $W$ on that row. Modulo two the restricted dot product
+has rank at least $N-2(r-1)$: its radical lies in the ambient
+orthogonal complement. A minor of this size is therefore a unit.
+
+For a character $\chi$ of order $2^s$, $s\ge2$, the square of
+the absolute value of the conditional mean of $\chi(q(y))$
+is bounded by the fraction of $w\in W$ for which
+$\chi(P(w,\cdot))$ is trivial on $W$. Indeed, difference two
+independent samples on the coset and average over the base.
+By the minor and the factor two, the image of that character
+map has size at least $2^{(s-1)(N-20)}$. Adding $u$ kills just
+the characters of order at least four. Fourier expansion, with
+each normalized coefficient bounded by one, gives error at most
+\[
+  \sum_{s=2}^t 2^{s-1} 2^{-(s-1)(N-20)/2}\le\eta.
+\]
+The estimate is uniform in the coset. We have not randomized $p$.
+\end{proof}
+
+\paragraph{Notation for the smoothed model.}
+Write $\lambda_x=P(\cdot,x)$, called a slope. The argument of
+$F_x$ is $z+q(x)+\lambda_x(y)$ with $z=q(y)+u$ uniform in its
+\emph{actual} parity given $y$. Equal slopes give equal or
+opposite signs, since $2q(x-x')=0$ then. Distinct full rows
+with equal slopes are opposite. A common shift of the $x_i$
+changes neither their joint law nor their slope differences.
+\clearpage
+
+\section{Flips, pairs and the low bit}
+When $y$ is shifted by $w$ with $q(y+w)-q(y)$ always even, we
+may compensate this difference in $u$. This is a measure-preserving
+permutation and adds just $\lambda_{x_i}(w)$ to each argument.
+Every $w\in2G$ works. If all slope increments are $0$ or $H$,
+this realizes a binary sign flip. In sums in absolute value and
+products of evenly many signs, we may complement a flip.
+If all arguments differ by even numbers, we may instead take
+$z$ independent uniform on all of $R$ for those signs: the two
+choices $2v,2v+1$ give the same signs after even offsets. In
+that representation every $w$ works. A common parity of offsets
+can be removed by rebasing at one of the shifts.
+
+\begin{lem}\label{l:pairs}
+In the smoothed model distinct slopes are orthogonal.
+If the difference $a$ of shifts has slope of order two, exactly
+one of two types occurs:
+\begin{enumerate}
+\item $q(a)\equiv0\pmod H$: the product of the two signs is a
+fixed sign times $\chi_a(y)=(-1)^{\lambda_a(y)/H}$;
+\item $q(a)\equiv J\pmod H$: the product is a fixed sign times
+$\chi_a(y)T_x$, where $x$ is one of the two shifts and
+\[
+ T_x=F_x\,g(q(y+x)+u+J).
+\]
+Moreover translating by $a$ realizes a flip separating this
+pair. We call this pair \emph{in quadrature}.
+\end{enumerate}
+Two quadrature pairs sharing a member, with all slopes distinct,
+give a pair of the first type between their other members.
+\end{lem}
+\begin{proof}
+If the difference slope has order at least four, choose $w$
+with $\lambda_a(w)=J$ and flip by $2w$ after rebasing at $x$.
+If its order is two, $2q(a)=\lambda_a(a)$ is $0$ or $H$.
+The two displayed rules follow by translation, absorbing
+constant signs. The first has mean zero by the nontrivial
+character, the second since $T_x$ has mean zero given $y$.
+For the second type $q(a)$ and $\lambda_a(y)$ are even, so
+$a$ is allowed, and $\lambda_a(a)=H$. The final assertion
+follows by subtraction since cross terms are multiples of $H$.
+\end{proof}
+
+The function $T_x$ is the sign of the next lower bit, with
+period $H$ and antiperiod $J$. We will use the following precise
+bound instead of treating it as independent of the bottom bit.
+\begin{lem}\label{l:lower}
+Suppose $t\ge4$ or $P$ is nonzero modulo two. If
+$\lambda_{x-x'}$ has order at least four, then
+$|\E T_xT_{x'}|\le1/4$.
+\end{lem}
+\begin{proof}
+Rebase at $x'$ and put $a=x-x'$. For order at least eight,
+choose $\lambda_a(w)=J/2$ and translate by $2w$ to cancel.
+For order four, $\lambda_a$ takes values in $JR$ and $q(a)$
+is a multiple of $J/2$. If $q(a)$ is even we can use a uniform
+common argument, since the lower sign too is constant on
+pairs $2v,2v+1$. Shifting by $w$ with $\lambda_a(w)=J$ cancels.
+
+For $t=3$ and $q(a)$ odd one checks on residues modulo four that
+\[
+               T_0 T_a=\pm(-1)^{p(y)+\lambda_a(y)/2}.
+\]
+Here and below constants denoted by $\pm$ do not depend on the
+input. If $P$ is nonzero modulo two its rank there is at least
+four. Indeed it vanishes between coordinate vectors in the same
+matrix row or column. Across a rectangle its two opposite-pair
+coefficients agree modulo two by evaluating on the sum of all
+four units, an outer product. A nonzero coefficient thus gives
+two nonsingular alternating pairs on that rectangle. Every
+Fourier coefficient of $(-1)^p$ is at most $1/4$ in absolute
+value by squaring and differencing (radical fraction at most
+$1/16$). This proves the bound. In the omitted case $p$ is
+linear and the displayed sign can be constant; we do not apply
+this lemma there.
+\end{proof}
+
+\paragraph{Rotating two of four signs.}
+Suppose a flip splits a quartet two against two and can be
+halved, i.e.\ a legal shift adds multiples of $H$ to one pair
+and $J$ modulo $H$ to the other, after rebasing. It multiplies
+the quartet product by $\pm T_i T_j$ for the rotating pair.
+If $|\E T_iT_j|\le1/4$, averaging the original and translated
+products bounds the absolute expectation by
+$(1+1/4)/2=5/8$. Either pair can be the rotating one: add $J$
+to the common argument to interchange the roles. In the
+uniform-common-argument setting the correlation is zero for a
+difference slope of order at least four, by translation.
+The rotation test concerns the quartet only, not the whole sum.
+
+\section{The two-moment cut}
+Suppose a nonconstant flip is available on a weighted sum with
+positive integer weights, consisting of pairwise orthogonal signs.
+Let the sum of squared weights be the odd number $r$. Split as
+$A+B$, arranging $A$ odd and $B$ even in value. Write
+$a=\E A^2$, $b=\E B^2$, so $a+b=r$ with $a$ odd and $b>0$ even.
+By the symmetry and the real two-number identity,
+\[
+     \E|A+B|=\tfrac12\E(|A+B|+|A-B|)
+             =\E\max(|A|,|B|).
+\]
+
+\begin{lem}\label{l:cut}
+For $r=9,11$ the last mean is at most $(r+8)/6$ except possibly
+if $r=11,a=7,b=4$ and the even part consists of four unit weights.
+In that exception a violation requires
+$\E\prod_{i\in B} F_i>2/3$ (including the signs of the summands).
+\end{lem}
+\begin{proof}
+For odd $A$ and even $B$,
+\[
+ 24\max(|A|,|B|)\le 27+5A^2+4B^2.
+\]
+For the odd entry use $(|A|-3)(5|A|-9)\ge0$; for the even
+entry use $4(|B|-2)(|B|-4)\ge0$ and $A^2\ge1$.
+This suffices for $a\le5$. When $|B|\le2$, use instead
+$8\max(|A|,|B|)\le A^2+15$, by the odd gap between 3 and 5.
+This covers $b=2$ or a single weight two at $b=4$.
+With four unit weights,
+\[
+ 8\max(|A|,|B|)\le A^2+15+B^2-4\,\mathrm{I}_{|B|=2}.
+\]
+The only additional case is $|B|=4$, immediate from $A^2\ge1$
+and the odd bound. For $r=11$ this gives $13/4-\Prob(|B|=2)/2$.
+The event is precisely negative product of the four signs.
+\end{proof}
+
+\paragraph{Why the relaxation alone does not suffice.}
+The two atoms $(|A|,|B|)=(3,0),(1,4)$ with masses $3/4,1/4$
+have square means $7,4$ and objective $13/4>19/6$. They do
+not specify a joint law of translates. The point of the rest
+of the proof is to use the same underlying input for every cut.
+
+\begin{prop}\label{p:smoothed}
+In the smoothed model, for $r=9$ or $11$ distinct full rows,
+\[
+                    \E\abs{\sum_i F_i}\ \le\ (r+8)/6 .
+\]
+\end{prop}
+\paragraph{Start of proof.}
+An opposite pair cancels and leaves a second moment at most
+$r-2$, which suffices by Cauchy--Schwarz. Otherwise all slopes
+are distinct. A nonconstant flip exists: rebase at one row,
+take the largest slope order $2^s$, and use $2^{s-1}w$ where
+some slope takes a value of order $2^s$ on $w$. If $s=1$ all
+offsets are even and the uniform common argument is allowed.
+Lemma~\ref{l:cut} proves the assertion for nine rows. Suppose
+eleven violate the bound. Under \emph{every} nonconstant
+available flip, the even side is a quartet with product mean
+strictly above $2/3$. We now rule this out.
+\clearpage
+
+\section{If a quartet contains a linear pair}\label{s:collapse}
+Suppose such a quartet contains a pair of the first type of
+Lemma~\ref{l:pairs}, with difference slope $\lambda_d$. Write
+$\chi$ for their product, including its constant sign.
+Multiplication by $\chi$ sends \emph{every} row to a signed row
+whose slope has increased by $\lambda_d$. By orthogonality the
+other two members must have product exactly $\chi$: otherwise
+the quartet mean is zero or $-1$.
+
+Condition on $\chi=-1$ (quartet off) or $\chi=1$ (on), each of
+probability $1/2$. On both branches slopes paired by $\lambda_d$
+merge or cancel, and different resulting slope classes remain
+orthogonal: expand the conditioning indicator $(1\pm\chi)/2$.
+No other row can pair with one of the four. Of the remaining
+seven let $j$ be the number of merging pairs minus cancelling
+pairs on the off branch. The square means of the complete sums
+on the two branches are respectively
+\[
+                        7+2j,\qquad 15-2j .
+\]
+Each is a sum of signs of weights one or two after cancellation.
+For odd sums of square mean $v$, the elementary bounds on the
+mean absolute value are $(v+3)/4$ and $(v+15)/8$, from the
+gaps $1,3$ and $3,5$.
+
+When $j\le0$, using the first off and second on gives a sum
+of means at most $25/4+j/4\le25/4$. When $j=1$ or $3$ the
+square means are $9,13$ in some order. The branch with 13
+costs at most $7/2$, and the one with 9 at most $17/6$ by
+Lemma~\ref{l:cut}. When $j=2$ both have square mean 11 and
+only three singletons each (two pairs among the seven, and
+the quartet either off or doubled). Their even sides cannot be
+four singletons, so each costs at most $19/6$. In every case
+the average is at most $19/6$.
+
+Here is why the cut is still available on a conditional branch
+where needed. The surviving distinct slopes are inequivalent
+modulo $\{0,\lambda_d\}$. If some difference has order at
+least four, the largest-order flip constructed above belongs to
+$2G$ and preserves $\chi$. Otherwise, after rebasing, all
+offsets are even; the uniform common argument is legitimate
+also conditionally. Some difference is nonzero on
+$\ker\lambda_d$ since its annihilator consists of just
+$0,\lambda_d$. Translation there suffices. There is more than
+one surviving term when the square mean is 9 or 11, since each
+weight is at most two. This proves that no quartet arising from
+a flip can contain a linear pair in a counterexample.
+\clearpage
+\section{The flip code}\label{s:code}
+In any vector space of available flips, choose the even-weight
+representative of each modulo complementation. This is linear
+because the length 11 is odd: add the parity times the all-ones
+vector. In a counterexample the resulting code has every
+nonzero word of weight four. Independent words intersect in
+two positions, by taking their sum. For a basis of dimension
+$k$, let the label of a row consist of its $k$ bits. Then
+\[
+  n_0=3+2^{3-k},\qquad n_v=2^{3-k}\quad(v\ne0),             \tag{1}
+\]
+where $n_v$ is the multiplicity of label $v$. Indeed the Walsh
+transform of the multiplicities is 11 at zero and $11-8=3$
+elsewhere. Thus $k\le3$. Complementation changes all labels
+by a common translation and does not affect equality of two
+labels. We use only flips whose combinations are legitimate:
+even translations and translations by quadrature differences
+preserve the parity of $q$, and therefore compose.
+
+Rebase at one row. Let $D$ be the group generated by all slopes,
+of exponent $2^s$. Define the even-translation code by taking
+all $w\in2G$ for which every $\lambda_{x_i}(w)$ belongs to
+$\{0,H\}$. Its dimension $k$ is the number of cyclic factors of
+$D$ of order at least four. Here are details. Identify a slope
+with the character obtained by exponentiating it with denominator
+$m$. The image of $2G$ in the dual of $D$ is the double of that
+dual, by finite duality (or Smith form). Its order-two subgroup,
+including zero, is exactly the set of evaluations used. These
+evaluations are determined by the listed generators; before
+normalization the base position is always zero, so normalization
+does not lower dimension.
+
+\subsection*{A difference of order at least eight}
+Suppose $s\ge3$. Take the quartet $B$ of a maximal-order flip
+$2^{s-1}w$. This flip has a legal half $2^{s-2}w\in2G$.
+If there is a second independent flip with quartet $C$, use
+the half on $C$. It rotates the pair $B\cap C$, up to the
+choice of complement. By the rotation test and
+Lemma~\ref{l:lower} this pair must have difference of order
+two. The hypothesis of that lemma holds: for $t=3$ an order
+eight slope makes $P$ nonzero modulo two. A linear pair was
+excluded in Section~\ref{s:collapse}, so the pair is in
+quadrature.
+
+Its difference itself gives a flip separating its members.
+The new quartet therefore also intersects $B$ in a pair,
+containing exactly one of the first pair. Applying the same
+rotation argument gives two quadrature pairs sharing a member
+inside $B$, hence a forbidden linear pair.
+\clearpage
+
+There can therefore be no independent second flip of the
+types just used. In particular $k=1$, so $2D$ is cyclic. There
+is no quadrature pair in $B$, since its separating flip would
+be independent. Consequently the four doubled slopes of $B$
+are distinct. In a cyclic two-group four such elements cannot
+all have differences of order at most two. Some original
+difference within $B$ thus has order at least eight.
+
+Rebase within $B$ and use its own maximal-order flip, which
+also has a legal half. This local flip need not work on the
+other seven rows. An odd split makes the quartet product
+average zero. An even split is two against two; neither pair
+has order-two difference, so the rotation test again rules out
+a product mean above $2/3$. This finishes the high-order case.
+
+\subsection*{All differences of order at most four}
+If $s=1$, all the offsets are even so every translation can
+be used for flips. The eleven distinct slopes give eleven
+different labels, impossible for a code of dimension at most
+three. If $s=2$, use the even-translation code. Equal labels
+are equivalent to equal doubled slopes, since translations by
+$2w$ evaluate the doubled slopes on arbitrary $w$. For $k=1$
+the quartet has a common doubled slope, so all its pair
+differences have order two. It contains a linear pair by
+Lemma~\ref{l:pairs}. It remains to handle $k=3$ and $k=2$.
+
+\paragraph{Three even-translation directions.}
+In this case the seven nonzero labels occur once each. For
+such a label $v$ write $e_v=p(x_v)$ and write
+$\lambda_{x_v}=J\ell_v$, with $\ell_v$ valued modulo four.
+This notation uses the original base shift $0$. If $t\ge4$
+then $e_v=0$ since $2q(x_v)$ is a multiple of $J$. For $t=3$
+we have
+\[
+ T_{x_v}=\pm T_0\,(-1)^{\ell_v(y)+ e_v p(y)} .
+\]
+For a nonzero binary functional $b$, put $B_b=\{v:b(v)=1\}$.
+The sum modulo two of the $\ell_v$ on $B_b$ vanishes: each
+evaluation is a linear function of $v$ plus a constant, and the
+four points sum to zero. Consequently if the $e_v$ on that
+quartet sum to one modulo two, its product of lower signs is
+$\pm(-1)^p$. The absolute mean of $(-1)^p$ is at most $1/4$
+(the linear case has zero mean since $q$ is one on units).
+A common shift of $u$ by $J$ would bound the original quartet
+mean by $5/8$. Thus the seven bits $e_v$ are orthogonal to
+every linear word.
+\clearpage
+
+This orthogonal complement has dimension four and contains
+the affine words, so $e_v$ is affine on the seven labels.
+Some $B_b$ has all $e_v$ equal. On it the relative offsets
+are even and we may use a uniform common argument. An
+independent even-translation direction splits this quartet
+two against two and can now be halved by an unrestricted
+translation. Within either pair the difference has order
+four because the doubled slopes are distinct. The uniform
+rotation test contradicts the required product mean.
+
+\paragraph{Two even-translation directions.}
+Each nonzero label occurs twice by (1). Such a pair belongs
+to a common quartet; it is in quadrature, since its difference
+has order two and linear pairs are forbidden. Translating by
+one such difference separates the pair and gives a third
+independent flip. Use (1) for this enlarged code. Write $C$
+for the sum of the four zero-label signs and $s_v$ for the
+single sign at each $v\ne0$ in $\F^3$. Erasing the last bit
+recovers the previous label. Take $i,j$ with the same nonzero
+old label, and $e=i+j$, the nonzero label over the old zero
+label. Put $D_0=s_i s_j s_e$. We claim
+\[
+                             |\E C D_0|\le1.                \tag{2}
+\]
+
+To see this, let $a=x_j-x_i$. For a zero-label row $z$ put
+$b_z=z-x_e$. Both $a$ and each $b_z$ have slopes of order two.
+If $b_z$ is linear, $\E F_zD_0=0$ by averaging $T_{x_i}$ over
+$u$ in Lemma~\ref{l:pairs}. Otherwise, up to a sign the
+integrand is
+$\chi_a\chi_{b_z}T_{x_i}T_{x_e}$. For $d=x_i-x_e$ its slope
+has order four. Rebase at $x_e$. The lower-sign product is
+$\pm\chi_{2d}$ when $q(d)$ is a multiple of $J$. In the
+remaining case $q(d)\equiv J/2\pmod J$, there is a detail:
+if $t\ge4$, the average over $u$ is zero, since the lower
+square wave is compared to its quarter-period translate
+on each parity. If $t=3$, it is
+$\pm\chi_{2d}(-1)^{p(y)}$ in the new coordinates, as in
+Lemma~\ref{l:lower}. The characters $\chi_{b_z}$ are distinct.
+For a single character at most one term survives. This
+includes linear $p$. For nonlinear $p$, each of the four
+magnitudes is at most $1/4$. This proves (2) even in the
+exceptional low-bit case.
+
+\paragraph{A last eight-point average.}
+Averaging the absolute sum over the enlarged code is legitimate
+by invariance; normalization only changes a common sign. For
+fixed input we claim
+\[
+  2^{-3}\sum_w\abs{ C+\sum_{v\ne0}(-1)^{v\cdot w}s_v}
+             \le \frac94+\frac{3 C^2}{16}-\frac{C D_0}8.   \tag{3}
+\]
+Multiply by the common sign $D_0$ inside the absolute value
+and translate $w$ to make the three signs on $i,j,e$ positive.
+This is possible since their product is now positive. Write
+$c=CD_0$. The three signs sum to 3 once and $-1$ three times
+on the four choices of the two coordinates on this line.
+The complementary four signs contribute a four-point Walsh
+transform with an independent common flip from the remaining
+coordinate. Its absolute values are either all 2, or 4 at one
+place and zero elsewhere (by parity and Parseval, or directly).
+Average by taking the maximum as in the cut lemma. The three
+possibilities, scaled by 16, are:
+\[
+\begin{array}{r|rrr|r}
+ c&\text{all 2}&4\text{ at }3&4\text{ at }{-1}&36+3c^2-2c\\\hline
+ -4&68&76&64&92\\
+ -2&44&52&44&52\\
+  0&36&28&36&36\\
+  2&44&32&44&44\\
+  4&64&64&68&76
+\end{array}
+\]
+This proves (3). Since $\E C^2=4$, (2) gives an upper bound
+$25/8<19/6$. This final contradiction completes
+Proposition~\ref{p:smoothed}.\hfill$\square$
+
+\section{Back to the protocol}
+For distinct full rows and original sign sum $S$ of size $r$,
+\[
+                      \E|S|\le (r+8)/6+3r\eta .            \tag{4}
+\]
+For the two exceptional sizes this follows from
+Proposition~\ref{p:smoothed} and Lemma~\ref{l:smooth} applied
+to the absolute sum divided by $r$. Otherwise the two-row
+case of smoothing and orthogonality give
+$\E S^2\le r+r(r-1)\eta$. For $r\ge16$ use
+$2c|S|\le c^2+S^2$ with $c=(r+8)/6$, since $c^2\ge r$
+and $2c\ge r/3$. For smaller even $r$ use
+$6|S|\le S^2+8$, and for odd $r\le7$ or $13\le r\le15$
+use $4|S|\le S^2+3$ or $8|S|\le S^2+15$, respectively.
+These yield (4). Distinct slopes are not identical sign rows
+for large $N$, and opposite rows are always distinct.
+
+The full row classes are cosets of the period subgroup, so all
+are equally likely. Fix all coins. For the fixed replies of
+Bob, assign each class in its entirety to a best message; this
+cannot decrease correlation. A message used by $r$ classes
+contributes at most $\E|S|/L$ to correlation. Summing (4) over
+at most $K$ nonempty messages gives correlation at most
+$(1+8\beta)/6+3\eta$. Average over coins and convert correlation
+to error to get the lower bound in Theorem~\ref{t:main}.
+
+\paragraph{Attainment and rounding.}
+For completeness recall the construction of \cite{B}. On a
+four-by-four corner, with $D_{ij}=Z_{ii}Z_{jj}-Z_{ij}Z_{ji}$,
+use $q_*=Q+2D_{12}+2D_{34}+H D_{13}$. The minors vanish on
+outer products. The shifts $u_1=E_{11}-E_{22}$ and
+$u_2=E_{33}-E_{44}$ give
+\[
+ q_*(Z+a u_1+b u_2)-q_*(Z)
+       =H(aZ_{33}+bZ_{11}+ab).
+\]
+They generate four classes modulo periods, with sum of
+signs of absolute value two on every input. Two disjoint
+diagonal corners give blocks of sixteen classes with absolute
+sum four and each block can be split into four quartets.
+Use an exact-cost minimizing extension on the remaining
+$(N-8)$-square and plain squares elsewhere. By restriction
+and sending all other entries raw, $B$ exceeds the minimum
+by at most $16tN$. Also $L\ge 2^{(t-1)N}$ by restricting the
+polar to a single matrix row.
+
+Start with $L/16$ messages. Each block has six errors in units
+of one row; splitting it costs three additional labels and
+saves two errors. Split $\lfloor (K-L/16)/3\rfloor$ blocks.
+Rounding costs at most $4/(3L)$ in error, as claimed.
+This proves Theorem~\ref{t:main}.\hfill$\square$
+
+\paragraph{Scope and provenance.}
+The smoothing and the finite sign analysis above are a written
+proof. The accompanying Lean checks concern explicitly stated
+finite and scalar steps; they do not certify the entire paper.
+Neither a search nor a preprint about tensor geometry is needed
+for this tradeoff. The separate asymptotic estimate for the
+minimum exact cost in the companion work is not reproved here.
+Independent draft by felayerlatos with OpenAI Codex (exploration,
+proof development, implementation and drafting); not peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{B} felayerlatos with OpenAI Codex,
+\href{https://github.com/felayerlatos/arithmetic-tensor-geometry-notes/blob/4f113fcda726331b623901684f4f54d1475d7199/sketches/one-bit/Budget.tex}{\emph{One bit less: A sharp error tradeoff for one-way quadratic answers}},
+research draft, 19 December 2026, especially the open interval
+and the two exceptional group sizes.
+\end{thebibliography}
+\end{document}

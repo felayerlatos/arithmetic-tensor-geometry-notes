@@ -1,0 +1,14 @@
+'SquareDigits.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryCorrection.classification : ∀ (n : ℕ),
+  0 < n →
+    BinaryCorrection.squareCount n = SquareDigits.count 2 n ∧
+      (↑(BinaryCorrection.squareCount n) =
+          ↑(BinaryCorrection.betweenPowers (n - 1)) - (-1) ^ n + if n = 1 then 1 else 0) ∧
+        (↑(BinaryCorrection.squareCount n) = ↑(BinaryCorrection.betweenPowers n) - (-1) ^ n ↔ n = 1 ∨ n = 6)
+RouteContract : ∀ (n : ℕ),
+  0 < n →
+    BinaryCorrection.squareCount n = SquareDigits.count 2 n ∧
+      (↑(BinaryCorrection.squareCount n) =
+          ↑(BinaryCorrection.betweenPowers (n - 1)) - (-1) ^ n + if n = 1 then 1 else 0) ∧
+        (↑(BinaryCorrection.squareCount n) = ↑(BinaryCorrection.betweenPowers n) - (-1) ^ n ↔ n = 1 ∨ n = 6)
+'RouteContract' depends on axioms: [propext, Classical.choice, Quot.sound]

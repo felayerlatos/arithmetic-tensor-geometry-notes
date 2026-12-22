@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Five probes · Math Workbench">五格辨认 · 数学工作台</title>
+<link rel="stylesheet" href="desk.css">
+<style>
+main{max-width:1120px}nav{max-width:1120px}
+#switch{display:flex;border:1px solid var(--line);padding:4px;border-radius:12px;background:#e5ebe5;gap:3px}
+#switch button{border:0;background:transparent;font-weight:600;padding:8px 14px;color:#365955}
+#switch [aria-pressed=true]{background:var(--card);color:var(--teal);box-shadow:0 2px 4px #13383216}
+.sub{max-width:84ch}.panes{margin:23px 0 18px}
+.gridrow{display:grid;grid-template-columns:1.15fr repeat(6,minmax(0,1fr));align-items:center;gap:7px}
+.gridrow span{text-align:center;color:var(--muted);font:14px var(--mono)}
+#board{display:grid;gap:7px;margin:1px 0}
+.cell{height:39px;padding:0;border-radius:8px;background:#f2f5f1;border:1px solid #d8e1da;color:#163e37;font:17px var(--mono)}
+.cell.off{background:transparent;border:1px dashed #8a9c96;color:#425954}
+.cell:hover{box-shadow:inset 0 0 0 1px var(--teal);color:#136351}
+.cell[aria-pressed=true]{color:white;background:#087263;border:1px solid #087263;box-shadow:inset 0 0 0 2px #087263,inset 0 0 0 3px #97dabe}
+.cell[aria-pressed=true]:hover{background:#075a4f}
+#time{gap:6px}#time button{padding:5px 11px;font:15px var(--mono)}
+#time [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.panel .actions{gap:8px}.panel button{font-size:14px}
+.panel .cell{font-size:17px}
+#actions{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+#actions button{padding:7px 12px}
+.topstat{display:grid;grid-template-columns:1.45fr 1fr;gap:10px}
+.topstat div:nth-child(2){border-left:1px solid #ffffff30;padding-left:22px}
+.topstat output{font-family:var(--mono);font-size:38px;line-height:1.08}
+#pool{font:18px/1.35 var(--mono);letter-spacing:.01em;min-height:25px;color:#e9fbf4;overflow-wrap:anywhere}
+.dark .kicker{margin-bottom:7px}#pool em{font:14px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;color:#d2e3db}
+.line{border-top:1px solid #ffffff30;padding-top:14px}
+#rivals,#readings,#log{display:flex;flex-wrap:wrap;gap:7px}
+#rivals span,#readings span{padding:6px 10px;border-radius:7px;font:14px/1.55 var(--mono)}
+#rivals span{background:#274e4c;color:#e6fff6;border:1px solid #557775}
+#rivals .gone{color:#afe4d2;background:#1b403f;border-color:#305b56}
+#rivals span b{font-weight:400;color:#ffdd98}
+#log button{font:14px var(--mono);color:#baf4df;background:#1d4847;border-color:#47726f;padding:6px 9px}
+#log button:hover{background:#295857}
+#info{font-size:14px;color:#c7ded9}
+#info.done{color:#a4f3cc;font-weight:600}
+#assist{margin-top:auto}
+#far{border-left:4px solid #599385}
+#farForm{display:grid;grid-template-columns:minmax(155px,2.5fr) minmax(110px,1fr) minmax(110px,1fr) auto;align-items:end;gap:12px}
+#farForm:has([hidden]){grid-template-columns:minmax(155px,2.5fr) minmax(110px,1fr) auto}
+#farForm input{font:15px/1.5 var(--mono);width:100%;margin-top:5px}
+label{min-width:0;color:var(--muted);font-size:14px}
+#readings span{background:#edf2ed;color:#244d46;border:1px solid #e5ebe4}
+#readings span:first-child{background:#16423e;color:#fff}
+#readings .miss{background:#fff1d6;color:#7b4308;border-color:#e8c386}
+#farNote{font-size:15px;color:#245e50}#farNote.fail{color:#933f17}
+#shortcuts{display:flex;gap:8px;flex-wrap:wrap}
+#shortcuts button{font:14px var(--mono);padding:5px 10px}
+#probeTitle{margin-bottom:4px}
+#picked{overflow-wrap:anywhere}
+details{margin-top:21px}summary{font-weight:600;color:var(--teal);cursor:pointer}
+footer{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:840px){main,nav{padding-inline:18px}.panes{grid-template-columns:1fr;gap:12px}#farForm,#farForm:has([hidden]){grid-template-columns:1fr 1fr}#timeField{grid-column:1/-1}#farForm button{grid-column:1/-1}.panel{padding:18px}}
+@media(max-width:420px){.panel{padding:14px}.gridrow,#board{gap:4px}.gridrow{grid-template-columns:1fr repeat(6,minmax(0,1fr))}.gridrow span{font-size:12px}.panel .cell{height:36px;font-size:16px}#actions button{padding:7px 9px;font-size:13px}#switch button{font-size:13px;padding:7px 10px}.topstat output{font-size:33px}#time button{padding:5px 9px}nav{gap:11px}}
+
+#chance{display:block;margin:0 0 18px}#chance summary{font-size:17px}
+#chanceBody{display:grid;gap:15px;padding-top:20px}#budgets{gap:5px}
+#budgets button{padding:6px 12px;font:16px var(--mono)}
+#budgets button[aria-pressed=true]{color:white;background:var(--teal)}
+.statistics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.statistics div{border-radius:10px;background:#eff5ef;padding:14px 16px}
+.statistics small,.statistics strong{display:block}
+.statistics strong{font:25px/1.6 var(--mono);color:#09594c}
+#challenger{display:inline-block;width:90px;margin:0 0 0 6px;padding:5px 8px}
+#odds,#checked{font-size:15px}#tickets{display:grid;gap:6px}
+#tickets div{display:flex;gap:6px 15px;flex-wrap:wrap;border:1px solid #e1e7e0;border-radius:8px;padding:6px 11px;font:14px/1.65 var(--mono)}
+#tickets .diff{font-weight:600;color:#86420d;background:#fff0cd;border-radius:5px;padding:0 4px}
+#tickets .hit{background:#f0f7f0}#tickets b{color:#225246;font-weight:600}
+@media(max-width:455px){.statistics div{padding:12px}.statistics strong{font-size:21px}.statistics small{font-size:13px}#budgets button{padding:6px 10px}#tickets div{gap:4px 10px}}
+
+#expected{display:block;margin:0 0 18px}
+#expected summary{font-size:17px}
+#expectedBody{display:grid;gap:15px;padding-top:18px;font-size:15px}
+#meanModes [aria-pressed=true]{color:white;background:var(--teal)}
+#meanModes button{padding:6px 12px}
+#meanControls{gap:8px}
+#meanControls label{font-size:16px;color:var(--ink)}
+#meanCost{font:600 18px var(--mono);color:var(--teal)}
+#graph{display:block;position:relative;border-bottom:1px solid var(--line);margin:0 8px;background:linear-gradient(180deg,#fbfbf6,#f1f6ef);border-radius:6px 6px 0 0}
+#hill{height:88px;width:100%;display:block}
+#cursor{position:absolute;width:1px;height:100%;top:0;background:#34574d}
+#labels{display:flex;justify-content:space-between;font:13px var(--mono);color:var(--muted);margin:0 4px}
+#limit{padding:0;display:block;width:100%;margin:0;accent-color:var(--teal);cursor:pointer}
+#gapNumbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#gapNumbers div{border-radius:10px;background:#eef5ef;padding:12px 15px;min-width:0}
+#gapNumbers div:last-child{background:#fff2d6}
+#gapNumbers strong{display:block;font:22px var(--mono);overflow-wrap:anywhere}
+#gapNumbers small{display:block;margin-bottom:3px}
+#jointHelp{padding:11px 15px;border-left:3px solid #498578;background:#f5f8f4}
+#jointHelp a{font-size:14px;text-decoration:underline}
+#special{font-weight:600}
+@media(max-width:600px){#gapNumbers{grid-template-columns:minmax(0,1fr);gap:6px}#gapNumbers div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px;padding:9px 12px}#gapNumbers strong{font-size:18px}}
+</style>
+</head><body>
+<header><nav><a class="brand" href="index.html"><span>∑</span>数学工作台</a>
+<a href="probes.html" data-en="Five probes">五格辨认</a><a href="moments.html" data-en="Grid">二矩表</a><a href="README.md" data-en="Replay">复核说明</a>
+<button type="button" id="languageToggle" hidden>English</button></nav></header>
+<main>
+<div class="kicker">OEIS A290191　/　RULE 673</div>
+<div class="bar"><h1 data-en="How many cells identify the pattern?">看几格能认出这条规律？</h1>
+<div id="switch"><button id="diagonal" aria-pressed="true" data-en="Diagonal only">只看对角线</button>
+<button id="any" aria-pressed="false" data-en="Any cell">任意格</button></div></div>
+<p class="sub" data-en="One seed, 1,024 possible rules. Click a cell to learn its value under rule 673. Remove every rule that would answer differently. Your goal is to keep only the four rules that give the same diagonal forever.">从同一个亮点出发，共有 1,024 条规则。点一格，读出规则 673 的答案，排除在这里答得不一样的规则。目标是只留下永远给出同一条对角线的 4 条规则。</p>
+<div class="panes">
+<section class="panel">
+<div class="bar"><h2 id="gridTitle"></h2><small id="legend"></small></div>
+<div class="actions" id="time" hidden></div>
+<div id="board"></div>
+<small id="position"></small>
+<div class="actions" id="actions">
+<button class="primary" id="demo"></button>
+<button id="early"></button>
+<button id="reset" data-en="Clear">清空</button>
+</div>
+</section>
+<section class="panel dark" aria-live="polite">
+<div class="topstat"><div><div class="kicker" data-en="RULES LEFT">剩余规则</div><output id="count">1024</output></div>
+<div><div class="kicker" data-en="PROBES USED">已看格数</div><output id="used">0</output></div></div>
+<div id="pool"></div>
+<div class="line"><div class="kicker" id="witness"></div><div id="rivals"></div></div>
+<small id="why"></small>
+<div class="line" id="picked">
+<div id="log"></div>
+<div id="info"></div>
+</div>
+<div id="assist"><button id="hint" class="primary"></button></div>
+</section>
+</div>
+<details id="chance" class="panel">
+<summary data-en="What if you can afford only three probes? · Randomized tests">如果只肯看三格？ · 最优随机抽查</summary>
+<div id="chanceBody">
+<div class="bar">
+<div class="actions" id="budgets"></div>
+<span id="regime" class="badge"></span>
+</div>
+<div class="statistics">
+<div><small data-en="Worst-case detection · no false alarms">不误杀 · 最坏检出率</small><strong id="detect"></strong></div>
+<div><small data-en="Worst-case accuracy · errors on both sides">双侧容错 · 最坏正确率</small><strong id="accurate"></strong></div>
+</div>
+<p id="odds"></p>
+<div class="bar">
+<label><span data-en="Try rule">拿这条规则试一试</span> <input type="number" min="0" max="1023" step="1" value="289" id="challenger"></label>
+<button id="hard" data-en="Try a worst case">看最难的对手</button>
+</div>
+<p id="checked" role="status"></p>
+<div id="tickets"></div>
+<small data-en="Each row is one equally likely test. A row catches a rival if at least one cell differs from rule 673. The two-sided strategy mixes in tickets that answer “not in the class” without reading anything.">一行是一张等概率抽到的票。只要一格与 673 不同，这张票就能识破对方。双侧容错的做法是在原票池里再加几张“不读格子，直接判为不属于”的票。</small>
+</div>
+</details>
+<details id="expected" class="panel">
+<summary data-en="Can a better mix beat the best tests? · Expected cost">把最好的方案混起来，为什么还会输？ · 平均预算</summary>
+<div id="expectedBody">
+<div class="bar">
+<div class="actions" id="meanModes"><button id="strict" aria-pressed="true" data-en="No false alarms">不误杀</button><button id="both" aria-pressed="false" data-en="Two-sided errors">双侧容错</button></div>
+<span id="meanModel" class="badge"></span>
+</div>
+<p data-en="Limit the average number of queries on each rule separately. You can stop early. Compare mixing tests that are optimal for their own hard caps with designing short and long tests together.">对每条规则分别限制平均读数，发现不同可以早停。比较两种做法：先把每种固定上限的方案各自做到最优，再抽签；或者一开始就把长票和短票放在一起设计。</p>
+<div class="bar" id="meanControls"><label for="limit"><span data-en="Mean budget">平均上限</span> B = <output for="limit" id="meanCost"></output></label><button id="peak"></button></div>
+<div>
+<div id="graph"><svg id="hill" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path id="area" fill="#f4d699" stroke="#af7432" vector-effect="non-scaling-stroke" stroke-width="1.5"/></svg><span id="cursor"></span></div>
+<input type="range" id="limit" min="0" max="300" step="1" value="140">
+<div id="labels" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+</div>
+<div id="gapNumbers" aria-live="polite">
+<div><small data-en="Mix separate optima">混合现成最优</small><strong id="menuScore"></strong></div>
+<div><small data-en="Joint design">联合设计</small><strong id="jointScore"></strong></div>
+<div><small data-en="Gain · shaded height">多赢多少 · 图中高度</small><strong id="advantage"></strong></div>
+</div>
+<p id="meanText"></p>
+<div id="jointHelp">
+<p id="mixture"></p>
+<div class="actions"><button id="special" data-en="Inspect the six tickets">逐张看六张票</button>
+<a id="checkHull" href="moments.html#probe-budget" data-en="Replay 68/105 on the moment grid →">在二矩表还原 68/105 →</a></div>
+</div>
+</div>
+</details>
+<section id="far" class="panel">
+<div class="bar"><h2 id="probeTitle" data-en="What if you wait much longer?">等得再久，能省一格吗？</h2>
+<div id="shortcuts"><button id="big" data-en="Time 10¹⁰⁰">第 10¹⁰⁰ 代</button><button id="example" data-en="Try a tight case">试一格取满上限</button></div>
+</div>
+<p id="farIntro" class="sub"></p>
+<form id="farForm">
+<label id="timeField"><span data-en="Generation t">代数 t</span><input type="text" id="gen" value="100000000000000000000" inputmode="numeric" maxlength="512" autocomplete="off"></label>
+<label><span id="xlabel"></span><input type="text" id="axis" value="1" maxlength="512" autocomplete="off"></label>
+<label id="yField" hidden><span data-en="Coordinate y">坐标 y</span><input type="text" id="other" value="1" maxlength="512" autocomplete="off"></label>
+<button class="primary" type="submit" data-en="Read this cell">读取这一格</button>
+</form>
+<div id="readings"></div>
+<p id="farNote" role="status"></p>
+</section>
+<details><summary data-en="Which experiment does this prove?">规则、公式和证明范围</summary>
+<p class="sub" data-en="On the infinite square lattice, start with a single 1 at the origin. Let c be the current bit and s the sum of its four edge neighbours. Take bit c + 2s of the rule number, counting from bit 0. The display crops the view but never forces zeros at the boundary.">无限正方形格点上，第 0 代只有原点为 1。中心值是 c，上下左右之和是 s，下一代取规则编号的二进制第 c + 2s 位，从第 0 位算起。展示窗口只截取画面，不把边界外强制涂零。</p>
+<p class="sub" data-en="Read (t,t) down to (0,0). The binary value is 2^(t+1) − 1 − (t mod 2). The same string written as decimal digits is (10^(t+1) − 1)/9 − (t mod 2). Only 673, 681, 689 and 697 agree forever. Each exact query returns one bit, and the next site may depend on previous answers.">从 (t,t) 读到 (0,0)，二进制数值是 2^(t+1) − 1 − (t mod 2)；把同一串数字按十进制书写，是 (10^(t+1) − 1)/9 − (t mod 2)。只有 673、681、689、697 四条规则永远一致。每次读一个比特，可以根据已读答案再选点。</p>
+<p class="sub" data-en="The upper panel evaluates all 1,024 rules together for the first five steps. The lower panel uses proven transition tables for selected rivals, not the whole population. Its answers are demonstrations. The Lean file verifies the infinite evolution and the lower bounds independently.">上方同时演化全部 1,024 条规则，限前五步。下方只对照用于证明下界的几条规则，按二进制状态表跳到指定时间，不计入上方的筛选。网页用于演示；Lean 文件独立核对无限演化和下界。</p>
+</details>
+<footer><a href="guides/Rule673.md" data-en="Guide &amp; commands">导读与命令</a>
+<a href="papers/FiveProbes.pdf" data-en="Paper · PDF">英文证明 · PDF</a>
+<a href="proofs/FiveProbes.lean" download="FiveProbes.lean" data-en="Full game · Lean">完整博弈 · Lean</a>
+<a href="proofs/A290191.lean" download="A290191.lean" data-en="Public formula · Lean">公开公式 · Lean</a>
+<a href="https://oeis.org/A290191" data-en="OEIS entry">OEIS 题面</a></footer>
+</main>
+<script src="ui.js"></script>
+<script src="replay/orbit_machines.js"></script>
+<script src="replay/orbit_grid.js"></script>
+<script src="replay/orbit_lottery.js"></script>
+<script src="replay/orbit_budget.js"></script>
+<script src="replay/orbit_page.js"></script>
+</body></html>

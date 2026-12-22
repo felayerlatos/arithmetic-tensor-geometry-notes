@@ -1,0 +1,3 @@
+# Preserve byte-exact files for SHA256SUMS on all hosts.
+* -text
+*.pdf binary

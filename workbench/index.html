@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Mathematics · Offline edition">数学工作台 · 离线研究包</title>
+<link rel="stylesheet" href="desk.css"><style>
+main,nav{max-width:1050px}.dark a{color:#b4f0dc}p{max-width:70ch}.shelf{margin-top:22px}.links{gap:8px 18px}.links a{font-size:15px}.panel h2{font-size:24px;line-height:1.4}.panel p{font-size:15px;margin-bottom:10px}
+@media(max-width:760px){.panes{grid-template-columns:1fr}main,nav{padding-inline:18px}.panel{padding:18px}}
+</style></head>
+<body><header><nav><a class="brand" href="index.html"><span>∑</span>数学工作台</a><a href="README.md" data-en="Replay guide">复核指南</a><button type="button" id="languageToggle" hidden>English</button></nav></header>
+<main><div class="kicker">MATHWORKBENCH　/　2026.12.22</div>
+<h1 data-en="Five probes, four rules, infinitely many steps">五个格子，四条规则，无限代演化</h1>
+<p class="sub" data-en="Two offline experiments, three research papers and eight stand-alone Lean files.">两个离线实验、三篇研究稿和八份可分别编译的 Lean 文件。</p>
+<div class="panes shelf">
+<section class="panel dark"><div class="kicker">OEIS　/　A290191</div>
+<h2><a href="probes.html" data-en="Choose your own probes →">自己挑五格 →</a></h2>
+<p data-en="Start with 1,024 rules. Read bits to isolate the four that match forever. Can waiting longer save a probe?">从 1,024 条规则里挑出永远吻合的 4 条。等到更晚，能少查一格吗？</p>
+<div class="links"><a href="probes.html#expected" data-en="Try joint design">试试联合设计</a><a href="papers/FiveProbes.pdf" data-en="Paper · 9 pp.">九页英文证明</a><a href="guides/Rule673.md" data-en="Chinese guide">中文导读</a></div>
+<div class="links"><a href="proofs/A290191.lean" data-en="Corrected identity · Lean">题面修正式 · Lean</a><a href="proofs/FiveProbes.lean" data-en="Full game · Lean">完整博弈 · Lean</a></div></section>
+<section class="panel"><div class="kicker">BOUND　/　CERTIFICATE</div>
+<h2><a href="moments.html" data-en="Find the exact optimum →">亲手求精确上界 →</a></h2>
+<p data-en="Require a bound on every cell and a single distribution attaining it. See why the 7+4 relaxation is too weak.">每格都不能超过上界，还得有同一份分布把它打满。看看 7+4 为何过不了这道关。</p>
+<div class="links"><a href="moments.html#probe-budget" data-en="Recover 68/105">还原 68/105</a><a href="papers/ThreeBits.pdf" data-en="Three bits less · PDF">少发三位 · PDF</a></div>
+<div class="links"><a href="proofs/Envelope.lean" data-en="Finite cuts · Lean">有限切分 · Lean</a><a href="proofs/ThreeBits.lean" data-en="Local steps · Lean">局部步骤 · Lean</a></div></section></div>
+<section class="panel shelf"><div class="kicker">RESEARCH NOTES</div>
+<h3 data-en="Approximation and integer sequences">近似计算与整数数列</h3>
+<p data-en="At seven bits the second coordinate helps by exactly 5/2048. Extra coordinates do not help. This is a written reduction plus integer verification. The six-bit witness and the digit-count problem have separate Lean proofs.">七位时，第二个坐标正好多赢 5/2048，更多坐标不再提分。这是书面归约与整数复核。六位见证和数位问题有单独的 Lean 证明。</p>
+<div class="links"><a href="papers/TransferSeven.pdf" data-en="Seven bits · PDF">七位最优 · PDF</a><a href="proofs/SixTransfer.lean" data-en="Six-bit witness">六位见证</a><a href="proofs/SquareDigits.lean">OEIS A126726 · Lean</a><a href="evidence/seven.json" data-en="Finite totals">有限核验摘要</a></div></section>
+<footer>felayerlatos　/　MathWorkbench　·　OpenAI Codex　·　Research drafts</footer></main>
+<script src="ui.js"></script><script>deskLang.start()</script></body></html>
